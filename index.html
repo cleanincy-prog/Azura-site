@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" dir="ltr">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta property="og:title" content="Azura waiters guide">
 <meta name="twitter:title" content="Azura waiters guide">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
   :root{
     --paper:#f5f1e8;
@@ -61,7 +61,7 @@
   }
   .app-header h1{
     font-family:'Cormorant Garamond',serif;font-size:2.05rem;line-height:1;letter-spacing:0;font-weight:600;
-    display:inline-block;max-width:calc(100% - 154px);margin:0 auto;
+    display:inline-block;max-width:calc(100% - 112px);margin:0 auto;
   }
   .app-header p{margin-top:8px;font-size:.68rem;letter-spacing:3.4px;text-transform:uppercase;color:rgba(255,255,255,.66);}
   .app-header:after{content:"";display:block;width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 0;}
@@ -83,40 +83,6 @@
   .cat-scroll::-webkit-scrollbar{display:none;}
   .cat-btn{border:1px solid rgba(31,47,70,.12);background:rgba(255,253,249,.58);color:rgba(31,47,70,.72);border-radius:999px;padding:8px 12px;font-size:.7rem;font-weight:700;letter-spacing:.5px;white-space:nowrap;cursor:pointer;}
   .cat-btn.active{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 10px 24px rgba(90,30,36,.18);}
-
-  html[dir="rtl"] body{font-family:'Noto Sans Hebrew',var(--font-sans);direction:rtl;}
-  html[dir="rtl"] .app-header h1,
-  html[dir="rtl"] .card-name,
-  html[dir="rtl"] .dish-card__title,
-  html[dir="rtl"] .wine-modal-title,
-  html[dir="rtl"] .wine-modal-section-title,
-  html[dir="rtl"] .wine-pairing-list li{font-family:'Noto Serif Hebrew',var(--font-serif);}
-  html[dir="rtl"] .lang-toggle{right:auto;left:12px;}
-  html[dir="rtl"] .search-row input{text-align:right;direction:rtl;}
-  html[dir="rtl"] .card-body,
-  html[dir="rtl"] .card-cat,
-  html[dir="rtl"] .card-name,
-  html[dir="rtl"] .card-desc,
-  html[dir="rtl"] .dish-card__content,
-  html[dir="rtl"] .dish-card__category,
-  html[dir="rtl"] .dish-card__title,
-  html[dir="rtl"] .dish-card__description,
-  html[dir="rtl"] .dish-card__allergens,
-  html[dir="rtl"] .wine-modal-info,
-  html[dir="rtl"] .wine-modal-section,
-  html[dir="rtl"] .wine-modal-description{text-align:right;}
-  html[dir="rtl"] .wine-card .card-cat,
-  html[dir="rtl"] .wine-card .card-name,
-  html[dir="rtl"] .wine-card .card-meta,
-  html[dir="rtl"] .wine-card .card-grapes,
-  html[dir="rtl"] .wine-card .card-desc{text-align:right;}
-  html[dir="rtl"] .wine-blend-row{grid-template-columns:auto minmax(0,1fr);}
-  html[dir="rtl"] .wine-blend-percent{grid-column:1;grid-row:1;}
-  html[dir="rtl"] .wine-blend-name{grid-column:2;grid-row:1;}
-  html[dir="rtl"] .wine-profile-row,
-  html[dir="rtl"] .wine-modal-profile-row{direction:rtl;}
-  html[dir="rtl"] .wine-pairing-list li{grid-template-columns:1fr 24px;}
-  html[dir="rtl"] #lightbox-close{right:auto;left:18px;}
 
   #page-content{padding:0 14px 34px;max-width:1180px;margin:0 auto;}
   .section-panel{display:none;}
@@ -475,7 +441,6 @@
     .app-header h1{font-size:1.34rem;letter-spacing:0;}
     .app-header p,.app-header:after{display:none;}
     .lang-toggle{right:8px;top:max(8px,env(safe-area-inset-top));padding:3px;}
-    html[dir="rtl"] .lang-toggle{right:auto;left:8px;}
     .lang-btn{min-width:34px;min-height:30px;padding:5px 8px;font-size:.62rem;}
 
     .section-tabs{gap:6px;padding:7px 8px;scroll-snap-type:x proximity;}
@@ -1884,7 +1849,6 @@ function updateTabLabels() {
 function setLang(lang) {
   LANG = LANG_LIST.includes(lang) ? lang : 'ru';
   document.documentElement.lang = LANG;
-  document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
   const activeBtn = document.getElementById('btn-' + LANG);
   if (activeBtn) activeBtn.classList.add('active');
