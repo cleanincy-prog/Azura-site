@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta property="og:title" content="Azura waiters guide">
 <meta name="twitter:title" content="Azura waiters guide">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@500;600;700&display=swap');
 
   :root{
     --paper:#f5f1e8;
@@ -42,6 +42,13 @@
     content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;z-index:-1;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
   }
+  img,.card-media,.wine-modal-bottle,#lightbox{
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-user-drag:none;
+    -webkit-touch-callout:none;
+  }
+  img{pointer-events:auto;}
 
   #fixed-header{position:fixed;top:0;left:0;right:0;z-index:200;}
   .app-header{
@@ -54,7 +61,7 @@
   }
   .app-header h1{
     font-family:'Cormorant Garamond',serif;font-size:2.05rem;line-height:1;letter-spacing:0;font-weight:600;
-    display:inline-block;max-width:calc(100% - 112px);margin:0 auto;
+    display:inline-block;max-width:calc(100% - 154px);margin:0 auto;
   }
   .app-header p{margin-top:8px;font-size:.68rem;letter-spacing:3.4px;text-transform:uppercase;color:rgba(255,255,255,.66);}
   .app-header:after{content:"";display:block;width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 0;}
@@ -76,6 +83,40 @@
   .cat-scroll::-webkit-scrollbar{display:none;}
   .cat-btn{border:1px solid rgba(31,47,70,.12);background:rgba(255,253,249,.58);color:rgba(31,47,70,.72);border-radius:999px;padding:8px 12px;font-size:.7rem;font-weight:700;letter-spacing:.5px;white-space:nowrap;cursor:pointer;}
   .cat-btn.active{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 10px 24px rgba(90,30,36,.18);}
+
+  html[dir="rtl"] body{font-family:'Noto Sans Hebrew',var(--font-sans);direction:rtl;}
+  html[dir="rtl"] .app-header h1,
+  html[dir="rtl"] .card-name,
+  html[dir="rtl"] .dish-card__title,
+  html[dir="rtl"] .wine-modal-title,
+  html[dir="rtl"] .wine-modal-section-title,
+  html[dir="rtl"] .wine-pairing-list li{font-family:'Noto Serif Hebrew',var(--font-serif);}
+  html[dir="rtl"] .lang-toggle{right:auto;left:12px;}
+  html[dir="rtl"] .search-row input{text-align:right;direction:rtl;}
+  html[dir="rtl"] .card-body,
+  html[dir="rtl"] .card-cat,
+  html[dir="rtl"] .card-name,
+  html[dir="rtl"] .card-desc,
+  html[dir="rtl"] .dish-card__content,
+  html[dir="rtl"] .dish-card__category,
+  html[dir="rtl"] .dish-card__title,
+  html[dir="rtl"] .dish-card__description,
+  html[dir="rtl"] .dish-card__allergens,
+  html[dir="rtl"] .wine-modal-info,
+  html[dir="rtl"] .wine-modal-section,
+  html[dir="rtl"] .wine-modal-description{text-align:right;}
+  html[dir="rtl"] .wine-card .card-cat,
+  html[dir="rtl"] .wine-card .card-name,
+  html[dir="rtl"] .wine-card .card-meta,
+  html[dir="rtl"] .wine-card .card-grapes,
+  html[dir="rtl"] .wine-card .card-desc{text-align:right;}
+  html[dir="rtl"] .wine-blend-row{grid-template-columns:auto minmax(0,1fr);}
+  html[dir="rtl"] .wine-blend-percent{grid-column:1;grid-row:1;}
+  html[dir="rtl"] .wine-blend-name{grid-column:2;grid-row:1;}
+  html[dir="rtl"] .wine-profile-row,
+  html[dir="rtl"] .wine-modal-profile-row{direction:rtl;}
+  html[dir="rtl"] .wine-pairing-list li{grid-template-columns:1fr 24px;}
+  html[dir="rtl"] #lightbox-close{right:auto;left:18px;}
 
   #page-content{padding:0 14px 34px;max-width:1180px;margin:0 auto;}
   .section-panel{display:none;}
@@ -434,6 +475,7 @@
     .app-header h1{font-size:1.34rem;letter-spacing:0;}
     .app-header p,.app-header:after{display:none;}
     .lang-toggle{right:8px;top:max(8px,env(safe-area-inset-top));padding:3px;}
+    html[dir="rtl"] .lang-toggle{right:auto;left:8px;}
     .lang-btn{min-width:34px;min-height:30px;padding:5px 8px;font-size:.62rem;}
 
     .section-tabs{gap:6px;padding:7px 8px;scroll-snap-type:x proximity;}
@@ -595,6 +637,7 @@
     <div class="lang-toggle">
       <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
       <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-he" onclick="setLang('he')">HE</button>
     </div>
     <p id="header-subtitle">СПРАВОЧНИК ДЛЯ ОФИЦИАНТОВ</p>
   </div>
@@ -651,8 +694,60 @@
 
 <script>
 
+// ── Basic image protection ────────────────────────────────
+function isProtectedImageTarget(target) {
+  return Boolean(target?.closest?.('img,.card-media,.wine-modal-bottle,#lightbox-img'));
+}
+
+function markProtectedImages(root = document) {
+  root.querySelectorAll?.('img').forEach(img => {
+    img.draggable = false;
+    img.setAttribute('draggable', 'false');
+    img.setAttribute('data-protected-image', 'true');
+  });
+}
+
+function installImageProtection() {
+  markProtectedImages();
+
+  document.addEventListener('contextmenu', event => {
+    if (isProtectedImageTarget(event.target)) event.preventDefault();
+  }, { capture: true });
+
+  document.addEventListener('dragstart', event => {
+    if (isProtectedImageTarget(event.target)) event.preventDefault();
+  }, { capture: true });
+
+  document.addEventListener('selectstart', event => {
+    if (isProtectedImageTarget(event.target)) event.preventDefault();
+  }, { capture: true });
+
+  document.addEventListener('copy', event => {
+    if (isProtectedImageTarget(event.target)) event.preventDefault();
+  }, { capture: true });
+
+  new MutationObserver(mutations => {
+    for (const mutation of mutations) {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) markProtectedImages(node);
+      });
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
 // ── Language ──────────────────────────────────────────────
 let LANG = 'ru';
+const LANG_LIST = ['ru', 'en', 'he'];
+const UI_TEXT = {
+  all: { ru:'Все', en:'All', he:'הכול' },
+  subtitle: { ru:'СПРАВОЧНИК ДЛЯ ОФИЦИАНТОВ', en:"WAITER'S GUIDE", he:'מדריך שירות לאורחים' },
+  comingSoon: { ru:'Раздел в разработке', en:'Section coming soon', he:'הקטגוריה תתווסף בקרוב' },
+  sendMenu: { ru:'Пришли список позиций — добавим.', en:"Send us the menu — we'll add it.", he:'שלחו לנו את רשימת הפריטים ונוסיף אותה.' },
+  nothingFound: { ru:'Ничего не найдено', en:'Nothing found', he:'לא נמצאו תוצאות' },
+  itemCount: { ru:'поз.', en:'items', he:'פריטים' },
+  wineFridgeNumber: { ru:'Номер в холодильнике', en:'Wine fridge number', he:'מספר במקרר היין' },
+  glass: { ru:'Бокал', en:'glass', he:'כוס' },
+};
 const CAT_EN = {
   // Kitchen
   'Закуски':'Starters','Сырые и холодные блюда':'Raw & Cold',
@@ -690,7 +785,60 @@ const CAT_EN = {
   'Безалкогольные коктейли':'Mocktails',
   'Коктейли':'Cocktails',
 };
-function catLabel(cat) { if (cat === 'all') return LANG==='en' ? 'All' : 'Все'; return (LANG==='en' && CAT_EN[cat]) ? CAT_EN[cat] : cat; }
+const CAT_HE = {
+  // Kitchen
+  'Закуски':'מנות פתיחה','Сырые и холодные блюда':'מנות נאות וקרות',
+  'Салаты':'סלטים','Паста и ризотто':'פסטה וריזוטו',
+  'Из моря':'מהים','Мясо и огонь':'בשר וגריל',
+  'Супы':'מרקים','Гарниры':'תוספות','Десерты':'קינוחים',
+  // Bar
+  'Лимонады':'לימונדות','Вода и напитки':'מים ומשקאות',
+  'Джин':'ג׳ין','Водка':'וודקה','Виски':'וויסקי',
+  'Текила и мескаль':'טקילה ומזקאל','Текила / Мескаль':'טקילה ומזקאל','Ром':'רום',
+  'Граппа и марк':'גראפה ומארק','Конъяк и бренди':'קוניאק וברנדי',
+  'Бренди / Коньяк / Граппа':'ברנדי, קוניאק וגראפה',
+  'Ликёры':'ליקרים','Аперитив':'אפריטיף','Вермут':'ורמוט','Пиво':'בירה',
+  'Вермут / Биттер / Амаро':'ורמוט, ביטר ואמארו',
+  'Виски — Шотландский':'וויסקי סקוטי',
+  'Виски — Single Malt':'וויסקי סינגל מאלט',
+  'Виски — Айлей (Islay)':'וויסקי איילה',
+  'Ирландский виски':'וויסקי אירי',
+  'Бурбон и Rye':'בורבון וריי',
+  'Теннесси виски':'וויסקי טנסי',
+  'Японский виски':'וויסקי יפני',
+  // Wine
+  'По бокалам — Игристые':'בכוסות — מבעבעים',
+  'По бокалам — Красные':'בכוסות — אדומים',
+  'По бокалам — Белые':'בכוסות — לבנים',
+  'Полбутылки — Шампанское':'חצי בקבוק — שמפניה',
+  'Полбутылки — Красные':'חצי בקבוק — אדומים',
+  'Полбутылки — Белые':'חצי בקבוק — לבנים',
+  'Игристые':'מבעבעים','Шампанское':'שמפניה',
+  'Белые вина — Кипр & Греция':'יינות לבנים — קפריסין ויוון',
+  'Белые вина — Австрия & Германия':'יינות לבנים — אוסטריה וגרמניה',
+  'Белые вина — Новый Свет':'יינות לבנים — העולם החדש',
+  'Белые вина — Италия':'יינות לבנים — איטליה',
+  'Белые вина — Франция':'יינות לבנים — צרפת',
+  'Розовые и оранжевые — Европа':'רוזה וכתומים — אירופה',
+  'Розовые и оранжевые — Кипр & Греция':'רוזה וכתומים — קפריסין ויוון',
+  'Красные вина — Кипр & Греция':'יינות אדומים — קפריסין ויוון',
+  'Красные вина — Франция':'יינות אדומים — צרפת',
+  'Красные вина — Италия & Испания':'יינות אדומים — איטליה וספרד',
+  'Красные вина — Новый Свет':'יינות אדומים — העולם החדש',
+  // Cocktails
+  'Авторские коктейли':'קוקטיילים מקוריים',
+  'Мировая классика':'קלאסיקות בינלאומיות',
+  'Безалкогольные коктейли':'קוקטיילים ללא אלכוהול',
+  'Коктейли':'קוקטיילים',
+};
+const CAT_TRANSLATIONS = { en: CAT_EN, he: CAT_HE };
+function uiText(key) {
+  return (UI_TEXT[key] && (UI_TEXT[key][LANG] || UI_TEXT[key].ru)) || '';
+}
+function catLabel(cat) {
+  if (cat === 'all') return uiText('all');
+  return (CAT_TRANSLATIONS[LANG] && CAT_TRANSLATIONS[LANG][cat]) ? CAT_TRANSLATIONS[LANG][cat] : cat;
+}
 // Extract grape variety from end of description: "...text. (Chardonnay, Pinot Noir)"
 function extractGrapes(desc) {
   if (!desc) return '';
@@ -705,11 +853,20 @@ function stripWineServiceNotes(desc) {
   if (!desc) return '';
   return stripGrapes(desc).replace(/\s*🍽\s*[^.?!]*(?:[.?!]|$)/g, ' ').replace(/\s{2,}/g, ' ').trim();
 }
+function translationKey(i) {
+  return i ? (i.name_en || i.name || i.name_ru || '') : '';
+}
+function heItemText(i) {
+  if (!i || (!i.name_en && !i.name_ru)) return {};
+  return HE_ITEM_TEXT[translationKey(i)] || HE_ITEM_TEXT[i?.name] || {};
+}
 function itemName(i)  {
+  if (LANG==='he') return heItemText(i).name || i.name_he || i.name_en || i.name_ru || i.name;
   if (LANG==='en') return i.name_en || i.name;   // kitchen→name_en, cocktails→name(EN), bar/wine→name
   return i.name_ru || i.name;                     // cocktails→name_ru, kitchen/bar/wine→name(RU)
 }
 function itemDesc(i)  {
+  if (LANG==='he') return heItemText(i).desc || i.desc_he || heAutoDesc(i) || i.desc_en || i.desc_ru || i.desc;
   if (LANG==='en') return i.desc_en || i.desc;   // kitchen/wine→desc_en, cocktails→desc(EN)
   return i.desc_ru || i.desc;                     // cocktails→desc_ru, kitchen/wine→desc(RU)
 }
@@ -758,9 +915,254 @@ function kitchenAllergenSearchText(i) {
 function renderKitchenAllergens(i) {
   const allergens = kitchenAllergenData(i);
   if (!allergens) return '';
-  const label = LANG === 'en' ? 'Allergens:' : 'Алергены :';
-  const value = LANG === 'en' ? (allergens.en || allergens.ru) : allergens.ru;
+  const label = LANG === 'he' ? 'אלרגנים:' : (LANG === 'en' ? 'Allergens:' : 'Алергены :');
+  const value = LANG === 'he' ? (allergens.he || translateAllergensHe(allergens.ru || allergens.en)) : (LANG === 'en' ? (allergens.en || allergens.ru) : allergens.ru);
   return `<div class="dish-card__allergens"><strong>${label}</strong> ${value}</div>`;
+}
+function translateAllergensHe(value) {
+  if (!value) return '';
+  const normalized = value
+    .replace(/Злаки, содержащие глютен|Злаки с глютеном|Cereals containing gluten/gi, 'דגנים המכילים גלוטן')
+    .replace(/Ракообразные|Crustaceans/gi, 'סרטנים')
+    .replace(/Моллюски|Molluscs/gi, 'רכיכות')
+    .replace(/Рыба|Fish/gi, 'דגים')
+    .replace(/Яйца|Eggs/gi, 'ביצים')
+    .replace(/Молоко|Milk/gi, 'חלב')
+    .replace(/Орехи|Nuts/gi, 'אגוזים')
+    .replace(/Кунжут|Sesame/gi, 'שומשום')
+    .replace(/Горчица|Mustard/gi, 'חרדל')
+    .replace(/Соя|Soy/gi, 'סויה')
+    .replace(/Сельдерей|Celery/gi, 'סלרי')
+    .replace(/Люпин|Lupin/gi, 'לופין')
+    .replace(/Диоксид серы\s*\/\s*сульфиты|Sulphur dioxide\s*\/\s*sulphites/gi, 'גופרית דו-חמצנית / סולפיטים')
+    .replace(/Чеснок|Garlic/gi, 'שום');
+  return normalized.replace(/;/g, ',').replace(/\s*,\s*/g, ', ');
+}
+const HE_ITEM_TEXT = {
+  'Tuna & Avocado': { name:'טונה ואבוקדו', desc:'אבוקדו עם טונה משומרת, סלסת בצל ופלפל קלוי, שמן זית ומי עגבנייה עם כוסברה. מוגש עם עירית ולחם שחור.' },
+  'Feta Cloud': { name:'ענן פטה', desc:'מוס עדין מפטה כבשים ופרות עם שמנת. מוגש עם זיתי קלמטה במרינדת שום, שבבי שקדים, אורגנו, עגבניות מיובשות ונענע טרייה.' },
+  'Smoked Eggplant': { name:'חציל מעושן', desc:'חציל קלוי על גחלים עם שמן שום, קרם טחינה ויוגורט, כמון וכוסברה. מוגש עם מוחמרה, אגוז מלך, כוסברה, גרמולטה עם טרגון ולימון, חריסה מפלפלים קלויים, שמן זית, שמן עשבים ומלח מעושן.' },
+  'Roasted Peppers & Anchovies': { name:'פלפלים קלויים ואנשובי', desc:'פלפלי פלורינה מתוקים ומעושנים עם אנשובי וכפרים במרינדה. מוגשים עם רוטב טונאטו על בסיס חרדל, כפרים, אנשובי ויוגורט, עם שמן עשבים ועירית.' },
+  'Crudo Trio': { name:'טריו קרודו', desc:'שלוש הכנות של פירות ים: לנגוסטין, טונה צהובה וגמברו רוסו. מוגש עם שמן זית, גוואקמולה, ליים ומלח.' },
+  'Tuna Tartare': { name:'טרטר טונה', desc:'טרטר טונה עם אבוקדו, פטל ועירית. הרוטב מבוסס על מנגו, פסיפלורה, דבש, פונזו ושמן זית.' },
+  'Scallop Carpaccio': { name:'קרפצ׳יו סקאלופ', desc:'קרפצ׳יו סקאלופ עם רוטב פסיפלורה, דבש, פונזו ושמן זית. מוגש עם צ׳ילי ועירית.' },
+  'Beef Tartare': { name:'טרטר בקר', desc:'טרטר מפילה בקר עם חלמון כבוש. הרוטב עשוי חלמון, כפרים, חרדל, בצל אדום, סריראצ׳ה, מלח, פלפל ושמן זית. מעליו מיונז בצל, פרמזן ועירית. מוגש עם קרוטונים.' },
+  'Garden Greens': { name:'סלט ירוקים', desc:'סלט ירוק עם בייבי תרד, בייבי רומיין, תפוח ירוק, ענבים ואבוקדו. מוגש עם צנוברים ורוטב שמן אגוזי לוז, יוזו, לימון, דבש, מלח ופלפל.' },
+  'Burrata Salad': { name:'סלט בוראטה', desc:'סלט בוראטה מחלב בופאלו שחור עם שלושה סוגי עגבניות, פסטו בזיליקום, שמן זית, בלסמי, מלח שחור ובזיליקום טרי.' },
+  'Tabbouleh': { name:'טאבולה', desc:'סלט בורגול עם שזיף מיובש, פטרוזיליה, נענע וכוסברה. מוגש עם רסק עגבניות, יוגורט, שמן עשבים ושמן פפריקה מעושנת ושום.' },
+  'Mediterranean Village Salad': { name:'סלט כפרי ים־תיכוני', desc:'סלט ים־תיכוני עם עגבניות, מלפפונים, זיתי קלמטה, פטה מחלב כבשים ופרות, בצל אדום, שמן זית ואורגנו. מוגש עם מי עגבנייה ובלסמי.' },
+  'Gnocchi with Beef Short Rib': { name:'ניוקי עם אסאדו בקר', desc:'ניוקי תפוחי אדמה עם שורט ריב בקר Black Angus / Creekstone Prime USDA. הרוטב מבוסס על דמי־גלס, יין אדום וסויה. מוגש עם עירית.' },
+  'Spaghetti Cacio e Pepe & Truffle': { name:'ספגטי קאצ׳ו א פפה עם כמהין', desc:'ספגטי עם פקורינו רומנו, חמאה, פלפל שחור, שמן כמהין וכמהין טרייה.' },
+  'Tomato Fettuccine & Burrata': { name:'פטוצ׳יני עגבניות ובוראטה', desc:'פטוצ׳יני אל דנטה ברוטב עגבניות מפלאטי, בצל ובזיליקום. מוגש עם חצי בוראטה, עגבניות שרי טריות, שמן זית, מלח כמהין ובזיליקום.' },
+  'Squid Ink Linguini': { name:'לינגוויני בדיו דיונון', desc:'לינגוויני בדיו דיונון ברוטב בויאבז קרמי־עגבנייתי עם קלמרי, שרימפס, וונגולה, פילה דניס ועירית. בסיס הרוטב כולל שומר, פלפל, כרישה, שום, צ׳ילי, ג׳ינג׳ר, זעפרן, אוזו, יין לבן, הדרים, רוטב עגבניות, ציר דגים וקליפות שרימפס.' },
+  'Mushroom Risotto': { name:'ריזוטו פטריות', desc:'ריזוטו אורבוריו עם בצל, שום, יין לבן, חמאה, פרמזן, שמן כמהין ופטריות ארינג׳י. מוגש עם עירית.' },
+  'Whole Sea Bream': { name:'דניס שלם', desc:'דניס שלם עם beurre blanc לימוני על בסיס לימון, ציר דגים וחמאה. מוגש עם גרמולטה של פטרוזיליה, בצל, כוסברה, שמיר, נענע, טרגון, לימון, קליפת תפוז ושמן זית.' },
+  'Salmon': { name:'סלמון', desc:'סלמון בבישול סו־ויד, ולאחר מכן אפייה עם פונזו, מיץ תפוזים ורוטב תפוז. מוגש עם ברוקוליני, שמן עשבים ורוטב בויאבז בצד, על בסיס שומר, פלפל, כרישה, שום, צ׳ילי, ג׳ינג׳ר, זעפרן, יין לבן, עגבנייה, ציר דגים, קליפות שרימפס, הדרים ותבלינים.' },
+  'Salt-Crusted Sea Bass': { name:'סיבס במעטפת מלח', desc:'סיבס אפוי במעטפת מלח עם גרידת לימון וטימין.' },
+  'Charcoal Seafood Grill': { name:'גריל פירות ים על גחלים', desc:'גריל פירות ים עם שרימפס, קלמרי, סקאלופ ותמנון. מוגש עם גרמולטה עם טרגון ולימון, ברוקוליני, קומקוואט מותסס ורוטב מוחמרה, צ׳ילי מתוק, סויה וציר ירקות יבש.' },
+  'Saganaki Shrimp': { name:'שרימפס סגאנקי', desc:'שרימפס 16/20 ברוטב עגבניות מבצל, שום ועגבניות פלאטי. מוגש עם גבינת פטה, שמן זית, עלים ירוקים ופיתה.' },
+  'Mediterranean Octopus': { name:'תמנון ים־תיכוני', desc:'תמנון בבישול סו־ויד עם רוטב עגבניות, צ׳ילי מתוק, עגבניות שרי, זיתים, פסטו, כוסברה ותפוחי אדמה קטנים.' },
+  'Coal-Grilled Chicken': { name:'עוף על גחלים', desc:'פרגיות במרינדת אדג׳יקה יבשה ותבלינים. מוגשות עם תפוחי אדמה קטנים, תירס ורוטב שישליק על בסיס קטשופ, כוסברה, בצל, פטרוזיליה וחרדל.' },
+  'Coal-Grilled Veal': { name:'עגל על גחלים', desc:'פילה עגל במרינדת אדג׳יקה יבשה ותבלינים. מוגש עם תפוחי אדמה קטנים, תירס ורוטב שישליק על בסיס קטשופ, כוסברה, בצל, פטרוזיליה וחרדל.' },
+  'Lamb Brochettes': { name:'שיפודי טלה', desc:'קבב טלה עם צ׳ילי, כוסברה ופטרוזיליה. מוגש עם רוטב שישליק על בסיס קטשופ, כוסברה, בצל, פטרוזיליה וחרדל.' },
+  'Baby Chicken': { name:'עוף צעיר', desc:'עוף צעיר במרינדת אדג׳יקה יבשה, בזיגוג דבש, לימון, ליים ופונזו. מוגש עם רוטב על בסיס ציר עוף, אדג׳יקה, תערובת פלפלים, שום, טימין, גרידת לימון ומיץ לימון טרי.' },
+  'Tournedos Rossini': { name:'טורנדו רוסיני', desc:'פילה בקר Creekstone: כ־220 גרם לפני צלייה וכ־180 גרם לאחר הכנה. מוגש עם פירה שמנת, חמאה ושמן כמהין, כבד אווז, דמי־גלס עם פטריות ארינג׳י וכמהין טרייה.' },
+  'Rack of Lamb': { name:'צלעות טלה', desc:'ראק טלה צעיר מניו זילנד. המרינדה עשויה כוסברה, אדג׳יקה וסויה. המנה כוללת 4 צלעות ומוגשת עם תירס, תפוחי אדמה ורוטב BBQ הבית.' },
+  "Chef's Moussaka": { name:'מוסקה השף', desc:'גרסת שף למוסקה על בסיס ירקות בסגנון קוויאר חצילים: חציל, פלפל, עגבניות ובצל המבושלים בציר עוף עם שום. בשכבות עם בשמל ושוק טלה מפורק, ונאפה תחת מוצרלה.' },
+  'Flank Steak': { name:'פלאנק סטייק', desc:'פלאנק סטייק מבקר Creekstone Prime USDA. מוגש עם רוטב פלפלים המבוסס על פלפלים, ציר בקר, דמי־גלס, עגבנייה, חמאה עם קמח ושמן צ׳ילי. שמן צ׳ילי מוגש גם בנפרד.' },
+  'Ribeye': { name:'ריבאיי', desc:'ריבאיי מבקר Creekstone Prime USDA. מוגש עם תפוחי אדמה, תירס, שום קלוי ורוטב BBQ הבית.' },
+  'Braised Lamb Shank': { name:'שוק טלה בבישול ארוך', desc:'שוק טלה עם חומוס, רוטב עגבניות, נענע, עגבניות שרי ותפוחי אדמה קטנים. השוק מתבשל תחילה עם בצל, סלרי, גזר, טימין, רוזמרין, דמי־גלס ויין אדום.' },
+  'Gazpacho': { name:'גספצ׳ו', desc:'מרק עגבניות קר מעגבניות פלאטי, מלפפון, פלפל, מלח, סוכר, מיץ לימון ושמן זית. מוגש עם סלסת ירקות של עגבניות, מלפפונים, פלפלים ועגבניות מיובשות, בוראטה, מלח כמהין ובזיליקום טרי.' },
+  'Bouillabaisse': { name:'בויאבז', desc:'מרק פירות ים עם סיבס, וונגולה, שרימפס, קלמרי, תמנון וסקאלופ. בסיס הבויאבז עשוי שומר, פלפל, כרישה, שום, צ׳ילי, ג׳ינג׳ר, זעפרן, אוזו, יין לבן, הדרים, רוטב עגבניות, ציר דגים וקליפות שרימפס. מוגש עם קרוטוני שום.' },
+  'Lemon Orzo Soup': { name:'מרק לימון ואורזו', desc:'מרק עוף על בסיס ציר עוף עם גרידת לימון, פסטת אורזו וירך עוף בגריל.' },
+  'Broccolini': { name:'ברוקוליני', desc:'ברוקוליני בגריל עם גבינת גרביירה מחלב כבשים. לפני ההכנה הברוקוליני מושרה בשמן, סויה, ג׳ינג׳ר ושום. מוגש עם שמן זית ושמן עשבים.' },
+  'Crispy Sweet Potato': { name:'בטטה קריספית', desc:'צ׳יפס בטטה עם גבינת גרביירה ואיולי תפוז. הרוטב עשוי מיונז, גרידת ומיץ תפוז וסריראצ׳ה. גרביירה היא גבינת כבשים יוונית מסורתית עם מתיקות עדינה וניחוח קרמל.' },
+  'Coal-Roasted Potatoes': { name:'תפוחי אדמה על גחלים', desc:'תפוחי אדמה צעירים בבישול קונפי בשמן ולאחר מכן בגריל. מוגשים עם רוטב מיונז, יוגורט, לימון, חרדל, שמיר, עירית ושום.' },
+  'Grilled Vegetables': { name:'ירקות בגריל', desc:'ירקות בגריל: בצל אדום, פלפל, זוקיני ועגבניות שרי במרינדה. הירקות מושרים בתבלינים, אדג׳יקה יבשה, שמן זית ועירית.' },
+  'Grilled Corn': { name:'תירס בגריל', desc:'תירס בגריל.' },
+  'Dip Platter': { name:'מגש מטבלים', desc:'מגש מטבלים לחלוקה: לבנה מיוגורט כבשים, שמנת חמוצה וזיתים עם שום ועגבניות מיובשות; באבא גנוש מחציל קלוי, בצל אדום בגריל, שום, יוגורט, תרד ופטרוזיליה; מוחמרה מפלפלים מתוקים קלויים, אגוז מלך וסריראצ׳ה; חומוס עם טחינה, לימון ותבלינים; צזיקי מיובש עם יוגורט, מלפפון, מיונז, נענע ולימון.' },
+  'Pavlova': { name:'פבלובה', desc:'קינוח מרנג עם רוטב תותים, תותים טריים, קרם וניל ופטל מיובש.' },
+  'Azura Cheesecake': { name:'צ׳יזקייק Azura', desc:'עוגת גבינה על בסיס פיסטוק עם ופל. הקרם עשוי פילדלפיה, שמנת, ג׳לטין ווניל. מוגש עם רוטב תותים, פטל ופיסטוק.' },
+  'Tiramisu Crème Brûlée': { name:'טירמיסו קרם ברולה', desc:'קינוח על בסיס סבויארדי, קפה ואלכוהול — בייליס או רום. הקרם ברולה עשוי חלמון, שמנת, וניל וסוכר קנים.' },
+  'Orange & Lemongrass': { name:'תפוז ולמון גראס', desc:'ספוג תפוזים מביצים, קמח וסוכר, ספוג בסירופ תפוז. מוגש עם קצפת וג׳ל למון גראס.' },
+  'Mini Cannoli Selection': { name:'מבחר מיני קנולי', desc:'מיני קנולי עם בצק פריך וקרם ריקוטה, שמנת, שוקולד, תפוז ופיסטוק.' },
+  'Chocolate Tart': { name:'טארט שוקולד', desc:'טארטלט שוקולד מבצק פריך קקאו, גלייז קקאו מבריק ומוס שוקולד מריר עם שמנת.' },
+  'Azura': { name:'אזורה', desc:'אפרול מושרה בעוגיות ותותים, וודקה וניל, מיקס סאוור, סירופ סוכר, מחית תות וקצף.' },
+  'Apricot Croissant': { name:'קרואסון משמש', desc:'וויסקי בשטיפת חמאה, קורדיאל שקדים, ליקר משמש וקצף קרואסון.' },
+  'Passion Star Martini': { name:'פאשן סטאר מרטיני', desc:'וודקה וניל, מחית פסיפלורה, ליקר פסיפלורה, סירופ סוכר, וניל, מיקס סאוור ופרוסקו.' },
+  'Yummy Sour': { name:'יאמי סאוור', desc:'ג׳ין, ליקר קוקוס, ליקר מלון, סירופ למון גראס, ביטר אפרסק, מיקס סאוור וקצף.' },
+  'Strawberry & Tomato Negroni': { name:'נגרוני תות ועגבנייה', desc:'טקילה, קמפרי מושרה בתותים, ורמוט מתוק, ליקר עגבנייה, מלח וחומץ.' },
+  'Nut Milk Punch': { name:'נאט מילק פאנץ׳', desc:'וויסקי, ליקר קקאו, סירופ מקדמיה, פולי טונקה, מיקס סאוור, מובהר בחלב שקדים.' },
+  'Easy Rider': { name:'איזי ריידר', desc:'Amaro Averna, Frangelico, קרמל, מיקס סאוור וקצף.' },
+  'Mango Citrus Cake': { name:'עוגת מנגו והדרים', desc:'רום בשטיפת יוגורט מנגו, עוגייה, ליקר אפרסק, קורדיאל הדרים וקצף לימון־קלמנסי.' },
+  'Passion Fizz': { name:'פאשן פיז', desc:'רום מושרה בעלי קפיר ליים, פסיפלורה, וניל, מובהר בחלב בננה ורכיב חומצי.' },
+  'Bellini': { name:'בליני', desc:'מחית אפרסק, פרוסקו וסירופ סוכר.' },
+  'Mimosa': { name:'מימוזה', desc:'מחית מנדרינה, פרוסקו וקמפרי.' },
+  'French 75': { name:'פרנץ׳ 75', desc:'ג׳ין, מיקס סאוור, סירופ סוכר ופרוסקו.' },
+  'Negroni': { name:'נגרוני', desc:'ג׳ין, קמפרי ומיקס הוורמוט של Azura.' },
+  'Amaretto Sour': { name:'אמרטו סאוור', desc:'בורבון, אמרטו, ליקר משמש, סירופ סוכר, מיקס סאוור וקצף.' },
+  'Basil Smash': { name:'בזיל סמאש', desc:'ג׳ין, מיקס סאוור, סירופ סוכר ובזיליקום ירוק טרי.' },
+  'Penicillin': { name:'פניצילין', desc:'וויסקי סקוטי, סירופ ג׳ינג׳ר, סירופ דבש, מיקס סאוור וויסקי איילה.' },
+  'Dry Martini': { name:'דריי מרטיני', desc:'ג׳ין או וודקה, ורמוט יבש וביטר תפוז.' },
+  'Bloody Mary': { name:'בלאדי מרי', desc:'וודקה, מיקס Azura Mary, דבש, מיקס סאוור וסלרי.' },
+  'Grasshopper': { name:'גראסהופר', desc:'ליקר קקאו, ליקר מנטה ושמנת.' },
+  'Whiskey Sour': { name:'וויסקי סאוור', desc:'בורבון, מיקס סאוור, סירופ סוכר, ביטר אנגוסטורה וקצף.' },
+  'Aperol': { name:'אפרול', desc:'אפרול, פרוסקו ומים מוגזים.' },
+  'Mango & Citrus Mocktail': { name:'מוקטייל מנגו והדרים', desc:'פסיפלורה, קורדיאל הדרים, מי מנגו וקצף לימון־קלמנסי.' },
+  'Almond Mocktail': { name:'מוקטייל שקדים', desc:'קורדיאל שקדים, שקדים וקצף קרואסון.' },
+  'Clear Penicillin': { name:'פניצילין שקוף', desc:'סירופ ג׳ינג׳ר, סירופ דבש, מי גבינה משקדים ורכיב חומצי.' },
+  'Gin & Tonic N/A': { name:'ג׳ין וטוניק ללא אלכוהול', desc:'Tanqueray 0% עם Three Cents Aegean Tonic / Dry Tonic / Pink Soda.' },
+  'Bloody Mary N/A': { name:'בלאדי מרי ללא אלכוהול', desc:'מיקס Azura Mary, דבש, מיקס סאוור וסלרי.' },
+  'Gin Basil N/A': { name:'ג׳ין בזיליקום ללא אלכוהול', desc:'Tanqueray 0%, בזיליקום, סירופ סוכר ומיקס סאוור.' },
+};
+const HE_WINE_DESC_BY_EN = {
+  'Light, dry sparkling — fresh and approachable, perfect to start the evening. 🍽 aperitif, seafood, light snacks.':'יין מבעבע יבש וקליל, רענן ונגיש, מצוין לפתיחת הארוחה. 🍽 אפריטיף, פירות ים ומנות קלות.',
+  'Dry sparkling with a richer, creamier profile, closer in style to Champagne. 🍽 oysters, fish, seafood, aperitif.':'יין מבעבע יבש עם פרופיל עשיר וקרמי יותר, קרוב יותר לסגנון שמפניה. 🍽 צדפות, דגים, פירות ים ואפריטיף.',
+  'Dry, elegant Champagne with fine bubbles and a crisp finish. 🍽 oysters, seafood, fish, festive aperitif.':'שמפניה יבשה ואלגנטית עם בועות עדינות וסיומת חדה ורעננה. 🍽 צדפות, פירות ים, דגים ואפריטיף חגיגי.',
+  'Natural sparkling (pét-nat): lively, fruity and funky with a light yeasty note. 🍽 aperitif, light snacks, cheese.':'מבעבע טבעי בסגנון פט־נט: חי, פירותי ומעט פראי, עם נגיעה שמרית עדינה. 🍽 אפריטיף, נשנושים קלים וגבינות.',
+  'Light, dry white — fresh and food-friendly, never heavy. 🍽 fish, seafood, salads.':'יין לבן יבש וקליל, רענן וגסטרונומי, בלי תחושת כובד. 🍽 דגים, פירות ים וסלטים.',
+  'Light, dry white — neutral and very approachable. 🍽 salads, fish, light snacks.':'יין לבן יבש, קל ונגיש מאוד, עם אופי נקי ועדין. 🍽 סלטים, דגים ומנות קלות.',
+  'Fresh, dry white with vibrant acidity, citrus and herbaceous notes. 🍽 fish, salads, goat cheese, seafood.':'יין לבן יבש ורענן עם חמיצות חיה, הדרים ונגיעות עשבוניות. 🍽 דגים, סלטים, גבינת עיזים ופירות ים.',
+  'Dry white with a rounder profile: apple, citrus, occasionally creamy texture. 🍽 fish, chicken, creamy pasta.':'יין לבן יבש עם פרופיל עגול יותר: תפוח, הדרים ולעיתים מרקם קרמי. 🍽 דגים, עוף ופסטה ברוטב שמנתי.',
+  'Aromatic white with floral and fruity notes, soft and pleasant. 🍽 salads, fish, light snacks.':'יין לבן ארומטי עם ניחוחות פרחוניים ופירותיים, רך ונעים לשתייה. 🍽 סלטים, דגים ומנות קלות.',
+  'Crisp, mineral-driven white with a dry, sea-salt character. 🍽 seafood, fish, oysters.':'יין לבן חד ומינרלי, יבש, עם אופי מלוח־ימי. 🍽 פירות ים, דגים וצדפות.',
+  'Fresh, dry white with citrus, green notes and a gentle spice. 🍽 fish, vegetables, salads.':'יין לבן יבש ורענן עם הדרים, נגיעות ירוקות ותיבול עדין. 🍽 דגים, ירקות וסלטים.',
+  'Aromatic white with vibrant freshness; can feel slightly softer and fruitier. 🍽 Asian cuisine, spicy dishes, fish.':'יין לבן ארומטי ורענן מאוד, מעט רך ופירותי יותר באופי. 🍽 מטבח אסייתי, מנות מתובלות ודגים.',
+  'Fresh, dry rosé: light, fruity with berry notes and a dry finish. 🍽 salads, fish, seafood, light dishes.':'רוזה יבש ורענן: קל, פירותי, עם נגיעות פירות יער וסיומת יבשה. 🍽 סלטים, דגים, פירות ים ומנות קלות.',
+  'Orange wine: richer, gastronomic and slightly tannic. 🍽 cheese, vegetables, spices, sauced dishes.':'יין כתום עשיר וגסטרונומי יותר, עם טאניניות עדינה. 🍽 גבינות, ירקות, תבלינים ומנות עם רוטב.',
+  'Dry red with berry notes, good freshness and a food-friendly style. 🍽 meat, pasta, cheese.':'יין אדום יבש עם פרי יער, רעננות טובה וסגנון שמתאים מאוד לאוכל. 🍽 בשר, פסטה וגבינות.',
+  'Medium-bodied Italian red with cherry, bright acidity and a food-friendly finish. 🍽 pasta, meat, tomato-based sauces.':'אדום איטלקי בגוף בינוני, עם דובדבן, חמיצות בהירה וסיומת גסטרונומית. 🍽 פסטה, בשר ורטבים על בסיס עגבניות.',
+  'Light-bodied red with soft tannins, berry notes and elegant character. 🍽 duck, tuna, chicken, light meat.':'יין אדום קל־גוף עם טאנינים רכים, פרי אדום ואופי אלגנטי. 🍽 ברווז, טונה, עוף ובשרים קלים.',
+  'Spiced medium-to-full-bodied red with dark berries and peppery notes. 🍽 lamb, meat, grilled dishes.':'אדום מתובל בגוף בינוני עד מלא, עם פירות יער כהים ונגיעות פלפל. 🍽 טלה, בשר ומנות גריל.',
+  'Full-bodied red with dark berries, spice and firm structure. 🍽 grilled meat, lamb, aged cheeses.':'אדום מלא־גוף עם פירות יער כהים, תבלינים ומבנה מוצק. 🍽 בשר על הגריל, טלה וגבינות מיושנות.',
+  'Full-bodied red with dark berries, oak and firm structure. 🍽 meat, steak, BBQ.':'אדום מלא־גוף עם פירות יער כהים, עץ אלון ומבנה מוצק. 🍽 בשר, סטייק וברביקיו.',
+  'Classic Bordeaux blend: elegant structure, blackcurrant and oak. 🍽 meat, lamb, grilled dishes.':'בלנד בורדו קלאסי: מבנה אלגנטי, קסיס ועץ אלון. 🍽 בשר, טלה ומנות גריל.',
+  'Fruit-forward, full-bodied red with a soft texture and ripe berries. 🍽 steak, BBQ, grilled meat.':'אדום מלא־גוף ופירותי, עם מרקם רך ופירות יער בשלים. 🍽 סטייק, ברביקיו ובשר על הגריל.',
+  'Complex red: dry, tannic, with aromas of cherry, spice and oak aging. 🍽 truffle, meat, aged cheeses.':'אדום מורכב, יבש וטאני, עם ארומות של דובדבן, תבלינים ויישון בעץ. 🍽 כמהין, בשר וגבינות מיושנות.',
+  'Gastronomic-style wine — a great match for food. 🍽 fish or meat depending on dish, snacks.':'יין בסגנון גסטרונומי, כזה שנבנה במיוחד לצד אוכל. 🍽 דגים או בשר לפי אופי המנה, וגם מנות קלות.'
+};
+const HE_BAR_DESCRIPTIONS = {
+  'Ginger & Mango':'סירופ ג׳ינג׳ר, מי מנגו, מיקס חומציות ולימונדת מנגו. אקזוטי ומתובל.',
+  'Grapefruit & Passion Fruit':'מחית פסיפלורה, מנדרינה, מיקס חומציות ולימונדת אשכולית ורודה. טרופי ורענן.',
+  'Classic Lemonade':'קורדיאל נענע, מיקס חומציות וסירופ סוכר. לימונדה קלאסית ומרעננת עם נענע.',
+  'Basil & Elderflower':'סירופ סמבוק, בזיליקום טרי, מיקס חומציות ולימונדת עלי תאנה. פרחוני ועשבוני.',
+  'Acqua Panna':'מים מינרליים ללא גז מטוסקנה, איטליה. טעם רך ומינרליות נמוכה.',
+  'San Pellegrino':'מים מינרליים מוגזים מלומברדיה, איטליה. בועות עדינות וטעם מינרלי מאוזן.',
+  'Cola / Cola Zero / Sprite / Sprite Zero':'קוקה־קולה, קולה זירו, ספרייט וספרייט זירו. זירו ללא סוכר; ספרייט בטעמי לימון־ליים.',
+  'Thomas Henry Mango Soda':'סודה פרימיום גרמנית בטעם מנגו. מצוינת עם רום או וודקה.',
+  'Three Cents Pink Grapefruit':'סודה יוונית מאשכולית ורודה. מרירה, מרעננת ופופולרית עם ג׳ין.',
+  'Three Cents Fig Leaf':'סודה יוונית בעלי תאנה. טעם בוטני וירקרק, מתאימה כמיקסר לג׳ין.',
+  'Three Cents Tonic Water':'טוניק קלאסי עם מרירות כינין. מיקסר בסיסי לג׳ין וטוניק.',
+  'Three Cents Dry Tonic':'טוניק יבש, פחות מתוק ויותר מריר. מדגיש את האופי של הג׳ין.',
+  'Three Cents Aegean Tonic':'טוניק אגאי עם נגיעות עשבי ים. מתאים במיוחד ל־Gin Mare ולג׳ינים ים־תיכוניים.',
+  'Dinkelacker Privat':'פילזנר גרמני מאוזן עם מרירות כשותית נעימה. שטוטגרט, גרמניה.',
+  'Schwaben Brau Das Helle':'לאגר Helles גרמני, חלק ומאלטי, עם מרירות קלה. קלאסיקה שוואבית.',
+  'Sanwald Hefeweizen':'בירת חיטה גרמנית לא מסוננת. ניחוחות בננה וציפורן, עכורה וזהובה.',
+  'Schwaben Brau Das Schwarze':'בירה כהה גרמנית עם נגיעות שוקולד וקרמל. חלקה ולא מרירה.',
+  'Ketel One':'וודקה הולנדית ממזקקה משפחתית משנת 1691. נקייה, דגנית, עם רמזי הדרים.',
+  'Belvedere':'וודקת שיפון פולנית יוקרתית. מרקם קרמי, מרירות רכה וסיומת וניל.',
+  'Cîroc':'וודקה צרפתית מענבים ולא מדגן. פירותית, פרחונית וקלילה.',
+  'Gin Mare':'ג׳ין ים־תיכוני מספרד: זיתים, טימין, בזיליקום ורוזמרין. מצוין עם Aegean Tonic.',
+  'Nordes':'ג׳ין מגליסיה שבספרד, על בסיס אלבריניו. פרחוני, קליל, עם נגיעה ימית.',
+  "Hendrick's":'ג׳ין סקוטי עם מלפפון וורדים. לא שגרתי ופרחוני; מומלץ עם פרוסת מלפפון.',
+  'Roku Gin':'ג׳ין יפני מבית Suntory עם שישה בוטניקלס, כולל סאקורה, יוזו ותה ירוק. עדין ומדויק.',
+  'The Botanist':'ג׳ין סקוטי מאיילה עם 22 בוטניקלס. הדרי, עשבוני ומורכב.',
+  'Tanqueray No. Ten':'ג׳ין לונדוני פרימיום עם הדרים טריים: אשכולית, תפוז וליים. מושלם למרטיני.',
+  'Monkey 47':'ג׳ין מהיער השחור בגרמניה עם 47 בוטניקלס ו־47% אלכוהול. מורכב, מתובל, עם לינגונברי.',
+  'Portofino Dry Gin':'ג׳ין איטלקי עם בוטניקלס מליגוריה, כולל ורד, טימין ובזיליקום. פרימיום.',
+  'Capucana Handcrafted Cachaça':'קשאסה ברזילאית מתזקיק קנה סוכר. עשבונית ופירותית, בסיס לקאיפיריניה.',
+  'Plantation Original Dark':'רום כהה מברבדוס וטרינידד. קרמל, וניל ותבלינים; מתאים לקוקטיילים כהים.',
+  'Plantation Pineapple':'רום Plantation מושרה באננס. טרופי ומתוק, מתאים לפיניה קולדה ודאקירי.',
+  'Plantation Xaymaca Special Dry':'רום ג׳מייקני עם אופי פירותי בולט: בננה וקליפת הדרים. לאוהבי רום.',
+  'Diplomatico Reserva Exclusiva':'רום ונצואלי כהה, מיושן 12 שנה. שוקולד, פירות יבשים ווניל. מצוין נקי.',
+  'Zacapa 23':'רום גואטמלי בשיטת סולרה. קרמל, תבלינים ושוקולד. רום לשתייה איטית.',
+  'Zacapa XO':'הקצה העליון של Zacapa, בסיומת חביות קוניאק XO. יוקרתי: שוקולד, עץ ווניל.',
+  'Don Papa 7 Y.O.':'רום פיליפיני מיושן 7 שנים. וניל, דבש וסוכר קנים. נהדר לשתייה נקייה.',
+  'Don Papa Masskara':'Don Papa לא מיושן, קל ומתוק יותר מהגרסה בת 7 השנים. תווית חגיגית.',
+  'Patron Silver':'טקילה בלנקו מקסיקנית. פרחונית, הדרית ונקייה. מושלמת למרגריטה.',
+  'Patron Reposado':'מיושנת חודשיים בעץ אלון. וניל ועץ משלימים את ההדרים; חלקה יותר מבלנקו.',
+  'Patron Anejo':'מיושנת מעל שנה. קרמל, עץ ותבלינים חמים. טקילה לשתייה נקייה, אפשר עם מלח.',
+  'Montelobos Espadin':'מזקאל מקסיקני מאגבת אספדין. מעושן, כבולי ומובהק — לא טקילה. לאוהבי הרפתקאות.',
+  'Clase Azul Plata':'טקילה בלנקו יוקרתית בבקבוק קרמי. פרחונית, חלקה ומעט מתוקה.',
+  'Clase Azul Reposado':'Clase Azul מיושנת. קרמל, וניל ועץ. אחת מטקילות הפרימיום הפופולריות ביותר.',
+  'Clase Azul Mezcal Durango':'מזקאל מאגבה נדירה מדורנגו. מעושן, פרחוני ואדמתי. למביני עניין.',
+  'Poli Grappa Sarpa Oro':'גראפה איטלקית מגפת ענבי בורדו ומרלו. זהובה, מיושנת בעץ ורכה יחסית לגראפה.',
+  'Nonino Grappa Moscato':'גראפה מגפת ענבי מוסקט. ארומה פרחונית וענבית, רכה יותר מגראפה קלאסית.',
+  'Pisco Barsol Primero Quebranta':'פיסקו פרואני מענבי Quebranta. פירותי ולא מיושן. בסיס מצוין לפיסקו סאוור.',
+  'Courvoisier VSOP':'קוניאק צרפתי VSOP, מיושן 4-10 שנים. פירות יבשים, וניל ועץ. מתאים לסיידקאר או אולד פאשנד.',
+  'Metaxa Grande Fine':'ברנדי יווני, בלנד של ברנדי ויין מוסקט. מעט מתקתק ופירותי; אינו קוניאק.',
+  'Hennessy XO':'קוניאק XO אגדי, מיושן מעל 10 שנים. שוקולד, תבלינים, פירות יבשים וסיומת ארוכה. יוקרתי.',
+  'Martell Cordon Bleu':'קוניאק אייקוני מגראנד שמפיין. פרחוני, אגוזי, עם עץ עדין.',
+  'Aperol':'אפריטיף איטלקי מריר־מתוק. תפוז ורוברב. בסיס לאפרול שפריץ. 11% אלכוהול.',
+  'Carpano Antica Formula':'ורמוט מתוק איטלקי בסגנון רוסו. וניל, קינמון ומרירות. מתאים לנגרוני ולמנהטן.',
+  'Dolin Rouge / Dry / Blanc':'ורמוט צרפתי משאמברי. Rouge מתוק, Dry יבש, Blanc לבן ומתוק.',
+  'Noilly Prat Original Dry':'ורמוט יבש צרפתי קלאסי. מרכיב חיוני בדריי מרטיני.',
+  'Campari':'ביטר אדום איטלקי. מריר, הדרי ועשבוני. בסיס לנגרוני, אמריקנו ושפריץ.',
+  'Cocchi Storico Vermouth di Torino':'ורמוט מתוק מטורינו עם כינין וורדים. עשיר, אידיאלי לנגרוני ולמנהטן.',
+  'Cocchi Extra Dry':'ורמוט איטלקי אקסטרה־דריי. הדרי ומינרלי, מצוין למרטיני.',
+  'Cynar':'אמארו איטלקי המבוסס על ארטישוק. מריר ואדמתי. מתאים על קרח או בקוקטיילים.',
+  'Punt e Mes':'ורמוט מטורינו עם מרירות מודגשת. שותף אינטנסיבי לנגרוני.',
+  'Fernet Branca':'אמארו איטלקי מ־27 עשבים. מר מאוד, מנטולי, דג׳סטיף קלאסי.',
+  'Amaro Averna':'אמארו סיציליאני. קרמל, הדרים ועשבים. פחות מר מפרנט, דג׳סטיף פופולרי.',
+  'Amaro di Angostura':'אמארו קריבי מטרינידד. תבלינים, גנציאנה והדרים; רך יותר מאמארו אירופי.',
+  'Vecchio Amaro del Capo':'אמארו מקלבריה מ־29 עשבים. מוגש קר מאוד; מתובל והדרי.',
+  'Silvia Carta Limoncello':'לימונצ׳לו מסרדיניה מקליפות לימון. בהיר ומתוק. דג׳סטיף, מומלץ קר.',
+  'Amaretto Disaronno':'ליקר שקדים איטלקי. מתוק ואגוזי. בסיס לאמרטו סאוור.',
+  'Skinos Mastiha':'ליקר יווני ממסטיקה, שרף מהאי כיוס. ייחודי, שרפי ואורני.',
+  'Frangelico':'ליקר אגוזי לוז איטלקי. אגוזי ושוקולדי. בקבוק בצורת נזיר.',
+  'Crème de Cassis':'ליקר דומדמניות שחורות צרפתי. פירותי ומתוק, משמש בקיר רויאל.',
+  'Bumbu Cream':'ליקר קרם רום מברבדוס. קוקוס, וניל ותבלינים — כמו גלידת תבלינים.',
+  'Chambord':'ליקר צרפתי של פטל ואוכמניות. טעם פירות יער עשיר, מתאים לקיר ולקוסמופוליטן.',
+  'St. Germain':'ליקר סמבוק צרפתי. פרחוני, עם אופי אגסי. מרכיב קוקטיילים אופנתי מאוד.',
+  'Bénédictine':'ליקר עשבים צרפתי של נזירים, מ־27 עשבים. מתובל, דבשי ומורכב.',
+  'Grand Marnier':'ליקר תפוזים צרפתי על בסיס קוניאק. מתאים למרגריטה, קוסמופוליטן וסיידקאר.',
+  'Absente Van Gogh':'אבסינת צרפתי עם לענה. אניס ועשבים. מוגש עם סוכר ומים קרים.',
+  'Chivas Regal 18 YO':'בלנדד סקוטש מיושן 18 שנה. פירות יבשים, שוקולד מריר ועץ. מתנה קלאסית.',
+  'Chivas Regal 21 YO Royal Salute':'בלנד יוקרתי בן 21 שנה. מרקם קרמי, תבלינים ופירות יבשים. רמת פרימיום גבוהה.',
+  'Chivas Regal 25 YO':'פסגת Chivas. שוקולד, אגוזים, עור וסיומת ארוכה. קלאסה גבוהה.',
+  'Glenfiddich 12 YO':'סינגל מאלט אייקוני מספייסייד. אגס, עץ ווניל. כניסה מצוינת לעולם הסינגל מאלט.',
+  'Glenfiddich 18 YO':'מיושן בחביות ספרדיות ואמריקאיות. תאנה, עץ ופרי טרופי.',
+  'The Balvenie 18 YO Pedro Ximenez Cask':'ספייסייד בסיומת חביות שרי PX. צימוק, תאנה, דבש ושוקולד. מתוק ועשיר.',
+  'The Balvenie 21 YO Port Wood':'סיומת בחביות פורט. פירות יער אדומים, וניל וקינמון. מעודן, עם סיומת ארוכה.',
+  'Macallan 12 YO Double Cask':'ספייסייד בחביות אלון אמריקאי וספרדי. וניל, קרמל ופירות יבשים. הכניסה הקלאסית ל־Macallan.',
+  'Macallan 15 YO Double Cask':'עשיר יותר מה־12 שנה. שוקולד, ג׳ינג׳ר, לימון ועץ. מצוין לשתייה איטית.',
+  'Macallan 18 YO Double Cask':'ספינת הדגל של Double Cask. תבלינים, פירות יבשים, עץ ושוקולד. לשתייה נקייה בלבד.',
+  'Laphroaig Select':'וויסקי מאיילה. כבול, עשן, מלח ים ווניל. עדין יותר מ־10 שנים למתחילים.',
+  'Ardbeg 10':'עשן עוצמתי, קפה ולימון. אחד הסינגל מאלטים המעושנים הטובים בעולם.',
+  'Bruichladdich Octomore 14.1':'מהוויסקים המעושנים ביותר בעולם. עשן קיצוני ומורכבות גבוהה. לחובבים מנוסים.',
+  'West Cork Bog Oak':'בלנד אירי מיושן בחביות אלון ביצה. חלק, עם רמז כבולי. יוצא דופן.',
+  'Redbreast 12 YO':'וויסקי אירי Pot Still מהטובים שיש. פרי, תבלינים ואגוזיות. ללא כבול, חלק מאוד.',
+  'Woodford Reserve Bourbon':'בורבון פרימיום מקנטקי. וניל, קרמל, דובדבן ותבלינים. נהדר באולד פאשנד.',
+  'Rittenhouse Straight Rye':'וויסקי ריי אמריקאי. מתובל ומפולפל, קלאסי למנהטן ולוויסקי סאוור.',
+  'Jim Beam Single Barrel':'בורבון מחבית יחידה, כל חבית עם אופי משלה. מורכב יותר מ־Jim Beam הרגיל.',
+  'Gentleman Jack':'Jack Daniel’s עם סינון פחם כפול. חלק ומתוק יותר מהגרסה הרגילה.',
+  "Jack Daniel's Single Barrel":'ה־Jack Daniel’s הטוב ביותר, מחבית יחידה. עץ, וניל, קרמל ועשן.',
+  'Nikka From The Barrel':'בלנד יפני ישירות מהחבית, 51.4%. עשיר, עץ, שוקולד ותבלינים. אייקוני.',
+  'Hibiki Japanese Harmony':'בלנד יפני הרמוני מבית Suntory. פרחוני, דבשי, קליפת תפוז ועץ. אלגנטי.',
+};
+function heWineDescription(i, fallbackDesc) {
+  const original = i?.desc_en || fallbackDesc || '';
+  const grapes = extractGrapes(original);
+  const base = stripGrapes(original);
+  const translated = HE_WINE_DESC_BY_EN[base] || 'יין יבש ואלגנטי עם אופי גסטרונומי, מתאים לליווי מנות מהתפריט.';
+  return `${translated}${grapes ? ` (${grapes})` : ''}`;
+}
+function heBarDescription(i) {
+  if (!i) return '';
+  if (HE_BAR_DESCRIPTIONS[i.name]) return HE_BAR_DESCRIPTIONS[i.name];
+  const cat = catLabel(i.cat);
+  return `${i.name} — ${cat} בסגנון פרימיום, עם פרופיל טעם אלגנטי שמתאים לשתייה נקייה או לשילוב בקוקטיילים.`;
+}
+function isWineSectionItem(i) {
+  return Boolean(i && /вина|игрист|шампан|полбутыл|по бокалам|красные|белые|розовые/i.test(i.cat || ''));
+}
+function isBarSectionItem(i) {
+  return Boolean(i && !isWineSectionItem(i) && !i.name_en && !i.name_ru && i.desc_en);
+}
+function heAutoDesc(i) {
+  if (isWineSectionItem(i)) return heWineDescription(i, i.desc_en || i.desc);
+  if (isBarSectionItem(i)) return heBarDescription(i);
+  return '';
 }
 function normalizeMenuSearch(value) {
   return (value || '')
@@ -770,12 +1172,12 @@ function normalizeMenuSearch(value) {
     .replace(/ё/g, 'е')
     .replace(/[’‘`´]/g, "'")
     .replace(/,/g, '.')
-    .replace(/[^a-zа-я0-9.]+/g, ' ')
+    .replace(/[^a-zа-я\u0590-\u05ff0-9.]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 function wineVolumeSearchAliases(i) {
-  const text = normalizeMenuSearch([i.cat, CAT_EN[i.cat], i.name, i.vol].join(' '));
+  const text = normalizeMenuSearch([i.cat, CAT_EN[i.cat], CAT_HE[i.cat], i.name, i.vol].join(' '));
   const aliases = [];
   if (text.includes('375') || text.includes('half bottle') || text.includes('полбутыл')) {
     aliases.push('0.375 0.375l 0.375 l 0.375 л 375 375ml 375 ml 375 мл half bottle half-bottle halfbottle полбутылка полбутылки');
@@ -795,11 +1197,11 @@ function wineNameSearchAliases(i) {
 }
 function itemSearchText(sec, i) {
   if (sec === 'kitchen') {
-    return normalizeMenuSearch([i.name, i.name_en, i.name_ru].filter(Boolean).join(' '));
+    return normalizeMenuSearch([i.name, i.name_en, i.name_ru, heItemText(i).name, heItemText(i).desc].filter(Boolean).join(' '));
   }
   const parts = [
-    i.cat, CAT_EN[i.cat], i.name, i.name_en, i.name_ru,
-    i.desc, i.desc_en, i.desc_ru, i.price, i.vol
+    i.cat, CAT_EN[i.cat], CAT_HE[i.cat], i.name, i.name_en, i.name_ru, heItemText(i).name,
+    i.desc, i.desc_en, i.desc_ru, heItemText(i).desc, heAutoDesc(i), i.price, i.vol
   ];
   if (sec === 'wine') {
     parts.push(i.img, wineVolumeSearchAliases(i), wineNameSearchAliases(i));
@@ -808,7 +1210,8 @@ function itemSearchText(sec, i) {
 }
 const WINE_TEXT = {
   ru: { profile:'Профиль', notes:'Ноты', pairings:'С чем подать', composition:'Состав', body:'Тело', acidity:'Кислотность', tannins:'Танины', sweetness:'Сладость' },
-  en: { profile:'Profile', notes:'Notes', pairings:'Pair with', composition:'Composition', body:'Body', acidity:'Acidity', tannins:'Tannins', sweetness:'Sweetness' }
+  en: { profile:'Profile', notes:'Notes', pairings:'Pair with', composition:'Composition', body:'Body', acidity:'Acidity', tannins:'Tannins', sweetness:'Sweetness' },
+  he: { profile:'פרופיל', notes:'ארומות', pairings:'התאמות מהתפריט', composition:'הרכב זנים', body:'גוף', acidity:'חמיצות', tannins:'טאנינים', sweetness:'מתיקות' }
 };
 const WINE_MODAL_TEXT = {
   ru: {
@@ -828,6 +1231,15 @@ const WINE_MODAL_TEXT = {
     oakDefault:'Oak / aging in the wine style',
     back:'Back',
     close:'Close'
+  },
+  he: {
+    about:'על היין',
+    pairings:'עם מה מומלץ להגיש',
+    grape:'זן ענבים',
+    oak:'יישון',
+    oakDefault:'עץ / יישון בסגנון היין',
+    back:'חזרה',
+    close:'סגירה'
   }
 };
 const WINE_STORAGE_NUMBERS = [
@@ -990,6 +1402,36 @@ const WINE_NOTES = [
   { key:'chocolate', icon:'🍫', ru:'Какао', en:'Cocoa', terms:['cocoa','chocolate','какао','шоколад','malbec','amarone','cabernet'] },
   { key:'almond', icon:'◒', ru:'Миндаль', en:'Almond', terms:['almond','миндаль','soave','garganega'] },
 ];
+const WINE_NOTE_HE = {
+  cherry:'דובדבן',
+  darkBerries:'פירות יער כהים',
+  plum:'שזיף',
+  citrus:'הדרים',
+  apple:'תפוח',
+  flowers:'פרחים',
+  herbs:'עשבי תיבול',
+  earth:'אדמה',
+  oak:'עץ אלון',
+  spice:'תבלינים',
+  mineral:'מינרליות',
+  cream:'קרמיות',
+  tropical:'פרי טרופי',
+  pear:'אגס',
+  stoneFruit:'אפרסק',
+  toast:'בריוש',
+  honey:'דבש',
+  rose:'ורדים',
+  leather:'עור',
+  tomato:'עגבנייה',
+  saline:'מליחות',
+  smoke:'עשן',
+  chocolate:'קקאו',
+  almond:'שקד',
+};
+function wineNoteLabel(note) {
+  if (LANG === 'he') return WINE_NOTE_HE[note.key] || note.en || note.ru;
+  return note[LANG] || note.ru;
+}
 const WINE_TASTING_RULES = [
   { terms:['ruinart blanc de blancs','blanc de blancs'], profile:{body:3,acidity:4,tannins:1,sweetness:1}, notes:['citrus','apple','toast','mineral'], ru:'Минеральное Blanc de Blancs из Chardonnay: лимон, зелёное яблоко и тонкая бриошь, сухой длинный финиш.', en:'Mineral Blanc de Blancs from Chardonnay: lemon, green apple and fine brioche with a dry, long finish.' },
   { terms:['ruinart rose'], profile:{body:3,acidity:4,tannins:1,sweetness:1}, notes:['cherry','citrus','flowers','toast'], ru:'Элегантное розовое шампанское: красная ягода, цитрус и лёгкая пряность Pinot Noir на кремовой текстуре.', en:'Elegant rosé Champagne: red berries, citrus and a light Pinot Noir spice on a creamy texture.' },
@@ -1112,8 +1554,8 @@ const WINE_GLASS_LOOKUP = Object.fromEntries(
   Object.entries(WINE_GLASS_TYPES).flatMap(([type, names]) => names.map(name => [normalizeWineName(name), type]))
 );
 const WINE_GLASS_LABELS = {
-  bordeaux: { ru:'Бордо', en:'Bordeaux' },
-  burgundy: { ru:'Бургундия', en:'Burgundy' }
+  bordeaux: { ru:'Бордо', en:'Bordeaux', he:'בורדו' },
+  burgundy: { ru:'Бургундия', en:'Burgundy', he:'בורגון' }
 };
 function wineGlassType(i) {
   return WINE_GLASS_LOOKUP[normalizeWineName(i && i.name)] || '';
@@ -1128,7 +1570,7 @@ function renderWineGlassMark(i) {
   const type = wineGlassType(i);
   if (!type) return '';
   const label = (WINE_GLASS_LABELS[type] && (WINE_GLASS_LABELS[type][LANG] || WINE_GLASS_LABELS[type].ru)) || type;
-  const aria = LANG === 'en' ? `${label} glass` : `Бокал ${label}`;
+  const aria = LANG === 'he' ? `${uiText('glass')} ${label}` : (LANG === 'en' ? `${label} glass` : `Бокал ${label}`);
   return `<div class="wine-glass-mark wine-glass-mark--${type}" aria-label="${aria}" title="${aria}">${wineGlassSvg(type)}<span>${label}</span></div>`;
 }
 let wineStorageLookupCache = null;
@@ -1157,7 +1599,8 @@ function resolveWineContent(i, desc, grapes) {
   const t = wineSearchText(i, desc, grapes);
   return WINE_TASTING_RULES.find(rule => hasAnyNormalized(t, rule.terms));
 }
-function wineContentDescription(content, fallbackDesc) {
+function wineContentDescription(content, fallbackDesc, item) {
+  if (LANG === 'he') return heWineDescription(item, item?.desc_en || fallbackDesc);
   if (content) return LANG === 'en' ? (content.en || content.ru) : (content.ru || content.en);
   return stripWineServiceNotes(fallbackDesc);
 }
@@ -1326,7 +1769,7 @@ function renderWineCatalogue(i, desc, grapes, content) {
       <section class="wine-notes">
         <div class="wine-detail-title">${labels.notes}</div>
         <div class="wine-notes-list">
-          ${notes.map(note => `<div class="wine-note"><span class="wine-note-icon">${note.icon}</span><span>${note[LANG] || note.ru}</span></div>`).join('')}
+          ${notes.map(note => `<div class="wine-note"><span class="wine-note-icon">${note.icon}</span><span>${wineNoteLabel(note)}</span></div>`).join('')}
         </div>
       </section>
       <section class="wine-pairings">
@@ -1344,10 +1787,10 @@ function wineBlendSummary(i, grapes) {
 }
 function wineOakSummary(desc) {
   const t = (desc || '').toLowerCase();
-  if (hasAny(t, ['французский дуб', 'french oak'])) return LANG === 'en' ? 'French oak' : 'Французский дуб';
-  if (hasAny(t, ['словенский дуб', 'slavonian oak'])) return LANG === 'en' ? 'Slavonian oak' : 'Словенский дуб';
-  if (hasAny(t, ['американский дуб', 'american oak'])) return LANG === 'en' ? 'American oak' : 'Американский дуб';
-  if (hasAny(t, ['oak', 'дуб'])) return LANG === 'en' ? 'Oak aging' : 'Выдержка в дубе';
+  if (hasAny(t, ['французский дуб', 'french oak'])) return LANG === 'he' ? 'אלון צרפתי' : (LANG === 'en' ? 'French oak' : 'Французский дуб');
+  if (hasAny(t, ['словенский дуб', 'slavonian oak'])) return LANG === 'he' ? 'אלון סלבוני' : (LANG === 'en' ? 'Slavonian oak' : 'Словенский дуб');
+  if (hasAny(t, ['американский дуб', 'american oak'])) return LANG === 'he' ? 'אלון אמריקאי' : (LANG === 'en' ? 'American oak' : 'Американский дуб');
+  if (hasAny(t, ['oak', 'дуб'])) return LANG === 'he' ? 'יישון בעץ אלון' : (LANG === 'en' ? 'Oak aging' : 'Выдержка в дубе');
   return '';
 }
 function winePairingIcon(dish) {
@@ -1371,7 +1814,7 @@ function renderWineModal(index) {
   const desc = itemDesc(i);
   const grapes = extractGrapes(desc);
   const content = resolveWineContent(i, desc, grapes);
-  const cleanDesc = wineContentDescription(content, desc);
+  const cleanDesc = wineContentDescription(content, desc, i);
   const profile = wineProfile(i, desc, grapes, content);
   const notes = wineNotes(i, desc, grapes, content);
   const pairings = winePairingNames(i, desc, grapes);
@@ -1390,7 +1833,7 @@ function renderWineModal(index) {
   return `
     <div class="wine-modal-hero">
       <div class="wine-modal-bottle">
-        <img src="${i.img || FALLBACK}" alt="${name}" onerror="this.onerror=null;this.src='${FALLBACK}'">
+        <img src="${i.img || FALLBACK}" alt="${name}" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'">
       </div>
       <div class="wine-modal-info">
         <div class="wine-modal-category">${catLabel(i.cat)}</div>
@@ -1402,7 +1845,7 @@ function renderWineModal(index) {
         </div>
         <div class="wine-modal-profile">${profileRows}</div>
         <div class="wine-modal-notes">
-          ${notes.map(note => `<div class="wine-modal-note"><span class="wine-modal-note-icon">${note.icon}</span><span>${note[LANG] || note.ru}</span></div>`).join('')}
+          ${notes.map(note => `<div class="wine-modal-note"><span class="wine-modal-note-icon">${note.icon}</span><span>${wineNoteLabel(note)}</span></div>`).join('')}
         </div>
       </div>
     </div>
@@ -1419,16 +1862,16 @@ function renderWineModal(index) {
 }
 
 const TAB_LABELS = {
-  kitchen:   { ru: '🍽 Кухня',    en: '🍽 Kitchen' },
-  bar:       { ru: '🍹 Бар',      en: '🍹 Bar' },
-  wine:      { ru: '🍷 Вино',     en: '🍷 Wine' },
-  cocktails: { ru: '🍸 Коктейли', en: '🍸 Cocktails' },
+  kitchen:   { ru: '🍽 Кухня',    en: '🍽 Kitchen', he: '🍽 מטבח' },
+  bar:       { ru: '🍹 Бар',      en: '🍹 Bar', he: '🍹 בר' },
+  wine:      { ru: '🍷 Вино',     en: '🍷 Wine', he: '🍷 יין' },
+  cocktails: { ru: '🍸 Коктейли', en: '🍸 Cocktails', he: '🍸 קוקטיילים' },
 };
 const SEARCH_PH = {
-  kitchen:   { ru: '🔍 Поиск по блюдам...',    en: '🔍 Search dishes...' },
-  bar:       { ru: '🔍 Поиск по напиткам...',  en: '🔍 Search drinks...' },
-  wine:      { ru: '🔍 Поиск по вину...',       en: '🔍 Search wines...' },
-  cocktails: { ru: '🔍 Поиск по коктейлям...', en: '🔍 Search cocktails...' },
+  kitchen:   { ru: '🔍 Поиск по блюдам...',    en: '🔍 Search dishes...', he: '🔍 חיפוש מנות...' },
+  bar:       { ru: '🔍 Поиск по напиткам...',  en: '🔍 Search drinks...', he: '🔍 חיפוש משקאות...' },
+  wine:      { ru: '🔍 Поиск по вину...',       en: '🔍 Search wines...', he: '🔍 חיפוש יינות...' },
+  cocktails: { ru: '🔍 Поиск по коктейлям...', en: '🔍 Search cocktails...', he: '🔍 חיפוש קוקטיילים...' },
 };
 function updateTabLabels() {
   ['kitchen','bar','wine','cocktails'].forEach(sec => {
@@ -1439,11 +1882,14 @@ function updateTabLabels() {
   });
 }
 function setLang(lang) {
-  LANG = lang;
-  document.getElementById('btn-ru').classList.toggle('active', lang==='ru');
-  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  LANG = LANG_LIST.includes(lang) ? lang : 'ru';
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  const activeBtn = document.getElementById('btn-' + LANG);
+  if (activeBtn) activeBtn.classList.add('active');
   const sub = document.getElementById('header-subtitle');
-  if (sub) sub.textContent = lang==='en' ? "WAITER'S GUIDE" : 'СПРАВОЧНИК ДЛЯ ОФИЦИАНТОВ';
+  if (sub) sub.textContent = uiText('subtitle');
   updateTabLabels();
   // re-render ALL sections so switching tabs always shows correct language
   ['kitchen', 'bar', 'wine', 'cocktails'].forEach(sec => renderSection(sec));
@@ -2366,8 +2812,8 @@ function renderSection(sec, filter = "") {
     grid.innerHTML = `
       <div class="empty" style="grid-column:1/-1">
         <div class="empty-icon">${sec === "kitchen" ? "🍽" : "🍷"}</div>
-        <div style="font-weight:700;color:#1f2f46;margin-bottom:8px">${LANG==='en' ? 'Section coming soon' : 'Раздел в разработке'}</div>
-        <div style="font-size:0.82rem;color:#756c60">${LANG==='en' ? 'Send us the menu — we\'ll add it.' : 'Пришли список позиций — добавим.'}</div>
+        <div style="font-weight:700;color:#1f2f46;margin-bottom:8px">${uiText('comingSoon')}</div>
+        <div style="font-size:0.82rem;color:#756c60">${uiText('sendMenu')}</div>
       </div>`;
     if (countEl) countEl.textContent = "";
     buildCats(sec);
@@ -2381,10 +2827,10 @@ function renderSection(sec, filter = "") {
     const categoryEnabled = !(sec === 'wine' && f);
     return (categoryEnabled ? categoryMatch : true) && searchMatch;
   });
-  if (countEl) countEl.textContent = visible.length + (LANG==='en' ? " items" : " поз.");
+  if (countEl) countEl.textContent = `${visible.length} ${uiText('itemCount')}`;
 
   if (!visible.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔍</div>${LANG==='en' ? 'Nothing found' : 'Ничего не найдено'}</div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔍</div>${uiText('nothingFound')}</div>`;
     return;
   }
 
@@ -2405,13 +2851,13 @@ function renderSection(sec, filter = "") {
     const desc = itemDesc(i);
     const grapes = sec === 'wine' ? extractGrapes(desc) : '';
     const wineContent = sec === 'wine' ? resolveWineContent(i, desc, grapes) : null;
-    const cleanDesc = sec === 'wine' ? wineContentDescription(wineContent, desc) : desc;
+    const cleanDesc = sec === 'wine' ? wineContentDescription(wineContent, desc, i) : desc;
     const storageNumber = sec === 'wine' ? wineStorageNumber(i) : '';
     const imageClick = sec === 'wine'
       ? `onclick="event.stopPropagation();openWineModal(${wineIndex})"`
       : `onclick='openLightbox(${JSON.stringify(lightboxSrc)})'`;
     const media = hasMedia
-      ? `<div class="${mediaClass}"><img src="${displaySrc}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK}'" ${imageClick} style="cursor:${sec === 'wine' ? 'pointer' : 'zoom-in'}"></div>`
+      ? `<div class="${mediaClass}"><img src="${displaySrc}" alt="${name}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'" ${imageClick} style="cursor:${sec === 'wine' ? 'pointer' : 'zoom-in'}"></div>`
       : (sec === 'cocktails' ? '' : `<div class="${mediaClass}" style="display:flex;align-items:center;justify-content:center;color:#c2a878;font-size:2rem;">${isBottle ? '🍾' : '📷'}</div>`);
     const articleAttrs = sec === 'wine'
       ? ` role="button" tabindex="0" onclick="openWineModal(${wineIndex})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWineModal(${wineIndex})}"`
@@ -2432,7 +2878,7 @@ function renderSection(sec, filter = "") {
           </div>
           ${cleanDesc ? `<div class="${descClass}">${cleanDesc}</div>` : ''}
           ${renderWineCatalogue(i, desc, grapes, wineContent)}
-          ${storageNumber ? `<div class="wine-storage-number" aria-label="${LANG === 'en' ? 'Wine fridge number' : 'Номер в холодильнике'} ${storageNumber}">${storageNumber}</div>` : ''}
+          ${storageNumber ? `<div class="wine-storage-number" aria-label="${uiText('wineFridgeNumber')} ${storageNumber}">${storageNumber}</div>` : ''}
         </article>`;
     }
     return `
@@ -2508,6 +2954,7 @@ function closeLightbox() {
 }
 
 // ── Init ──
+installImageProtection();
 ["kitchen", "bar", "wine", "cocktails"].forEach(sec => renderSection(sec, ""));
 // Ensure only kitchen controls visible on start (kitchen is active by default)
 document.querySelectorAll(".controls").forEach(c => c.style.display = "none");
@@ -2528,7 +2975,7 @@ scrollToListStart();
 </div>
 <div id="lightbox" onclick="closeLightbox()">
   <span id="lightbox-close" onclick="closeLightbox()">✕</span>
-  <img id="lightbox-img" src="" alt="">
+  <img id="lightbox-img" src="" alt="" draggable="false" oncontextmenu="return false" ondragstart="return false">
 </div>
 </body>
 </html>
