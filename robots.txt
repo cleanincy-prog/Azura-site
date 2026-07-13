@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Crawlers are allowed to open the site so they can read the noindex rules.
+# Indexing is disabled in index.html and by the X-Robots-Tag header.
