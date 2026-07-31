@@ -30,46 +30,15 @@
   }
 
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth;background:#f5f1e8;}
+  html{scroll-behavior:smooth;background:var(--paper);}
   body{
     font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    background:#f5f1e8;
+    background:
+      radial-gradient(circle at 18% 4%,rgba(194,168,120,.13),transparent 28%),
+      linear-gradient(180deg,var(--paper),var(--paper-2));
     color:var(--ink);
     min-height:100vh;
     overscroll-behavior:none;
-    position:relative;
-    isolation:isolate;
-  }
-  body:before{
-    content:"";position:fixed;inset:-18vh -14vw;pointer-events:none;z-index:-2;
-    background:
-      radial-gradient(ellipse at 49% 43%, rgba(255,253,242,.86) 0 16%, rgba(255,253,242,.36) 28%, transparent 50%),
-      radial-gradient(ellipse at 57% 18%, rgba(255,255,255,.72) 0 12%, transparent 34%),
-      radial-gradient(ellipse at 18% 38%, rgba(255,255,245,.66) 0 18%, transparent 35%),
-      linear-gradient(94deg,
-        rgba(35,86,123,.56) 0%,
-        rgba(248,247,230,.90) 7%,
-        rgba(246,243,225,.88) 18%,
-        rgba(143,57,61,.66) 29%,
-        rgba(136,47,55,.52) 37%,
-        rgba(248,241,225,.86) 47%,
-        rgba(230,220,211,.78) 57%,
-        rgba(139,169,191,.56) 69%,
-        rgba(235,232,214,.74) 78%,
-        rgba(181,121,31,.72) 89%,
-        rgba(248,242,220,.88) 100%);
-    filter:blur(28px) saturate(.95);
-    transform:translateZ(0);
-  }
-  body:after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.50;
-    background:
-      linear-gradient(124deg, transparent 0 29%, rgba(255,255,255,.54) 31%, transparent 34% 100%),
-      linear-gradient(64deg, transparent 0 63%, rgba(255,255,255,.34) 65%, transparent 68% 100%),
-      radial-gradient(ellipse at 67% 42%, rgba(255,255,255,.52) 0 1.5%, transparent 15%),
-      radial-gradient(ellipse at 10% 56%, rgba(255,255,255,.40) 0 2%, transparent 18%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-    mix-blend-mode:soft-light;
   }
   img,.card-media,.wine-modal-bottle,#lightbox{
     -webkit-user-select:none;
@@ -139,109 +108,149 @@
   .bottle-card .card-media:after{content:"";position:absolute;left:24%;right:24%;bottom:18px;height:18px;border-radius:50%;background:rgba(31,47,70,.12);filter:blur(12px);}
   .bottle-card .card-media img{position:relative;z-index:2;width:auto;max-width:82%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(31,47,70,.18));}
 
-  #grid-wine{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:34px 28px;padding-top:28px;}
+  #grid-wine{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:30px 24px;padding-top:28px;}
   .wine-card{
-    display:block;overflow:visible;isolation:isolate;
-    min-height:auto;padding:24px 24px 38px;background:transparent;border:0;border-radius:30px;box-shadow:none;
-    cursor:pointer;
+    position:relative;display:block;overflow:hidden;min-height:auto;padding:0;
+    background:var(--card);border:1px solid rgba(31,47,70,.11);border-radius:28px;
+    box-shadow:0 18px 48px rgba(31,47,70,.11);cursor:pointer;
   }
-  .wine-card-top{display:grid;grid-template-columns:minmax(130px,42fr) minmax(0,58fr);gap:0 22px;align-items:start;}
-  .wine-card:before{
-    content:"";position:absolute;z-index:-1;inset:28px 0 0;
-    background:
-      linear-gradient(180deg,rgba(248,244,236,.96),rgba(242,233,219,.80)),
-      linear-gradient(90deg,transparent,rgba(194,168,120,.18),transparent);
-    border:1px solid rgba(194,168,120,.24);border-radius:30px;
-    box-shadow:0 14px 34px rgba(31,47,70,.045);
+  .wine-card.wine-type-white{--wine-type-solid:#b88922;--wine-type-glow:rgba(184,137,34,.28);--wine-badge-ink:#fffdf8;}
+  .wine-card.wine-type-red{--wine-type-solid:#8e2237;--wine-type-glow:rgba(142,34,55,.29);--wine-badge-ink:#fffdf9;}
+  .wine-card.wine-type-sparkling{--wine-type-solid:#267f74;--wine-type-glow:rgba(38,127,116,.27);--wine-badge-ink:#fffdf9;}
+  .wine-card.wine-type-champagne{--wine-type-solid:#d19414;--wine-type-glow:rgba(209,148,20,.31);--wine-badge-ink:#2d250f;}
+  .wine-card.wine-type-rose{--wine-type-solid:#c44e64;--wine-type-glow:rgba(196,78,100,.27);--wine-badge-ink:#fffdf9;}
+  .wine-card[class*="wine-type-"]{
+    border:2.5px solid var(--wine-type-solid);
+    box-shadow:0 18px 46px rgba(31,40,46,.12),0 0 0 4px var(--wine-type-glow),inset 0 0 0 1px rgba(255,255,255,.82);
   }
-  .wine-card:hover{transform:none;box-shadow:none;border-color:transparent;}
+  .wine-card:before{display:none;}
+  .wine-card:hover{transform:translateY(-2px);border-color:rgba(194,168,120,.46);box-shadow:0 24px 58px rgba(31,47,70,.15);}
+  .wine-card[class*="wine-type-"]:hover{
+    border-color:var(--wine-type-solid);
+    box-shadow:0 23px 54px rgba(31,40,46,.15),0 0 0 5px var(--wine-type-glow),inset 0 0 0 1px rgba(255,255,255,.82);
+  }
+  .wine-card[class*="wine-type-"] .wine-storage-number{
+    border-color:rgba(255,255,255,.72);
+    background:var(--wine-type-solid);
+    color:var(--wine-badge-ink);
+    box-shadow:0 7px 19px var(--wine-type-glow);
+  }
+  .wine-card-top{display:block;}
   .wine-card .card-media{
-    height:clamp(360px,44vw,520px);padding:8px 0 0;display:flex;align-items:flex-end;justify-content:center;
-    overflow:visible;background:
-      linear-gradient(180deg,rgba(248,244,236,.42),rgba(241,232,216,.18)),
-      radial-gradient(ellipse at 50% 91%,rgba(90,30,36,.16),transparent 32%),
-      radial-gradient(ellipse at 50% 82%,rgba(194,168,120,.24),transparent 38%);
+    position:relative;width:100%;height:auto;aspect-ratio:3 / 2;padding:0;display:block;overflow:hidden;
+    border:0;border-radius:0;background:#e8e1d6;box-shadow:none;
   }
-  .wine-card .card-media:after{
-    content:"";position:absolute;left:25%;right:25%;bottom:4px;height:18px;border-radius:50%;
-    background:rgba(24,38,58,.14);filter:blur(14px);
-  }
+  .wine-card .card-media:after{display:none;}
   .wine-card .card-media img{
-    position:relative;z-index:2;width:auto;max-width:98%;height:100%;object-fit:contain;
-    filter:drop-shadow(0 26px 18px rgba(24,38,58,.16));transform-origin:50% 100%;
+    position:absolute;inset:0;z-index:1;width:100%;max-width:none;height:100%;object-fit:contain;object-position:center;
+    filter:none;transform:none;transition:filter .24s ease;
   }
-  .wine-card:hover .card-media img{transform:translateY(-4px) scale(1.025);}
-  .wine-card .card-body{display:block;min-width:0;padding:0;text-align:left;}
-  .wine-card .card-body:before{content:none;}
-  .wine-card .card-cat{
-    margin:18px 0 10px;color:rgba(90,30,36,.72);font-size:.63rem;font-weight:700;letter-spacing:2.7px;text-align:left;
-  }
-  .wine-card .card-name{
-    max-width:12em;margin:0 0 12px;font-size:clamp(1.72rem,2.7vw,2.55rem);line-height:.96;font-weight:600;
-    letter-spacing:0;text-align:left;color:#111b2a;
-  }
-  .wine-card .card-meta{
-    margin-bottom:14px;color:#111b2a;font-family:'Cormorant Garamond',serif;font-size:1.24rem;font-weight:700;text-align:left;
-  }
-  .wine-card .card-vol{color:rgba(117,108,96,.78);font-family:'Inter',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;}
-  .wine-card .card-grapes{
-    display:block;max-width:100%;margin:0;padding:0;background:transparent;border-radius:0;color:rgba(90,30,36,.82);
-    font-size:.68rem;font-weight:700;letter-spacing:1.1px;line-height:1.55;text-align:left;text-transform:uppercase;
-    overflow-wrap:anywhere;
-  }
-  .wine-card .card-desc{
-    max-width:38em;margin:28px 0 0;color:#5d5449;font-family:'Cormorant Garamond',serif;font-size:1.13rem;line-height:1.42;
-    display:block;overflow:visible;text-align:left;-webkit-line-clamp:unset;-webkit-box-orient:initial;overflow-wrap:anywhere;
+  .wine-card:hover .card-media img{transform:none;filter:saturate(1.03) contrast(1.02);}
+  .wine-photo-expand{
+    position:absolute;right:14px;bottom:14px;z-index:3;width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(255,253,249,.88);backdrop-filter:blur(10px);
+    color:#143341;font-family:var(--font-sans);font-size:1.08rem;font-weight:500;box-shadow:0 8px 24px rgba(16,28,42,.18);pointer-events:none;
   }
   .wine-storage-number{
-    position:absolute;right:18px;top:30px;z-index:4;padding:0;
-    display:inline-flex;align-items:flex-start;justify-content:flex-end;border:0;background:transparent;backdrop-filter:none;
-    color:rgba(90,30,36,.78);font-family:var(--font-sans);font-size:1.42rem;font-weight:700;line-height:.9;
-    letter-spacing:.01em;
+    position:absolute;right:14px;top:14px;z-index:4;max-width:min(230px,64%);padding:9px 12px;
+    display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(20,65,58,.66);border-radius:12px;
+    background:rgba(255,253,249,.92);backdrop-filter:blur(14px);color:#14413a;
+    font-family:var(--font-sans);font-size:.61rem;font-weight:700;line-height:1.28;letter-spacing:.04em;text-transform:uppercase;
+    box-shadow:0 8px 24px rgba(20,51,65,.16);
   }
-  .wine-storage-number:before{
-    content:"№";margin-right:4px;color:rgba(117,108,96,.58);font-family:var(--font-sans);font-size:.58rem;font-weight:800;
-    letter-spacing:.08em;transform:translateY(-3px);
+  .wine-storage-icon{
+    position:relative;flex:0 0 auto;width:18px;height:24px;border:1.5px solid currentColor;border-radius:3px;
   }
-  .wine-card .card-body{min-width:0;}
-  .wine-card .card-name{overflow-wrap:anywhere;hyphens:auto;}
+  .wine-storage-icon:before{content:"";position:absolute;left:2px;right:2px;top:9px;border-top:1.5px solid currentColor;}
+  .wine-storage-icon:after{content:"";position:absolute;right:3px;top:4px;width:2px;height:2px;border-radius:50%;background:currentColor;box-shadow:0 10px 0 currentColor;}
+  .wine-card .card-body{min-width:0;padding:22px 22px 0;text-align:left;}
+  .wine-card .card-body:before{content:none;}
+  .wine-card-primary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;padding-bottom:18px;border-bottom:1px solid var(--line);}
+  .wine-card-identity{min-width:0;}
+  .wine-card .card-cat{
+    margin:0 0 9px;color:#174b45;font-size:.62rem;font-weight:700;letter-spacing:2.2px;text-align:left;
+  }
+  .wine-card .card-name{
+    max-width:none;margin:0;color:#111b2a;font-family:var(--font-serif);font-size:clamp(2rem,4vw,2.8rem);
+    line-height:.94;font-weight:600;letter-spacing:0;text-align:left;overflow-wrap:anywhere;hyphens:auto;
+  }
+  .wine-card-product,.wine-card-producer,.wine-card-designation{display:block;}
+  .wine-card-producer{margin-top:7px;font-size:.54em;font-weight:600;line-height:1.05;}
+  .wine-card-designation{
+    margin-top:8px;color:rgba(24,38,58,.72);font-family:var(--font-sans);font-size:.68rem;font-weight:500;
+    line-height:1.42;letter-spacing:.01em;
+  }
+  .wine-card .card-meta{
+    margin:0;color:#111b2a;font-family:var(--font-serif);font-size:1.8rem;font-weight:600;line-height:.9;text-align:right;white-space:nowrap;
+  }
+  .wine-card .card-vol{
+    display:block;margin-top:8px;color:rgba(117,108,96,.88);font-family:var(--font-sans);font-size:.68rem;
+    font-weight:600;letter-spacing:.6px;text-transform:none;
+  }
+  .wine-origin{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px;padding-bottom:17px;border-bottom:1px solid var(--line);}
+  .wine-origin-item{min-width:0;}
+  .wine-origin-label{
+    display:block;margin-bottom:5px;color:#174b45;font-family:var(--font-sans);font-size:.56rem;font-weight:700;
+    letter-spacing:1.45px;text-transform:uppercase;
+  }
+  .wine-origin-value{display:block;color:#293443;font-family:var(--font-sans);font-size:.77rem;font-weight:500;line-height:1.35;overflow-wrap:anywhere;}
+  .wine-service-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin:0 22px;padding:17px 0 18px;}
+  .wine-card .card-grapes{
+    min-width:0;flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;
+    margin:0;padding:0;background:transparent;border-radius:0;color:#293443;font-family:var(--font-sans);
+    font-size:.7rem;font-weight:600;letter-spacing:.65px;line-height:1.42;text-align:left;text-transform:uppercase;overflow-wrap:anywhere;
+  }
   .wine-blend-icon{
-    width:22px;height:22px;margin:0 0 8px;display:inline-flex;align-items:center;justify-content:center;
-    color:rgba(90,30,36,.76);font-size:1.02rem;line-height:1;
+    width:24px;height:24px;margin:0;display:inline-flex;align-items:center;justify-content:center;
+    color:#a45a24;font-size:1.08rem;line-height:1;
   }
-  .wine-blend-icon span{display:block;filter:saturate(.82);}
+  .wine-blend-icon span{display:block;filter:saturate(.72);}
+  .wine-blend{min-width:0;display:grid;gap:5px;}
+  .wine-blend-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:baseline;}
+  .wine-blend-name{min-width:0;overflow-wrap:anywhere;}
+  .wine-blend-percent{color:#111b2a;font-family:var(--font-serif);font-size:1.02rem;font-weight:700;letter-spacing:0;text-transform:none;}
   .wine-glass-mark{
-    width:max-content;max-width:100%;margin:0 0 12px;display:inline-flex;align-items:center;gap:6px;
-    color:rgba(109,31,40,.88);font-size:.6rem;font-weight:800;letter-spacing:1.25px;text-transform:uppercase;line-height:1;
+    flex:0 0 auto;width:max-content;max-width:44%;margin:0;display:inline-flex;align-items:center;gap:6px;
+    color:rgba(109,31,40,.88);font-size:.56rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;line-height:1;
   }
   .wine-glass-mark svg{width:17px;height:21px;display:block;flex:0 0 auto;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
   .wine-glass-mark span{min-width:0;overflow-wrap:anywhere;}
-  .wine-blend{display:grid;gap:7px;}
-  .wine-blend-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;}
-  .wine-blend-name{min-width:0;overflow-wrap:anywhere;}
-  .wine-blend-percent{color:#111b2a;font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-weight:700;letter-spacing:0;text-transform:none;}
-  .wine-catalogue-details{grid-column:1 / -1;max-width:100%;min-width:0;margin-top:28px;display:grid;gap:24px;}
-  .wine-card > .wine-profile-block,.wine-card .card-body > .wine-profile-block{grid-column:2;min-width:0;margin-top:14px;}
-  .wine-detail-title{
-    margin-bottom:12px;color:rgba(90,30,36,.72);font-size:.6rem;font-weight:800;letter-spacing:2.3px;
+  .wine-description{margin:0 22px;padding:20px 0;border-top:1px solid var(--line);}
+  .wine-card-side-description{display:none;}
+  .wine-description-title{
+    margin-bottom:9px;color:#111b2a;font-family:var(--font-serif);font-size:1.42rem;font-weight:700;line-height:1;
+  }
+  .wine-card .card-desc{
+    max-width:none;margin:0;color:#5d5449;font-family:var(--font-serif);font-size:1.13rem;line-height:1.42;
+    display:block;overflow:visible;text-align:left;-webkit-line-clamp:unset;-webkit-box-orient:initial;overflow-wrap:anywhere;
+  }
+  .wine-card > .wine-profile-block{min-width:0;margin:0 22px;padding:19px 0;border-top:1px solid var(--line);}
+  .wine-detail-title,.wine-profile-title{
+    margin-bottom:12px;color:#174b45;font-family:var(--font-sans);font-size:.61rem;font-weight:800;letter-spacing:2px;
     text-transform:uppercase;overflow-wrap:anywhere;
   }
-  .wine-profile{display:grid;gap:7px;}
-  .wine-profile-row{display:grid;grid-template-columns:minmax(74px,.86fr) 1fr;gap:12px;align-items:center;}
-  .wine-profile-name{color:#7a6f62;font-size:.64rem;font-weight:700;letter-spacing:.85px;text-transform:uppercase;}
-  .wine-profile-scale{display:flex;gap:7px;}
-  .wine-profile-dot{width:7px;height:7px;border-radius:999px;background:rgba(24,38,58,.14);}
-  .wine-profile-dot.active{background:#6d1f28;}
-  .wine-notes-list{min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
-  .wine-note{min-width:0;display:grid;gap:5px;color:#6a6055;font-size:.68rem;font-weight:700;letter-spacing:.7px;line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere;}
-  .wine-note span:last-child{min-width:0;max-width:100%;overflow-wrap:anywhere;}
-  .wine-note-icon{font-size:1.22rem;line-height:1;filter:saturate(.8);}
-  .wine-pairing-list{list-style:none;display:grid;gap:8px;}
-  .wine-pairing-list li{
-    display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;color:#2c3340;
-    font-family:'Cormorant Garamond',serif;font-size:1.06rem;line-height:1.15;font-weight:600;
+  .wine-profile{display:grid;gap:8px;}
+  .wine-profile-row{display:grid;grid-template-columns:minmax(104px,.8fr) 1fr;gap:16px;align-items:center;}
+  .wine-profile-name{color:#514b43;font-family:var(--font-sans);font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;}
+  .wine-profile-scale{display:flex;gap:10px;}
+  .wine-profile-dot{width:9px;height:9px;border:1px solid rgba(24,38,58,.15);border-radius:999px;background:transparent;}
+  .wine-profile-dot.active{border-color:#6d1f28;background:#6d1f28;}
+  .wine-catalogue-details{max-width:100%;min-width:0;margin:0 22px;padding:19px 0 22px;border-top:1px solid var(--line);display:grid;gap:22px;}
+  .wine-notes-list{min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;}
+  .wine-note{
+    min-width:0;display:grid;justify-items:center;gap:7px;padding:0 7px;color:#5f574d;font-family:var(--font-sans);
+    font-size:.62rem;font-weight:600;line-height:1.2;text-align:center;overflow-wrap:anywhere;
   }
-  .wine-pairing-list span{color:rgba(90,30,36,.64);font-family:'Inter',sans-serif;font-size:.58rem;font-weight:800;letter-spacing:1.4px;}
+  .wine-note + .wine-note{border-left:1px solid var(--line);}
+  .wine-note span:last-child{min-width:0;max-width:100%;overflow-wrap:anywhere;}
+  .wine-note-icon{font-size:1.42rem;line-height:1;filter:grayscale(.2) saturate(.72);}
+  .wine-pairing-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;}
+  .wine-pairing-list li{
+    min-width:0;display:grid;justify-items:center;align-content:start;gap:8px;padding:0 9px;color:#2c3340;
+    font-family:var(--font-serif);font-size:1.06rem;line-height:1.15;font-weight:600;text-align:center;overflow-wrap:anywhere;
+  }
+  .wine-pairing-list li + li{border-left:1px solid var(--line);}
+  .wine-pairing-icon{font-size:1.45rem;line-height:1;filter:grayscale(.25) saturate(.72);}
 
   .wine-modal{display:none;position:fixed;inset:0;z-index:8000;background:
     radial-gradient(circle at 18% 4%,rgba(194,168,120,.18),transparent 30%),
@@ -338,54 +347,110 @@
     color:rgba(31,47,70,.72);font-family:var(--font-sans);font-size:14px;line-height:1.65;text-align:center;
   }
   .card.dish-card{
-    background:linear-gradient(180deg,#f8f4ec,#f3eadc);
-    border:1px solid rgba(31,47,70,.06);
-    border-radius:24px;
-    box-shadow:0 18px 45px rgba(31,47,70,.06);
-    overflow:hidden;
+    --dish-cream:#f1efe4;
+    --dish-paper:#f8f7ef;
+    --dish-red:#9a3942;
+    --dish-blue:#0a4962;
+    --dish-ink:#143341;
+    display:flex;
+    min-width:0;
+    flex-direction:column;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    overflow:visible;
   }
   .card.dish-card:hover{
-    transform:translateY(-3px);
-    box-shadow:0 22px 60px rgba(31,47,70,.09);
-    border-color:rgba(194,168,120,.18);
+    transform:none;
+    box-shadow:none;
+    border-color:transparent;
   }
   .card.dish-card .dish-card__image{
+    position:relative;
     height:auto;
-    aspect-ratio:1.15 / 1;
-    border-radius:24px 24px 0 0;
-    background:#eee4d4;
+    aspect-ratio:3 / 2;
+    border:1px solid rgba(20,51,65,.10);
+    border-radius:12px;
+    background:#e8e6da;
     overflow:hidden;
   }
   .card.dish-card .dish-card__image:after{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(to bottom,transparent 65%,rgba(245,241,232,.18));
+    background:linear-gradient(to bottom,transparent 70%,rgba(7,62,86,.08));
   }
   .card.dish-card .dish-card__image img{
     width:100%;height:100%;object-fit:cover;object-position:center center;
   }
-  .card.dish-card:hover .dish-card__image img{transform:scale(1.018);}
-  .card.dish-card .dish-card__content{padding:22px 22px 24px;}
+  .card.dish-card:hover .dish-card__image img{transform:scale(1.012);}
+  .card.dish-card .dish-card__content{
+    display:grid;
+    flex:1;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto 1fr auto;
+    gap:0 14px;
+    align-items:start;
+    min-width:0;
+    padding:14px 2px 0;
+  }
   .card.dish-card .dish-card__category{
-    margin-bottom:8px;color:#b0844f;font-size:11px;font-weight:600;letter-spacing:.12em;
-    line-height:1.2;text-transform:uppercase;
+    grid-column:1 / -1;
+    margin:0 0 8px;
+    color:var(--dish-red);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.13em;
+    line-height:1.2;
+    text-transform:uppercase;
   }
   .card.dish-card .dish-card__title{
-    margin:0;color:#1f2f46;font-family:var(--font-serif);font-size:24px;line-height:1.05;
-    font-weight:600;letter-spacing:0;overflow-wrap:anywhere;
+    grid-column:1;
+    margin:0;
+    color:var(--dish-ink);
+    font-family:var(--font-serif);
+    font-size:25px;
+    font-weight:500;
+    letter-spacing:-.025em;
+    line-height:1.04;
+    overflow-wrap:anywhere;
   }
-  .card.dish-card .dish-card__title:after{
-    content:"";display:block;width:32px;height:1px;margin:12px 0 14px;background:#c2a878;
+  .card.dish-card .dish-card__title:after{content:none;}
+  .card.dish-card .card-meta{
+    grid-column:2;
+    margin:0;
+    color:var(--dish-red);
+    font-family:var(--font-serif);
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.02em;
+    line-height:1;
+    white-space:nowrap;
   }
   .card.dish-card .dish-card__description{
-    color:rgba(31,47,70,.72);font-family:var(--font-sans);font-size:14px;line-height:1.65;
+    grid-column:1 / -1;
+    margin-top:12px;
+    color:rgba(20,51,65,.72);font-family:var(--font-sans);font-size:12px;line-height:1.55;
     display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;
   }
   .card.dish-card .dish-card__allergens{
-    margin-top:12px;color:rgba(31,47,70,.68);font-family:var(--font-sans);font-size:13px;
-    line-height:1.5;overflow-wrap:anywhere;
+    grid-column:1 / -1;
+    align-self:end;
+    margin-top:0;
+    padding-top:12px;
+    color:rgba(20,51,65,.57);
+    font-family:var(--font-sans);
+    font-size:9.5px;
+    line-height:1.45;
+    overflow-wrap:anywhere;
   }
   .card.dish-card .dish-card__allergens strong{
-    color:#9a6a36;font-weight:700;
+    display:block;
+    margin-bottom:4px;
+    color:var(--dish-blue);
+    font-size:8px;
+    font-weight:700;
+    letter-spacing:.13em;
+    text-transform:uppercase;
   }
   .card.cocktail-card{
     background:linear-gradient(180deg,#f8f4ec,#f3eadc);
@@ -439,26 +504,14 @@
     .section-tab{flex:0 0 auto;padding:9px 12px;font-size:.68rem;}
     #page-content{padding-left:12px;padding-right:12px;}
     .grid{grid-template-columns:1fr;gap:16px;padding-top:16px;}
-    #grid-wine{grid-template-columns:1fr;gap:28px;padding-top:22px;}
+    #grid-wine{grid-template-columns:1fr;gap:24px;padding-top:20px;}
     .kitchen-card .card-media{height:220px;}
     .bottle-card .card-media{height:315px;}
-    .wine-card{min-height:auto;padding:22px 16px 34px;border-radius:28px;}
-    .wine-card-top{grid-template-columns:minmax(136px,40fr) minmax(0,60fr);gap:0 18px;}
-    .wine-card:before{inset:24px 0 0;border-radius:28px;}
-    .wine-card .card-media{height:clamp(320px,82vw,420px);padding-top:6px;}
-    .wine-card .card-cat{margin-top:14px;margin-bottom:9px;font-size:.58rem;letter-spacing:2px;}
-    .wine-card .card-name{max-width:11em;font-size:clamp(1.55rem,5.2vw,2rem);line-height:.98;margin-bottom:10px;}
-    .wine-card .card-meta{font-size:1.12rem;margin-bottom:12px;}
-    .wine-card .card-vol{font-size:.66rem;}
-    .wine-card .card-grapes{font-size:.62rem;letter-spacing:.7px;line-height:1.45;}
-    .wine-card .card-desc{font-size:1.08rem;}
-    .wine-catalogue-details{gap:22px;margin-top:26px;}
-    .wine-profile-row{grid-template-columns:minmax(68px,.8fr) 1fr;justify-items:stretch;gap:8px;}
+    .wine-card{min-height:auto;border-radius:26px;}
+    .wine-card .card-name{font-size:clamp(2rem,8vw,2.72rem);}
+    .wine-profile-row{grid-template-columns:minmax(102px,.8fr) 1fr;justify-items:stretch;gap:12px;}
     .wine-profile-scale{justify-content:flex-start;}
-    .wine-notes-list{grid-template-columns:repeat(4,minmax(60px,1fr));}
-    .wine-note{justify-items:center;text-align:center;}
-    .wine-blend-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;justify-items:stretch;}
-    .wine-pairing-list li{grid-template-columns:1fr;gap:3px;text-align:center;overflow-wrap:anywhere;}
+    .wine-notes-list{grid-template-columns:repeat(4,minmax(0,1fr));}
     .card-body{padding:19px 20px 22px;}
     .card-name{font-size:1.78rem;}
     .bottle-card .card-name{font-size:1.66rem;}
@@ -496,36 +549,45 @@
     .bottle-card .card-media{height:292px;padding:18px 18px 12px;}
     .bottle-card .card-name{font-size:1.48rem;}
 
-    #grid-wine{gap:22px;padding-top:18px;}
-    .wine-card{min-height:auto;padding:20px 12px 32px;border-radius:26px;}
-    .wine-storage-number{right:12px;top:26px;font-size:1.24rem;}
-    .wine-storage-number:before{font-size:.5rem;margin-right:3px;}
-    .wine-card-top{grid-template-columns:minmax(108px,34fr) minmax(0,66fr);gap:0 10px;}
-    .wine-card:before{inset:20px 0 0;border-radius:26px;}
-    .wine-card .card-media{height:clamp(292px,76vw,360px);padding:2px 0 0;}
-    .wine-card .card-media:after{left:22%;right:22%;bottom:2px;height:15px;}
-    .wine-card .card-media img{max-width:124%;filter:drop-shadow(0 20px 14px rgba(24,38,58,.14));}
-    .wine-card .card-cat{margin:10px 0 8px;font-size:.54rem;letter-spacing:1.65px;line-height:1.32;}
-    .wine-card .card-name{max-width:none;font-size:clamp(1.16rem,4.7vw,1.44rem);line-height:1.02;margin-bottom:9px;}
-    .wine-card .card-meta{font-size:1.02rem;margin-bottom:10px;}
-    .wine-card .card-vol{font-size:.62rem;}
-    .wine-card .card-grapes{max-width:100%;font-size:.58rem;letter-spacing:.55px;line-height:1.38;}
-    .wine-blend-icon{width:19px;height:19px;margin-bottom:6px;font-size:.92rem;}
-    .wine-glass-mark{gap:5px;margin-bottom:10px;font-size:.52rem;letter-spacing:.78px;}
-    .wine-glass-mark svg{width:15px;height:19px;}
-    .wine-card > .wine-profile-block,.wine-card .card-body > .wine-profile-block{margin-top:12px;}
-    .wine-card .card-desc{font-size:1rem;line-height:1.4;margin-top:22px;}
-    .wine-catalogue-details{gap:22px;margin-top:24px;}
-    .wine-detail-title{margin-bottom:10px;font-size:.56rem;letter-spacing:1.9px;}
+    #grid-wine{gap:20px;padding-top:17px;}
+    .wine-card{border-radius:24px;}
+    .wine-card .card-body{padding:18px 17px 0;}
+    .wine-card-primary{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding-bottom:15px;}
+    .wine-card .card-cat{margin:0 0 7px;font-size:.55rem;letter-spacing:1.7px;line-height:1.3;}
+    .wine-card .card-name{font-size:clamp(1.88rem,10.2vw,2.5rem);line-height:.94;}
+    .wine-card-producer{margin-top:6px;}
+    .wine-card-designation{margin-top:7px;font-size:.62rem;}
+    .wine-card .card-meta{font-size:1.58rem;}
+    .wine-card .card-vol{margin-top:7px;font-size:.61rem;}
+    .wine-origin{gap:8px;margin-top:15px;padding-bottom:15px;}
+    .wine-origin-label{font-size:.5rem;letter-spacing:1.1px;}
+    .wine-origin-value{font-size:.69rem;}
+    .wine-service-row{gap:10px;padding:15px 0 16px;}
+    .wine-card .card-grapes{font-size:.62rem;letter-spacing:.48px;}
+    .wine-blend-icon{width:20px;height:20px;font-size:.94rem;}
+    .wine-glass-mark{gap:4px;font-size:.49rem;letter-spacing:.68px;}
+    .wine-glass-mark svg{width:14px;height:18px;}
+    .wine-description,.wine-card > .wine-profile-block,.wine-catalogue-details{margin-left:17px;margin-right:17px;}
+    .wine-description{padding:17px 0;}
+    .wine-description-title{font-size:1.28rem;}
+    .wine-card .card-desc{font-size:1.04rem;line-height:1.42;}
+    .wine-card > .wine-profile-block{padding:16px 0;}
+    .wine-catalogue-details{gap:19px;padding:16px 0 19px;}
+    .wine-detail-title,.wine-profile-title{margin-bottom:10px;font-size:.54rem;letter-spacing:1.7px;}
     .wine-profile{gap:6px;}
-    .wine-profile-row{grid-template-columns:minmax(58px,.78fr) 1fr;gap:7px;}
-    .wine-profile-name{font-size:.52rem;letter-spacing:.42px;}
-    .wine-profile-scale{gap:5px;}
-    .wine-profile-dot{width:6px;height:6px;}
-    .wine-notes-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
-    .wine-note{font-size:.58rem;letter-spacing:.45px;}
-    .wine-note-icon{font-size:1.08rem;}
-    .wine-pairing-list li{font-size:1rem;}
+    .wine-profile-row{grid-template-columns:minmax(92px,.82fr) 1fr;gap:10px;}
+    .wine-profile-name{font-size:.54rem;letter-spacing:.52px;}
+    .wine-profile-scale{gap:8px;}
+    .wine-profile-dot{width:8px;height:8px;}
+    .wine-note{padding:0 4px;font-size:.56rem;}
+    .wine-note-icon{font-size:1.24rem;}
+    .wine-pairing-list li{padding:0 5px;font-size:.94rem;}
+    .wine-pairing-icon{font-size:1.28rem;}
+    .wine-storage-number{right:10px;top:10px;max-width:67%;padding:7px 9px;gap:7px;font-size:.53rem;border-radius:10px;}
+    .wine-storage-icon{width:16px;height:21px;}
+    .wine-storage-icon:before{top:8px;}
+    .wine-storage-icon:after{top:3px;box-shadow:0 9px 0 currentColor;}
+    .wine-photo-expand{right:10px;bottom:10px;width:34px;height:34px;font-size:.98rem;}
     #lightbox{padding:14px;}
     #lightbox-img{max-width:96vw;max-height:86dvh;border-radius:18px;}
     #lightbox-close{right:12px;top:max(12px,env(safe-area-inset-top));}
@@ -559,19 +621,16 @@
   @media (max-width:360px){
     .app-header h1{font-size:1.24rem;letter-spacing:0;}
     .section-tab{padding:8px 10px;font-size:.6rem;}
-    .wine-card{padding-left:12px;padding-right:12px;}
-    .wine-card-top{grid-template-columns:minmax(102px,33fr) minmax(0,67fr);gap:0 8px;}
-    .wine-card .card-media{height:clamp(270px,74vw,330px);}
-    .wine-card .card-name{font-size:1.08rem;line-height:1.04;}
-    .wine-card .card-meta{font-size:.96rem;}
-    .wine-card .card-grapes{font-size:.55rem;}
-    .wine-notes-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;}
+    .wine-card .card-body{padding-left:14px;padding-right:14px;}
+    .wine-card .card-name{font-size:1.76rem;}
+    .wine-description,.wine-card > .wine-profile-block,.wine-catalogue-details{margin-left:14px;margin-right:14px;}
+    .wine-storage-number{font-size:.49rem;}
   }
 
   @media (hover:none){
     .card:hover{transform:none;box-shadow:var(--shadow-soft);}
     .card.bottle-card:hover{transform:none;box-shadow:0 18px 45px rgba(31,47,70,.06);}
-    .card.dish-card:hover{transform:none;box-shadow:0 18px 45px rgba(31,47,70,.06);}
+    .card.dish-card:hover{transform:none;box-shadow:none;}
     .card:hover .card-media img,
     .card.bottle-card:hover .card-media img,
     .card.dish-card:hover .dish-card__image img,
@@ -580,26 +639,11 @@
 
   @media (min-width:900px){
     .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;}
-    #grid-wine{grid-template-columns:minmax(0,1fr);gap:36px;max-width:1100px;margin:0 auto;}
-    .wine-card{
-      min-height:auto;padding:26px 54px 42px 32px;border-radius:34px;
-    }
-    .wine-card-top{grid-template-columns:minmax(0,52fr) minmax(420px,48fr);gap:0 22px;align-items:start;}
-    .wine-card:before{
-      inset:22px 0;
-      background:linear-gradient(90deg,rgba(248,244,236,.58),rgba(243,235,222,.90) 52%,rgba(248,244,236,.46));
-      border-color:rgba(194,168,120,.22);border-radius:34px;
-      box-shadow:0 16px 38px rgba(31,47,70,.05);
-    }
-    .wine-card .card-media{height:560px;padding:18px 44px 24px;}
-    .wine-card .card-media:after{left:32%;right:32%;bottom:22px;}
-    .wine-card .card-body{display:block;padding:0;text-align:left;}
-    .wine-card .card-body:before{content:none;}
-    .wine-card .card-cat,.wine-card .card-name,.wine-card .card-meta,.wine-card .card-grapes,.wine-card .card-desc{text-align:left;margin-left:0;margin-right:0;}
-    .wine-card .card-cat{margin-top:38px;overflow-wrap:anywhere;}
-    .wine-card .card-name{max-width:11.5em;font-size:clamp(2.2rem,3.2vw,2.85rem);line-height:.98;}
-    .wine-card .card-desc{grid-column:1 / -1;max-width:48em;margin-top:34px;}
-    .wine-catalogue-details{grid-column:1 / -1;max-width:100%;grid-template-columns:1fr 1.1fr;align-items:start;}
+    #grid-wine{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:28px;max-width:1180px;margin:0 auto;}
+    .wine-card{min-height:auto;padding:0;border-radius:28px;}
+    .wine-card-top{display:block;}
+    .wine-card .card-body{padding:24px 24px 0;}
+    .wine-description,.wine-card > .wine-profile-block,.wine-catalogue-details{margin-left:24px;margin-right:24px;}
     .kitchen-card .card-media{height:215px;}
     .card.cocktail-card .card-body{padding:26px 26px 28px;}
     .card.cocktail-card .card-name{font-size:28px;}
@@ -607,9 +651,9 @@
     .card.bottle-card .card-body{padding:26px 26px 28px;}
     .card.bottle-card .card-name{font-size:28px;}
     .card.bottle-card .card-desc{font-size:15px;}
-    .card.dish-card .dish-card__content{padding:26px 26px 28px;}
-    .card.dish-card .dish-card__title{font-size:28px;}
-    .card.dish-card .dish-card__description{font-size:15px;}
+    .card.dish-card .dish-card__content{padding:14px 2px 0;}
+    .card.dish-card .dish-card__title{font-size:25px;}
+    .card.dish-card .dish-card__description{font-size:12px;}
     .bottle-card .card-media{height:320px;}
     .wine-modal-shell{max-width:1040px;padding:18px 42px 46px;}
     .wine-modal-nav{margin:0 -18px 8px;padding-top:12px;}
@@ -621,10 +665,1746 @@
     .wine-modal-title{font-size:clamp(3.1rem,4.8vw,4.25rem);max-width:8.8em;}
     .wine-modal-section{max-width:740px;margin-left:auto;margin-right:auto;}
   }
+
+  /* Единый карточный язык Azura для бара и коктейлей. */
+  #grid-bar,
+  #grid-cocktails{
+    grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+    gap:30px 22px;
+    max-width:none;
+    align-items:stretch;
+  }
+  .card.bottle-card,
+  .card.cocktail-card{
+    --menu-red:#9a3942;
+    --menu-blue:#0a4962;
+    --menu-ink:#143341;
+    display:flex;
+    min-width:0;
+    min-height:0;
+    flex-direction:column;
+    padding:0;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    overflow:visible;
+  }
+  .card.bottle-card:hover,
+  .card.cocktail-card:hover{
+    transform:none;
+    border-color:transparent;
+    box-shadow:none;
+  }
+  .card.bottle-card .card-media,
+  .card.cocktail-card .card-media{
+    position:relative;
+    width:100%;
+    height:auto;
+    aspect-ratio:3 / 2;
+    padding:18px;
+    border:1px solid rgba(20,51,65,.10);
+    border-radius:12px;
+    background:
+      radial-gradient(circle at 50% 76%,rgba(89,174,189,.13),transparent 31%),
+      linear-gradient(180deg,#ecebe1,#e2e4dd);
+    overflow:hidden;
+  }
+  .card.cocktail-card .card-media{
+    padding:10px 18px;
+    background:transparent;
+    border-color:rgba(20,51,65,.08);
+  }
+  .card.bottle-card .card-media:after{
+    content:"";
+    position:absolute;
+    left:27%;
+    right:27%;
+    bottom:10%;
+    height:11%;
+    border-radius:50%;
+    background:rgba(20,51,65,.13);
+    filter:blur(12px);
+  }
+  .card.bottle-card .card-media img{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    filter:drop-shadow(0 14px 12px rgba(20,51,65,.16));
+    transform-origin:center bottom;
+  }
+  .card.cocktail-card .card-media img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    mix-blend-mode:normal;
+    filter:drop-shadow(0 10px 11px rgba(20,51,65,.14)) saturate(1.02);
+  }
+  .card.bottle-card:hover .card-media img,
+  .card.cocktail-card:hover .card-media img{transform:scale(1.012);}
+  .card.bottle-card .card-body,
+  .card.cocktail-card .card-body{
+    display:grid;
+    flex:1;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto 1fr;
+    gap:0 14px;
+    align-items:start;
+    min-width:0;
+    padding:14px 2px 0;
+    text-align:left;
+  }
+  .card.bottle-card .card-cat,
+  .card.cocktail-card .card-cat{
+    grid-column:1 / -1;
+    margin:0 0 8px;
+    color:var(--menu-red);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.13em;
+    line-height:1.2;
+    text-align:left;
+    text-transform:uppercase;
+  }
+  .card.bottle-card .card-name,
+  .card.cocktail-card .card-name{
+    grid-column:1;
+    max-width:none;
+    margin:0;
+    color:var(--menu-ink);
+    font-family:var(--font-serif);
+    font-size:25px;
+    font-weight:500;
+    letter-spacing:-.025em;
+    line-height:1.04;
+    text-align:left;
+    overflow-wrap:anywhere;
+  }
+  .card.bottle-card .card-name:after,
+  .card.cocktail-card .card-name:after{content:none;}
+  .card.bottle-card .card-meta,
+  .card.cocktail-card .card-meta{
+    grid-column:2;
+    margin:0;
+    color:var(--menu-red);
+    font-family:var(--font-serif);
+    font-size:21px;
+    font-weight:500;
+    letter-spacing:-.02em;
+    line-height:1;
+    text-align:right;
+    white-space:nowrap;
+  }
+  .card.bottle-card .card-vol,
+  .card.cocktail-card .card-vol{
+    display:block;
+    margin-top:4px;
+    color:rgba(20,51,65,.55);
+    font-family:var(--font-sans);
+    font-size:8px;
+    font-weight:600;
+    letter-spacing:.06em;
+  }
+  .card.bottle-card .card-desc,
+  .card.cocktail-card .card-desc{
+    grid-column:1 / -1;
+    margin:12px 0 0;
+    color:rgba(20,51,65,.72);
+    font-family:var(--font-sans);
+    font-size:12px;
+    line-height:1.55;
+    text-align:left;
+    display:-webkit-box;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:4;
+  }
+
+  /* Нейтральная подложка на время загрузки фотографий. */
+  .card.dish-card .dish-card__image,
+  .card.bottle-card .card-media,
+  .card.cocktail-card .card-media,
+  .wine-card .card-media,
+  .wine-modal-bottle{
+    background:#e9eef0;
+  }
+  .card.dish-card .dish-card__image{
+    isolation:isolate;
+  }
+  .card.dish-card .dish-card__image img{
+    position:relative;
+    z-index:1;
+    transform:scale(.985);
+    filter:saturate(1.04) contrast(1.02);
+    -webkit-mask-image:radial-gradient(ellipse 94% 92% at 50% 52%,#000 62%,rgba(0,0,0,.92) 76%,transparent 100%);
+    mask-image:radial-gradient(ellipse 94% 92% at 50% 52%,#000 62%,rgba(0,0,0,.92) 76%,transparent 100%);
+  }
+  .card.dish-card:hover .dish-card__image img{transform:scale(.998);}
+  .card.dish-card .dish-card__image img[src^="yacht-kitchen-test/"]{
+    z-index:3;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:none;
+    filter:none;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+  .card.dish-card:hover .dish-card__image img[src^="yacht-kitchen-test/"]{
+    transform:scale(1.012);
+  }
+  .card.dish-card .dish-card__image:after{
+    z-index:2;
+    background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(7,62,86,.07));
+  }
+  .card.bottle-card .card-media,
+  .card.cocktail-card .card-media{
+    background-position:center 48%;
+  }
+  .wine-card .card-media{
+    overflow:hidden;
+    border:1px solid rgba(20,51,65,.08);
+    border-radius:12px;
+    background-position:center;
+  }
+  .wine-modal-bottle{
+    overflow:hidden;
+    border:1px solid rgba(20,51,65,.08);
+    border-radius:18px;
+    background-position:center;
+  }
+
+  #lightbox.cocktail-marble{
+    background:linear-gradient(180deg,#f6f7f6,#e3e9ea);
+  }
+  #lightbox.cocktail-marble #lightbox-img{
+    filter:drop-shadow(0 22px 18px rgba(30,42,46,.25));
+    box-shadow:none;
+  }
+  @media (min-width:900px){
+    #grid-bar,
+    #grid-cocktails{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));}
+  }
+  @media (hover:none){
+    .card.bottle-card:hover,
+    .card.cocktail-card:hover{box-shadow:none;}
+  }
+
+  /* Утверждённые фотосцены: барная стойка и винный сервис. */
+  .card-media.menu-scene,
+  .wine-modal-bottle.menu-scene{
+    isolation:isolate;
+    background-color:#102c35;
+    background-repeat:no-repeat;
+    background-size:cover;
+  }
+  .card.bottle-card .card-media.menu-scene--bar,
+  .card.cocktail-card .card-media.menu-scene--bar,
+  #lightbox.scene-bar #lightbox-scene{
+    background:linear-gradient(180deg,#173a46,#0a2731) !important;
+    background-position:center 63%;
+  }
+  .card.bottle-card .card-media.menu-scene--bar,
+  .card.cocktail-card .card-media.menu-scene--bar{
+    padding:0;
+    border-color:rgba(184,154,99,.35);
+    border-radius:12px;
+    box-shadow:0 18px 42px rgba(7,35,45,.18);
+  }
+  .card.bottle-card .card-media.menu-scene--bar:before,
+  .card.cocktail-card .card-media.menu-scene--bar:before{
+    content:"";
+    position:absolute;
+    z-index:1;
+    inset:0;
+    background:linear-gradient(180deg,rgba(7,26,32,.04),transparent 42%,rgba(6,27,34,.08));
+    pointer-events:none;
+  }
+  .card.bottle-card .card-media.menu-scene--bar:after,
+  .card.cocktail-card .card-media.menu-scene--bar:after{
+    z-index:1;
+    left:26%;
+    right:26%;
+    bottom:8%;
+    height:8%;
+    background:rgba(5,18,22,.32);
+    filter:blur(11px);
+  }
+  .card.bottle-card .card-media.menu-scene--bar img,
+  .card.cocktail-card .card-media.menu-scene--bar img{
+    position:absolute;
+    z-index:2;
+    left:9%;
+    bottom:5%;
+    width:82%;
+    max-width:82%;
+    height:89%;
+    object-fit:contain;
+    object-position:center bottom;
+    mix-blend-mode:normal;
+    filter:drop-shadow(0 12px 11px rgba(0,0,0,.34)) saturate(1.03);
+    transform-origin:center bottom;
+  }
+  .card.cocktail-card .card-media.menu-scene--bar img{
+    left:12%;
+    width:76%;
+    max-width:76%;
+    height:86%;
+  }
+  .card.bottle-card:hover .card-media.menu-scene--bar img,
+  .card.cocktail-card:hover .card-media.menu-scene--bar img{
+    transform:translateY(-2px) scale(1.012);
+  }
+
+  .menu-scene--wine-red{
+    background:linear-gradient(180deg,#22373d,#0d2229) !important;
+  }
+  .menu-scene--wine-white{
+    background:linear-gradient(180deg,#314b52,#142c34) !important;
+  }
+  .menu-scene--wine-sparkling{
+    background:linear-gradient(180deg,#3c5051,#172e34) !important;
+  }
+  .menu-scene--wine-rose{
+    background:linear-gradient(180deg,#50464b,#202d32) !important;
+  }
+  .menu-scene--wine-orange{
+    background:linear-gradient(180deg,#574939,#202c2e) !important;
+  }
+  .wine-card .card-media.menu-scene--wine{
+    position:relative;
+    padding:0;
+    border-color:rgba(184,154,99,.32);
+    background-position:center;
+    box-shadow:0 18px 42px rgba(7,24,32,.16);
+  }
+  .wine-card .card-media.menu-scene--wine:before,
+  .wine-modal-bottle.menu-scene--wine:before{
+    content:"";
+    position:absolute;
+    z-index:1;
+    inset:0;
+    background:linear-gradient(180deg,rgba(3,13,18,.03),transparent 44%,rgba(3,13,18,.08));
+    pointer-events:none;
+  }
+  .wine-card .card-media.menu-scene--wine:after{
+    z-index:1;
+    left:9%;
+    right:55%;
+    bottom:4%;
+    height:7%;
+    background:rgba(0,0,0,.36);
+    filter:blur(12px);
+  }
+  .wine-card .card-media.menu-scene--wine img{
+    position:absolute;
+    z-index:2;
+    left:3%;
+    bottom:2.5%;
+    width:48%;
+    max-width:48%;
+    height:78%;
+    object-fit:contain;
+    object-position:center bottom;
+    filter:drop-shadow(0 16px 12px rgba(0,0,0,.38)) saturate(1.02);
+    transform-origin:center bottom;
+  }
+  .wine-card:hover .card-media.menu-scene--wine img{
+    transform:translateY(-3px) scale(1.015);
+  }
+  .wine-modal-bottle.menu-scene--wine{
+    position:relative;
+    padding:0;
+    border-color:rgba(184,154,99,.36);
+    background-position:center;
+    box-shadow:0 22px 54px rgba(5,21,28,.20);
+  }
+  .wine-modal-bottle.menu-scene--wine img{
+    position:absolute;
+    z-index:2;
+    left:3%;
+    bottom:2%;
+    width:48%;
+    max-width:48%;
+    height:79%;
+    object-fit:contain;
+    object-position:center bottom;
+    filter:drop-shadow(0 20px 15px rgba(0,0,0,.42)) saturate(1.02);
+  }
+
+  #lightbox-scene{
+    position:relative;
+  }
+  #lightbox.scene-open #lightbox-scene{
+    width:auto;
+    height:min(88vh,1080px);
+    max-width:92vw;
+    aspect-ratio:3 / 5;
+    overflow:hidden;
+    border:1px solid rgba(184,154,99,.40);
+    border-radius:22px;
+    background-color:#102c35;
+    background-repeat:no-repeat;
+    background-size:cover;
+    box-shadow:0 34px 110px rgba(0,0,0,.45);
+  }
+  #lightbox:not(.scene-open) #lightbox-scene{
+    display:contents;
+  }
+  #lightbox.scene-open #lightbox-img{
+    position:absolute;
+    z-index:2;
+    left:12%;
+    bottom:5%;
+    width:76%;
+    height:80%;
+    max-width:none;
+    max-height:none;
+    object-fit:contain;
+    object-position:center bottom;
+    border-radius:0;
+    filter:drop-shadow(0 22px 18px rgba(0,0,0,.40)) saturate(1.03);
+    box-shadow:none;
+  }
+  #lightbox.scene-open #lightbox-scene:after{
+    content:"";
+    position:absolute;
+    z-index:1;
+    left:27%;
+    right:27%;
+    bottom:6%;
+    height:5%;
+    border-radius:50%;
+    background:rgba(0,0,0,.34);
+    filter:blur(13px);
+  }
+
+  /* Готовые цельные кадры: перспектива, продукт и посуда уже сведены в файл. */
+  .card-media.rendered-scene,
+  .wine-modal-bottle.rendered-scene{
+    padding:0 !important;
+    overflow:hidden;
+    background:#0d2932;
+    border-color:rgba(184,154,99,.36);
+    box-shadow:0 18px 42px rgba(7,24,32,.18);
+  }
+  .card-media.rendered-scene:before,
+  .card-media.rendered-scene:after,
+  .wine-modal-bottle.rendered-scene:before,
+  .wine-modal-bottle.rendered-scene:after{
+    display:none !important;
+  }
+  .card.bottle-card .card-media.rendered-scene img,
+  .card.cocktail-card .card-media.rendered-scene img,
+  .card.dish-card .card-media.rendered-scene img,
+  .wine-card .card-media.rendered-scene img,
+  .wine-modal-bottle.rendered-scene img{
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    max-width:none !important;
+    height:100% !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+    filter:none !important;
+    transform-origin:center center;
+  }
+  .card.dish-card .card-media.rendered-scene{
+    height:auto;
+    aspect-ratio:3 / 2;
+  }
+  .wine-card-top{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  .wine-card .card-media.rendered-scene,
+  .wine-modal-bottle.rendered-scene{
+    width:100%;
+    height:auto !important;
+    min-height:0;
+    aspect-ratio:3 / 2;
+  }
+  .wine-modal-hero{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  .wine-modal-hero:before{
+    display:none;
+  }
+  .card.dish-card .card-media.rendered-scene img,
+  .card.cocktail-card .card-media.rendered-scene img,
+  .card.bottle-card .card-media.rendered-scene img[src^="generated-scenes/"],
+  .wine-modal-bottle.rendered-scene img[src^="generated-scenes/"]{
+    object-fit:cover !important;
+  }
+  .wine-card .card-media.rendered-scene img[src^="generated-scenes/"]{
+    object-fit:contain !important;
+  }
+  @media (min-width:900px){
+    .wine-card-top{
+      display:block;
+    }
+    .wine-modal-hero{
+      grid-template-columns:minmax(0,58fr) minmax(360px,42fr);
+      gap:34px;
+      align-items:start;
+    }
+  }
+  .card.bottle-card:hover .card-media.rendered-scene img,
+  .card.cocktail-card:hover .card-media.rendered-scene img,
+  .card.dish-card:hover .card-media.rendered-scene img{
+    transform:scale(1.018);
+  }
+
+  /* Cocktails: compact, information-first cards. */
+  #grid-cocktails{
+    grid-template-columns:repeat(auto-fill,minmax(460px,1fr));
+    gap:18px;
+    align-items:stretch;
+    padding-top:18px;
+  }
+  .card.cocktail-card{
+    display:grid;
+    grid-template-columns:minmax(168px,40%) minmax(0,1fr);
+    min-height:244px;
+    overflow:hidden;
+    border:1px solid rgba(20,51,65,.14);
+    border-radius:16px;
+    background:#fffefa;
+    box-shadow:0 8px 24px rgba(20,51,65,.07);
+  }
+  .card.cocktail-card:hover{
+    transform:translateY(-2px);
+    border-color:rgba(122,45,54,.24);
+    box-shadow:0 12px 30px rgba(20,51,65,.10);
+  }
+  .card.cocktail-card .card-media,
+  .card.cocktail-card .card-media.rendered-scene{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    height:100%;
+    min-height:244px;
+    aspect-ratio:auto;
+    padding:0;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .card.cocktail-card .card-media img,
+  .card.cocktail-card .card-media.rendered-scene img{
+    object-fit:cover !important;
+    object-position:82% 48% !important;
+    transform:scale(2.35) !important;
+    transform-origin:82% 48% !important;
+  }
+  .card.cocktail-card:hover .card-media img,
+  .card.cocktail-card:hover .card-media.rendered-scene img{
+    transform:scale(2.42) !important;
+  }
+  .card.cocktail-card .card-body{
+    grid-column:2;
+    grid-row:1;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto 1fr;
+    gap:0 12px;
+    align-content:start;
+    min-width:0;
+    padding:18px 18px 17px;
+    background:#fffefa;
+  }
+  .card.cocktail-card .card-cat{
+    grid-column:1 / -1;
+    margin:0 0 9px;
+    color:#7a2d36;
+    font-size:8px;
+    letter-spacing:.15em;
+  }
+  .card.cocktail-card .card-name{
+    grid-column:1;
+    margin:0;
+    color:#17323b;
+    font-size:26px;
+    font-weight:600;
+    line-height:.98;
+  }
+  .card.cocktail-card .card-meta{
+    grid-column:2;
+    margin:0;
+    color:#7a2d36;
+    font-size:20px;
+    line-height:1;
+  }
+  .cocktail-composition-label{
+    grid-column:1 / -1;
+    margin-top:13px;
+    padding-top:12px;
+    border-top:1px solid rgba(122,45,54,.58);
+    color:rgba(20,51,65,.58);
+    font-size:8px;
+    font-weight:700;
+    letter-spacing:.14em;
+    line-height:1;
+    text-transform:uppercase;
+  }
+  .card.cocktail-card .card-desc{
+    grid-column:1 / -1;
+    display:block;
+    margin:8px 0 0;
+    color:rgba(20,51,65,.78);
+    font-size:12px;
+    line-height:1.5;
+    overflow:visible;
+    -webkit-line-clamp:unset;
+    -webkit-box-orient:initial;
+  }
+  .card.cocktail-card.card--no-media{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .card.cocktail-card.card--no-media .card-body{
+    grid-column:1;
+  }
+  @media (max-width:430px){
+    .app-header{
+      text-align:left;
+      padding-left:12px;
+      padding-right:12px;
+    }
+    .app-header h1{
+      display:block;
+      max-width:calc(100% - 122px);
+      margin:0;
+      font-size:1.28rem;
+      white-space:nowrap;
+    }
+    .lang-btn{
+      min-width:36px;
+      min-height:36px;
+    }
+    .section-tab{min-height:44px;}
+    .search-row input,
+    .cat-btn{min-height:44px;}
+    #page-content{
+      padding-left:12px;
+      padding-right:12px;
+    }
+    #grid-cocktails{
+      grid-template-columns:minmax(0,1fr);
+      gap:14px;
+      padding-top:14px;
+    }
+    .card.cocktail-card{
+      grid-template-columns:minmax(132px,40%) minmax(0,1fr);
+      min-height:224px;
+      border-radius:14px;
+    }
+    .card.cocktail-card .card-media,
+    .card.cocktail-card .card-media.rendered-scene{
+      min-height:224px;
+    }
+    .card.cocktail-card .card-body{
+      gap:0 9px;
+      padding:14px 13px 13px;
+    }
+    .card.cocktail-card .card-cat{
+      margin-bottom:7px;
+      font-size:7px;
+    }
+    .card.cocktail-card .card-name{
+      font-size:clamp(1.28rem,5.7vw,1.48rem);
+      line-height:.98;
+    }
+    .card.cocktail-card .card-meta{font-size:18px;}
+    .cocktail-composition-label{
+      margin-top:10px;
+      padding-top:10px;
+      font-size:7px;
+    }
+    .card.cocktail-card .card-desc{
+      margin-top:7px;
+      color:rgba(20,51,65,.74);
+      font-size:11.5px;
+      line-height:1.48;
+    }
+  }
+
+  /* One complete wine card per mobile viewport, without clipping its data. */
+  @media (max-width:680px) and (orientation:portrait){
+    #grid-wine{gap:14px;padding-top:12px;scroll-snap-type:y proximity;}
+    .wine-card{
+      height:calc(100dvh - var(--fixed-header-height, 180px) - 12px - env(safe-area-inset-bottom));
+      min-height:0;
+      display:grid;
+      grid-template-columns:minmax(0,42%) minmax(0,58%);
+      grid-template-rows:auto auto minmax(0,1fr) auto auto;
+      align-content:start;
+      overflow:hidden;
+      background:linear-gradient(145deg,#fffdf9 0%,#f5efe4 100%);
+      border:1px solid rgba(105,83,51,.12);
+      border-radius:24px;
+      box-shadow:0 22px 52px rgba(33,38,43,.14);
+      scroll-snap-align:start;
+    }
+    .wine-card .card-name,
+    .wine-card .card-meta,
+    .wine-card .card-vol,
+    .wine-card .wine-blend-percent,
+    .wine-card .wine-card-side-description-title,
+    .wine-card .wine-card-side-description-text,
+    .wine-card .wine-pairing-list li{
+      font-family:var(--font-sans);
+    }
+    .wine-card .wine-card-top{
+      display:contents !important;
+    }
+    .wine-card .wine-card-top .card-media.rendered-scene{
+      grid-column:1;
+      grid-row:1;
+      width:calc(100% - 8px);
+      height:auto !important;
+      min-height:0;
+      margin:8px 0 0 8px;
+      aspect-ratio:3 / 2;
+      align-self:start;
+      border:0;
+      border-radius:15px;
+      background:#fffdf9;
+      box-shadow:0 8px 22px rgba(26,35,42,.12);
+    }
+    .wine-card .card-body{
+      grid-column:2;
+      grid-row:1 / span 3;
+      min-height:0;
+      margin:8px 8px 8px 0;
+      padding:52px 14px 14px;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      background:rgba(255,253,249,.78);
+      border:1px solid rgba(105,83,51,.10);
+      border-radius:15px;
+      text-align:left;
+    }
+    .wine-card-primary{display:block;padding:0;border:0;}
+    .wine-card .card-cat{
+      margin:0 0 7px;
+      color:#806d4d;
+      font-size:.56rem;
+      font-weight:700;
+      letter-spacing:1.4px;
+      line-height:1.25;
+      text-align:left;
+    }
+    .wine-card .card-name{
+      color:#1b2733;
+      font-size:clamp(1.2rem,5.2vw,1.48rem);
+      font-weight:600;
+      line-height:1.06;
+      letter-spacing:-.02em;
+      text-align:left;
+    }
+    .wine-card-product{
+      display:-webkit-box;
+      overflow:hidden;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:3;
+    }
+    .wine-card-producer{margin-top:4px;color:#48515a;font-size:.58em;font-weight:600;line-height:1.15;}
+    .wine-card-designation{
+      margin-top:6px;
+      display:-webkit-box;
+      overflow:hidden;
+      color:#747069;
+      font-size:.62rem;
+      line-height:1.38;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+    }
+    .wine-card .card-meta{
+      margin-top:10px;
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+      color:#6d1f28;
+      font-size:1.18rem;
+      font-weight:600;
+      text-align:left;
+    }
+    .wine-card .card-vol{display:inline;margin:0;font-size:.6rem;font-weight:600;}
+    .wine-origin{
+      grid-template-columns:1fr;
+      gap:6px;
+      margin-top:11px;
+      padding:10px;
+      background:rgba(231,222,207,.48);
+      border:0;
+      border-radius:11px;
+      border-bottom:0;
+    }
+    .wine-origin-item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:7px;align-items:start;}
+    .wine-origin-label{margin:0;font-size:.56rem;font-weight:700;letter-spacing:.75px;line-height:1.3;}
+    .wine-origin-value{
+      display:-webkit-box;
+      overflow:hidden;
+      font-size:.65rem;
+      font-weight:500;
+      line-height:1.32;
+      white-space:normal;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+    }
+    .wine-card-side-description{
+      min-height:0;
+      flex:1;
+      margin-top:10px;
+      padding:11px 12px;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      background:rgba(244,238,227,.82);
+      border:0;
+      border-radius:12px;
+    }
+    .wine-card-side-description-title{
+      margin-bottom:9px;
+      color:#111b2a;
+      font-size:.62rem;
+      font-weight:700;
+      line-height:1.2;
+      letter-spacing:.65px;
+      text-transform:uppercase;
+    }
+    .wine-card-side-description-text{
+      display:-webkit-box;
+      overflow:hidden;
+      color:#5d5449;
+      font-size:.79rem;
+      font-weight:400;
+      line-height:1.45;
+      text-align:left;
+      overflow-wrap:anywhere;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:6;
+    }
+    .wine-service-row{
+      grid-column:1;
+      grid-row:2;
+      min-height:0;
+      display:block;
+      margin:8px 8px 0;
+      padding:11px 10px;
+      background:rgba(240,232,219,.86);
+      border:0;
+      border-radius:12px;
+      border-top:0;
+    }
+    .wine-card .card-grapes{
+      max-height:none;
+      grid-template-columns:18px minmax(0,1fr);
+      gap:7px;
+      overflow:hidden;
+      font-size:.64rem;
+      font-weight:600;
+      letter-spacing:.35px;
+      line-height:1.32;
+    }
+    .wine-blend-icon{width:18px;height:18px;font-size:.88rem;}
+    .wine-blend{display:grid;gap:4px;overflow:hidden;}
+    .wine-blend-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:baseline;}
+    .wine-blend-percent{font-size:.7rem;font-weight:700;}
+    .wine-glass-mark{max-width:100%;margin-top:8px;font-size:.55rem;line-height:1.25;}
+    .wine-glass-mark svg{width:14px;height:17px;}
+    .wine-description{display:none;}
+    .wine-card > .wine-profile-block{
+      grid-column:1;
+      grid-row:3;
+      min-width:0;
+      margin:8px;
+      padding:14px 10px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:rgba(240,232,219,.86);
+      border:0;
+      border-radius:14px;
+    }
+    .wine-catalogue-details{display:contents;}
+    .wine-notes{
+      grid-column:1 / -1;
+      grid-row:4;
+      min-width:0;
+      margin:0 8px 8px;
+      padding:11px 12px 12px;
+      background:rgba(255,253,249,.76);
+      border:1px solid rgba(105,83,51,.10);
+      border-radius:14px;
+    }
+    .wine-pairings{
+      grid-column:1 / -1;
+      grid-row:5;
+      min-width:0;
+      margin:0 8px 8px;
+      padding:11px 12px 12px;
+      background:rgba(255,253,249,.82);
+      border:1px solid rgba(105,83,51,.10);
+      border-radius:14px;
+    }
+    .wine-card-side-description-title,
+    .wine-detail-title,
+    .wine-profile-title{
+      position:relative;
+      width:max-content;
+      max-width:100%;
+      padding-bottom:7px;
+      color:#5e675d;
+      font-size:.62rem;
+      font-weight:700;
+      line-height:1.2;
+      letter-spacing:1.35px;
+      text-transform:uppercase;
+    }
+    .wine-card-side-description-title:after,
+    .wine-detail-title:after,
+    .wine-profile-title:after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:30px;
+      height:1.5px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#a78b59,#d1bd92);
+    }
+    .wine-detail-title,.wine-profile-title{margin-bottom:10px;}
+    .wine-profile{gap:7px;}
+    .wine-profile-row{
+      grid-template-columns:minmax(66px,1fr) auto;
+      gap:7px;
+      align-items:center;
+      padding:7px 8px;
+      background:rgba(255,253,249,.64);
+      border-radius:9px;
+    }
+    .wine-profile-name{color:#596057;font-size:.6rem;font-weight:700;letter-spacing:.34px;line-height:1.2;}
+    .wine-profile-scale{gap:6px;}
+    .wine-profile-dot{width:8px;height:8px;border-width:1px;background:rgba(255,255,255,.8);}
+    .wine-profile-dot.active{border-color:#7a3138;background:#7a3138;}
+    .wine-notes-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+    .wine-note{
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      gap:5px;
+      min-height:38px;
+      padding:7px 8px;
+      background:rgba(241,234,222,.78);
+      border-radius:10px;
+      font-size:.62rem;
+      font-weight:600;
+      line-height:1.25;
+      text-align:left;
+    }
+    .wine-note + .wine-note{border-left:0;}
+    .wine-note-icon{flex:0 0 auto;font-size:1rem;}
+    .wine-pairing-list{gap:7px;}
+    .wine-pairing-list li{
+      grid-template-columns:1fr;
+      align-items:start;
+      justify-items:start;
+      gap:5px;
+      min-height:60px;
+      padding:9px 10px;
+      background:rgba(241,234,222,.72);
+      border-radius:11px;
+      font-size:.7rem;
+      font-weight:500;
+      line-height:1.3;
+      text-align:left;
+    }
+    .wine-pairing-list li + li{border-left:0;}
+    .wine-pairing-list li span:not(.wine-pairing-icon){
+      display:-webkit-box;
+      overflow:hidden;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:3;
+    }
+    .wine-pairing-icon{font-size:1rem;}
+    .wine-storage-number{
+      right:8px;
+      top:8px;
+      max-width:55%;
+      padding:6px 8px;
+      gap:7px;
+      border-color:rgba(122,106,73,.54);
+      background:rgba(255,253,249,.94);
+      color:#44584f;
+      font-size:.51rem;
+      line-height:1.2;
+      border-radius:10px;
+      box-shadow:0 6px 16px rgba(31,42,47,.10);
+    }
+    .wine-storage-icon{width:14px;height:19px;}
+    .wine-storage-icon:before{top:7px;}
+    .wine-storage-icon:after{top:3px;box-shadow:0 9px 0 currentColor;}
+    .wine-photo-expand{right:8px;bottom:8px;width:32px;height:32px;font-size:.9rem;}
+  }
+
+  /* Mobile catalogue card: a compact version of the approved wine detail view. */
+  @media (max-width:680px) and (orientation:portrait){
+    .wine-card{
+      grid-template-columns:minmax(0,65%) minmax(0,35%);
+      grid-template-rows:auto auto minmax(0,1fr) auto auto;
+      gap:0;
+      padding:0;
+      background:linear-gradient(180deg,#f8f3e9 0%,#f2e9da 100%);
+      border:1px solid rgba(71,62,51,.10);
+      border-radius:22px;
+      box-shadow:0 18px 42px rgba(31,40,46,.11);
+    }
+    .wine-card .wine-card-top{display:contents !important;}
+    .wine-card .wine-card-top .card-media.rendered-scene{
+      grid-column:1;
+      grid-row:1;
+      width:100%;
+      height:auto !important;
+      margin:0;
+      aspect-ratio:3 / 2;
+      border:0;
+      border-radius:21px 0 0 0;
+      box-shadow:none;
+    }
+    .wine-card .wine-card-top .card-media.rendered-scene img,
+    .wine-card .wine-card-top .card-media.rendered-scene img[src^="generated-scenes/"]{
+      object-fit:contain !important;
+      object-position:center !important;
+    }
+    .wine-card .card-body{
+      display:contents;
+    }
+    .wine-card-primary{
+      grid-column:2;
+      grid-row:1;
+      min-width:0;
+      padding:40px 12px 7px;
+      display:block;
+      align-self:start;
+      overflow:hidden;
+      border:0;
+    }
+    .wine-card .card-cat{
+      margin:0 0 5px;
+      color:rgba(90,30,36,.74);
+      font-size:.48rem;
+      font-weight:800;
+      letter-spacing:1.8px;
+      line-height:1.3;
+    }
+    .wine-card .card-name{
+      margin:0;
+      color:#172334;
+      font-family:var(--font-serif);
+      font-size:clamp(.96rem,4.1vw,1.2rem);
+      font-weight:600;
+      line-height:.98;
+      letter-spacing:0;
+    }
+    .wine-card-product{
+      display:-webkit-box;
+      overflow:hidden;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:4;
+    }
+    .wine-card .card-meta{
+      margin-top:6px;
+      display:flex;
+      align-items:baseline;
+      gap:7px;
+      color:#172334;
+      font-family:var(--font-serif);
+      font-size:1rem;
+      font-weight:700;
+      line-height:1;
+    }
+    .wine-card .card-vol{
+      display:inline;
+      margin:0;
+      color:#82796d;
+      font-family:var(--font-sans);
+      font-size:.61rem;
+      font-weight:700;
+      letter-spacing:.45px;
+    }
+    .wine-origin{
+      grid-column:2;
+      grid-row:2;
+      min-width:0;
+      margin:0;
+      padding:9px 12px 7px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:2px 4px;
+      background:transparent;
+      border:0;
+      border-radius:0;
+    }
+    .wine-origin-item{
+      display:inline-flex;
+      align-items:baseline;
+      gap:0;
+    }
+    .wine-origin-item + .wine-origin-item:before{
+      content:"·";
+      margin-right:5px;
+      color:#a48d67;
+    }
+    .wine-origin-label{display:none;}
+    .wine-origin-value{
+      display:block;
+      overflow:visible;
+      color:#756c60;
+      font-size:.58rem;
+      font-weight:600;
+      line-height:1.3;
+      white-space:normal;
+      -webkit-line-clamp:unset;
+    }
+    .wine-card-side-description{display:none;}
+    .wine-service-row{
+      grid-column:1;
+      grid-row:2;
+      min-height:0;
+      margin:0;
+      padding:10px 11px 7px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      background:transparent;
+      border:0;
+      border-radius:0;
+    }
+    .wine-card .card-grapes{
+      min-width:0;
+      max-height:none;
+      display:grid;
+      grid-template-columns:19px minmax(0,1fr);
+      gap:6px;
+      color:rgba(90,30,36,.82);
+      font-size:.6rem;
+      font-weight:700;
+      letter-spacing:0;
+      line-height:1.25;
+    }
+    .wine-blend-icon{width:19px;height:19px;font-size:.92rem;}
+    .wine-blend{
+      min-width:0;
+      display:flex;
+      flex-wrap:wrap;
+      gap:2px 9px;
+    }
+    .wine-blend-label{
+      flex:0 0 100%;
+      color:rgba(90,30,36,.64);
+      font-size:.53rem;
+      font-weight:700;
+      letter-spacing:.35px;
+      text-transform:none;
+    }
+    .wine-blend-row{display:inline-flex;gap:4px;align-items:baseline;}
+    .wine-blend-percent{font-family:var(--font-sans);font-size:.62rem;font-weight:700;}
+    .wine-glass-mark{max-width:35%;margin:2px 0 0;font-size:.48rem;}
+    .wine-card > .wine-profile-block{
+      grid-column:1;
+      grid-row:3;
+      min-width:0;
+      margin:0;
+      padding:12px 13px 12px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      background:transparent;
+      border:0;
+      border-radius:0;
+    }
+    .wine-profile-title{display:none;}
+    .wine-profile{gap:9px;}
+    .wine-profile-row{
+      grid-template-columns:minmax(78px,.45fr) auto;
+      justify-content:start;
+      gap:7px;
+      padding:0;
+      background:transparent;
+      border-radius:0;
+    }
+    .wine-profile-name{
+      color:#756c60;
+      font-size:.6rem;
+      font-weight:700;
+      letter-spacing:.38px;
+      line-height:1.25;
+      text-transform:none;
+    }
+    .wine-profile-scale{gap:7px;}
+    .wine-profile-dot{
+      width:9px;
+      height:9px;
+      border:1px solid rgba(31,47,70,.14);
+      background:#fffdf9;
+    }
+    .wine-profile-dot.active{border-color:#8a2633;background:#8a2633;}
+    .wine-catalogue-details{display:contents;}
+    .wine-notes{
+      grid-column:1 / -1;
+      grid-row:4;
+      min-width:0;
+      margin:0;
+      padding:7px 18px 8px;
+      background:transparent;
+      border:0;
+      border-radius:0;
+    }
+    .wine-notes .wine-detail-title{display:none;}
+    .wine-notes-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+    .wine-note{
+      min-height:0;
+      padding:0;
+      display:grid;
+      justify-items:center;
+      gap:4px;
+      background:transparent;
+      border:0;
+      border-radius:0;
+      color:#6a6055;
+      font-size:.61rem;
+      font-weight:700;
+      line-height:1.12;
+      text-align:center;
+    }
+    .wine-note + .wine-note{border:0;}
+    .wine-note-icon{font-size:1.28rem;}
+    .wine-description{
+      grid-column:2;
+      grid-row:3;
+      min-height:0;
+      margin:0;
+      padding:12px 13px 10px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      overflow:hidden;
+      border:0;
+    }
+    .wine-description-title{
+      margin:0 0 8px;
+      color:#172334;
+      font-family:var(--font-serif);
+      font-size:1.12rem;
+      font-weight:600;
+      line-height:1;
+    }
+    .wine-card .card-desc{
+      display:-webkit-box;
+      overflow:hidden;
+      color:rgba(31,47,70,.75);
+      font-family:var(--font-sans);
+      font-size:.69rem;
+      font-weight:400;
+      line-height:1.48;
+      text-align:left;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:9;
+    }
+    .wine-pairings{
+      grid-column:1 / -1;
+      grid-row:5;
+      min-width:0;
+      margin:0;
+      padding:7px 18px 14px;
+      background:transparent;
+      border:0;
+      border-radius:0;
+    }
+    .wine-pairings .wine-detail-title{
+      width:auto;
+      margin:0 0 9px;
+      padding:0;
+      color:#172334;
+      font-family:var(--font-serif);
+      font-size:1.25rem;
+      font-weight:600;
+      line-height:1;
+      letter-spacing:0;
+      text-transform:none;
+    }
+    .wine-pairings .wine-detail-title:after{display:none;}
+    .wine-pairing-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+    .wine-pairing-list li{
+      min-height:0;
+      padding:0 3px;
+      display:grid;
+      grid-template-columns:1fr;
+      justify-items:center;
+      gap:5px;
+      background:transparent;
+      border:0;
+      border-radius:0;
+      color:rgba(31,47,70,.72);
+      font-family:var(--font-sans);
+      font-size:.61rem;
+      font-weight:700;
+      line-height:1.16;
+      text-align:center;
+    }
+    .wine-pairing-list li + li{border:0;}
+    .wine-pairing-list li span:not(.wine-pairing-icon){
+      display:-webkit-box;
+      overflow:hidden;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:3;
+    }
+    .wine-pairing-icon{font-size:1.22rem;}
+    .wine-storage-number{
+      right:12px;
+      top:12px;
+      width:calc(35% - 24px);
+      max-width:none;
+      min-width:0;
+      min-height:30px;
+      padding:6px 5px;
+      justify-content:center;
+      overflow:hidden;
+      font-size:.5rem;
+      line-height:1.2;
+      text-align:center;
+      white-space:normal;
+      overflow-wrap:anywhere;
+      border-radius:10px;
+    }
+    .wine-storage-icon{display:none;}
+    .wine-photo-expand{
+      right:10px;
+      bottom:10px;
+      width:30px;
+      height:30px;
+      font-size:.84rem;
+    }
+  }
+
+  /* Approved wine catalogue: full uncropped photograph and vertical information flow. */
+  .wine-card .card-media.rendered-scene{
+    width:100%;
+    height:auto !important;
+    min-height:0;
+    aspect-ratio:3 / 2;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .wine-card .card-media.rendered-scene img,
+  .wine-card .card-media.rendered-scene img[src^="generated-scenes/"]{
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    max-width:none !important;
+    height:100% !important;
+    object-fit:contain !important;
+    object-position:center !important;
+    filter:none !important;
+    transform:none !important;
+  }
+  .wine-card:hover .card-media.rendered-scene img{transform:none !important;}
+  .wine-card-top{display:block !important;}
+
+  /* Kitchen and bar: one continuous card from the photo to the final detail. */
+  #ctrl-kitchen,
+  #ctrl-bar{
+    border-bottom:0;
+    box-shadow:none;
+    padding-bottom:5px;
+  }
+  #ctrl-kitchen .cat-scroll,
+  #ctrl-bar .cat-scroll{padding-bottom:0;}
+  #grid-kitchen,
+  #grid-bar{
+    padding-top:0;
+  }
+  #grid-kitchen .card.dish-card,
+  #grid-bar .card.bottle-card{
+    overflow:hidden;
+    border-radius:16px;
+    background:#f6efe3;
+    box-shadow:0 9px 24px rgba(20,51,65,.11);
+  }
+  #grid-kitchen .card.dish-card{
+    border:1.5px solid rgba(28,92,105,.64);
+  }
+  #grid-bar .card.bottle-card{
+    border:1.5px solid rgba(163,111,54,.68);
+  }
+  #grid-kitchen .card.dish-card:hover,
+  #grid-bar .card.bottle-card:hover{
+    border-color:inherit;
+    box-shadow:0 11px 28px rgba(20,51,65,.13);
+  }
+  #grid-kitchen .card.dish-card .dish-card__image,
+  #grid-bar .card.bottle-card .card-media,
+  #grid-kitchen .card.dish-card .card-media.rendered-scene,
+  #grid-bar .card.bottle-card .card-media.rendered-scene{
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  #grid-kitchen .card.dish-card .card-media.rendered-scene img,
+  #grid-kitchen .card.dish-card .card-media.rendered-scene img[src^="generated-scenes/"],
+  #grid-kitchen .card.dish-card:hover .card-media.rendered-scene img{
+    transform:none !important;
+  }
+  #grid-kitchen .card.dish-card .dish-card__content,
+  #grid-bar .card.bottle-card .card-body{
+    background:transparent;
+  }
+  #grid-kitchen .card.dish-card .dish-card__content{
+    padding:16px 18px 12px;
+  }
+  #grid-bar .card.bottle-card .card-body{
+    padding:16px 18px 17px;
+  }
+  #grid-kitchen .card.dish-card .dish-card__allergens{
+    align-self:stretch;
+    width:auto;
+    margin:0 18px;
+    padding:11px 0 14px;
+    border-top:1px solid rgba(28,92,105,.22);
+    background:transparent;
+    color:rgba(20,51,65,.72);
+  }
+  #grid-kitchen .card.dish-card .dish-card__allergens strong{
+    margin-bottom:5px;
+    color:#15586a;
+  }
+
+  @media (max-width:680px){
+    #grid-kitchen,
+    #grid-bar{
+      gap:12px;
+      padding-top:0;
+    }
+    #grid-kitchen .card.dish-card,
+    #grid-bar .card.bottle-card{
+      border-width:1.5px;
+      border-radius:15px;
+    }
+  }
+
+  /* Cocktails: full photograph first, all information below it. */
+  #grid-cocktails{
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:20px;
+    align-items:start;
+    padding-top:14px;
+  }
+  #grid-cocktails .card.cocktail-card{
+    display:flex;
+    min-height:0;
+    flex-direction:column;
+    overflow:hidden;
+    border:1.5px solid rgba(122,45,54,.58);
+    border-radius:16px;
+    background:#f6efe3;
+    box-shadow:0 9px 24px rgba(20,51,65,.10);
+  }
+  #grid-cocktails .card.cocktail-card:hover{
+    transform:none;
+    border-color:rgba(122,45,54,.68);
+    box-shadow:0 11px 28px rgba(20,51,65,.12);
+  }
+  #grid-cocktails .card.cocktail-card .card-media,
+  #grid-cocktails .card.cocktail-card .card-media.rendered-scene{
+    grid-column:auto;
+    grid-row:auto;
+    width:100%;
+    height:auto;
+    min-height:0;
+    aspect-ratio:3 / 2;
+    padding:0;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  #grid-cocktails .card.cocktail-card .card-media img,
+  #grid-cocktails .card.cocktail-card .card-media.rendered-scene img,
+  #grid-cocktails .card.cocktail-card:hover .card-media img,
+  #grid-cocktails .card.cocktail-card:hover .card-media.rendered-scene img{
+    object-fit:contain !important;
+    object-position:center !important;
+    transform:none !important;
+    transform-origin:center !important;
+  }
+  #grid-cocktails .card.cocktail-card .card-body{
+    grid-column:auto;
+    grid-row:auto;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto 1fr;
+    gap:0 12px;
+    align-content:start;
+    min-width:0;
+    padding:16px 18px 18px;
+    background:transparent;
+  }
+
+  @media (max-width:430px){
+    #grid-cocktails{
+      grid-template-columns:minmax(0,1fr);
+      gap:12px;
+      padding-top:10px;
+    }
+    #grid-cocktails .card.cocktail-card{
+      min-height:0;
+      border-radius:15px;
+    }
+    #grid-cocktails .card.cocktail-card .card-media,
+    #grid-cocktails .card.cocktail-card .card-media.rendered-scene{
+      min-height:0;
+      aspect-ratio:3 / 2;
+    }
+    #grid-cocktails .card.cocktail-card .card-body{
+      gap:0 10px;
+      padding:15px 17px 17px;
+    }
+    #grid-cocktails .card.cocktail-card .card-name{
+      font-size:clamp(1.65rem,7.2vw,1.95rem);
+      line-height:1;
+    }
+    #grid-cocktails .card.cocktail-card .card-meta{font-size:20px;}
+    #grid-cocktails .card.cocktail-card .card-desc{
+      font-size:12px;
+      line-height:1.52;
+    }
+  }
+
+  /* Azura Sea Glass — one cool, maritime visual language across the guide. */
+  :root{
+    --paper:#fbfdfe;
+    --paper-2:#eef7f9;
+    --card:#ffffff;
+    --ink:#153b49;
+    --muted:#5d7780;
+    --line:rgba(25,91,108,.18);
+    --navy:#103c4d;
+    --navy-2:#082c3a;
+    --wine:#236f84;
+    --gold:#68b6c7;
+    --shadow:0 22px 58px rgba(15,65,80,.14);
+    --shadow-soft:0 10px 28px rgba(15,65,80,.10);
+  }
+  html{background:#fbfdfe;}
+  body{
+    background:
+      radial-gradient(circle at 10% 3%,rgba(111,198,216,.15),transparent 25%),
+      radial-gradient(circle at 92% 38%,rgba(94,177,197,.09),transparent 27%),
+      linear-gradient(180deg,#ffffff 0%,#f8fcfd 50%,#eff8fa 100%);
+    color:var(--ink);
+  }
+  .app-header{
+    background:
+      radial-gradient(circle at 20% -30%,rgba(123,210,226,.32),transparent 44%),
+      linear-gradient(135deg,#12384b 0%,#0b4c60 56%,#082f40 100%);
+    border-bottom:1px solid rgba(151,222,233,.18);
+    box-shadow:0 14px 34px rgba(7,45,59,.24);
+  }
+  .app-header:after{
+    background:linear-gradient(90deg,transparent,#86ccda,transparent);
+  }
+  .lang-toggle{
+    border-color:rgba(195,235,241,.28);
+    background:rgba(208,239,244,.10);
+  }
+  .lang-btn{color:rgba(226,246,249,.68);}
+  .lang-btn.active{
+    background:#eaf6f8;
+    color:#155064;
+    box-shadow:0 6px 16px rgba(3,34,45,.18);
+  }
+  .section-tabs,
+  .controls{
+    background:rgba(250,253,254,.97);
+    border-color:rgba(25,91,108,.14);
+    backdrop-filter:blur(20px) saturate(1.1);
+  }
+  .section-tab{
+    border-color:rgba(24,88,105,.17);
+    background:#ffffff;
+    color:rgba(18,65,79,.66);
+    box-shadow:0 6px 18px rgba(14,69,84,.05);
+  }
+  .section-tab.active{
+    border-color:#164f63;
+    background:linear-gradient(135deg,#17475b,#17677d);
+    color:#fff;
+    box-shadow:0 9px 22px rgba(13,72,88,.24);
+  }
+  .search-row input{
+    border-color:rgba(25,91,108,.16);
+    background:#ffffff;
+    color:#153b49;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.86),0 4px 14px rgba(23,87,104,.04);
+  }
+  .search-row input:focus{
+    border-color:rgba(48,143,164,.72);
+    box-shadow:0 0 0 4px rgba(72,165,185,.14);
+  }
+  .count-badge{color:#58747d;}
+  .cat-btn{
+    border-color:rgba(25,91,108,.16);
+    background:#ffffff;
+    color:rgba(18,65,79,.70);
+  }
+  .cat-btn.active{
+    border-color:#24788d;
+    background:linear-gradient(135deg,#236b80,#2d8ba0);
+    color:#fff;
+    box-shadow:0 8px 20px rgba(26,105,125,.22);
+  }
+
+  #grid-kitchen .card.dish-card,
+  #grid-bar .card.bottle-card,
+  #grid-cocktails .card.cocktail-card{
+    border-color:rgba(37,112,131,.58);
+    background:linear-gradient(155deg,#ffffff 0%,#ffffff 72%,#f3fafd 100%);
+    box-shadow:0 10px 26px rgba(15,75,91,.11);
+  }
+  #grid-kitchen .card.dish-card:hover,
+  #grid-bar .card.bottle-card:hover,
+  #grid-cocktails .card.cocktail-card:hover{
+    border-color:rgba(31,119,140,.72);
+    box-shadow:0 13px 32px rgba(15,75,91,.14);
+  }
+  #grid-kitchen .card.dish-card{
+    --dish-red:#2d8498;
+    --dish-blue:#17667a;
+    --dish-ink:#153f4c;
+  }
+  #grid-bar .card.bottle-card,
+  #grid-cocktails .card.cocktail-card{
+    --menu-red:#2d8498;
+    --menu-blue:#17667a;
+    --menu-ink:#153f4c;
+  }
+  #grid-kitchen .card.dish-card .dish-card__category,
+  #grid-bar .card.bottle-card .card-cat,
+  #grid-cocktails .card.cocktail-card .card-cat{
+    color:#267e93;
+  }
+  #grid-kitchen .card.dish-card .dish-card__title,
+  #grid-bar .card.bottle-card .card-name,
+  #grid-cocktails .card.cocktail-card .card-name{
+    color:#143d4b;
+  }
+  #grid-kitchen .card.dish-card .card-meta,
+  #grid-bar .card.bottle-card .card-meta,
+  #grid-cocktails .card.cocktail-card .card-meta{
+    color:#1f7187;
+  }
+  #grid-kitchen .card.dish-card .dish-card__description,
+  #grid-bar .card.bottle-card .card-desc,
+  #grid-cocktails .card.cocktail-card .card-desc{
+    color:rgba(21,59,73,.74);
+  }
+  #grid-kitchen .card.dish-card .dish-card__allergens{
+    border-color:rgba(38,126,147,.22);
+    color:rgba(21,59,73,.70);
+  }
+  #grid-kitchen .card.dish-card .dish-card__allergens strong{
+    color:#1b6c80;
+  }
+  #grid-cocktails .cocktail-composition-label{
+    border-color:rgba(38,126,147,.34);
+    color:rgba(21,83,98,.64);
+  }
+
+  .wine-card{
+    background:linear-gradient(145deg,#ffffff 0%,#ffffff 72%,#f1f9fb 100%);
+    color:#153b49;
+  }
+  .wine-card.wine-type-white{--wine-type-solid:#4f91a5;--wine-type-glow:rgba(79,145,165,.25);--wine-badge-ink:#fff;}
+  .wine-card.wine-type-red{--wine-type-solid:#285b78;--wine-type-glow:rgba(40,91,120,.25);--wine-badge-ink:#fff;}
+  .wine-card.wine-type-sparkling{--wine-type-solid:#2b8a91;--wine-type-glow:rgba(43,138,145,.24);--wine-badge-ink:#fff;}
+  .wine-card.wine-type-champagne{--wine-type-solid:#397aa6;--wine-type-glow:rgba(57,122,166,.25);--wine-badge-ink:#fff;}
+  .wine-card.wine-type-rose{--wine-type-solid:#5b76a6;--wine-type-glow:rgba(91,118,166,.24);--wine-badge-ink:#fff;}
+  .wine-card[class*="wine-type-"]{
+    box-shadow:0 17px 42px rgba(14,66,81,.13),0 0 0 4px var(--wine-type-glow),inset 0 0 0 1px rgba(239,250,252,.82);
+  }
+  .wine-card[class*="wine-type-"]:hover{
+    box-shadow:0 21px 50px rgba(14,66,81,.16),0 0 0 5px var(--wine-type-glow),inset 0 0 0 1px rgba(239,250,252,.82);
+  }
+  .wine-card .card-cat,
+  .wine-origin-label,
+  .wine-detail-title,
+  .wine-profile-title{
+    color:#246f82;
+  }
+  .wine-card .card-name,
+  .wine-card .card-meta,
+  .wine-description-title,
+  .wine-blend-percent{
+    color:#123746;
+  }
+  .wine-card .card-desc,
+  .wine-origin-value,
+  .wine-profile-name,
+  .wine-note,
+  .wine-pairing-list li{
+    color:rgba(21,59,73,.76);
+  }
+  .wine-profile-dot{
+    border-color:rgba(25,92,109,.22);
+    background:#ffffff;
+  }
+  .wine-profile-dot.active{
+    border-color:#2b8195;
+    background:#2b8195;
+  }
+  .wine-glass-mark{color:#2b7f93;}
+  .wine-photo-expand{
+    border-color:rgba(208,239,244,.80);
+    background:rgba(236,248,250,.90);
+    color:#15566a;
+  }
+  .wine-modal{
+    background:
+      radial-gradient(circle at 14% 4%,rgba(100,190,208,.13),transparent 28%),
+      linear-gradient(180deg,#ffffff,#f0f8fa);
+  }
+  .wine-modal-nav{
+    background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(248,252,253,.84));
+  }
+  .wine-modal-category,
+  .wine-modal-fact{color:#26788c;}
+  .wine-modal-title,
+  .wine-modal-meta,
+  .wine-modal-section-title{color:#123746;}
+  .wine-modal-description,
+  .wine-modal-note,
+  .wine-modal-pairing{color:rgba(21,59,73,.76);}
+  .wine-modal-btn{color:#174f61;}
+  #lightbox{background:rgba(5,34,44,.90);}
+
+  @media (max-width:680px) and (orientation:portrait){
+    .wine-card .wine-storage-number{
+      top:0;
+    }
+  }
+
 </style>
 </head>
 <body>
-
 <div id="fixed-header">
   <div class="app-header">
     <h1>Azura waiters guide</h1>
@@ -739,7 +2519,6 @@ const UI_TEXT = {
   sendMenu: { ru:'Пришли список позиций — добавим.', en:"Send us the menu — we'll add it.", he:'שלחו לנו את רשימת הפריטים ונוסיף אותה.' },
   nothingFound: { ru:'Ничего не найдено', en:'Nothing found', he:'לא נמצאו תוצאות' },
   itemCount: { ru:'поз.', en:'items', he:'פריטים' },
-  wineFridgeNumber: { ru:'Номер в холодильнике', en:'Wine fridge number', he:'מספר במקרר היין' },
   glass: { ru:'Бокал', en:'glass', he:'כוס' },
 };
 const CAT_EN = {
@@ -829,6 +2608,11 @@ const CAT_TRANSLATIONS = { en: CAT_EN, he: CAT_HE };
 function uiText(key) {
   return (UI_TEXT[key] && (UI_TEXT[key][LANG] || UI_TEXT[key].ru)) || '';
 }
+function cocktailCompositionLabel() {
+  if (LANG === 'he') return 'מרכיבים';
+  if (LANG === 'en') return 'Ingredients';
+  return 'Состав';
+}
 function catLabel(cat) {
   if (cat === 'all') return uiText('all');
   return (CAT_TRANSLATIONS[LANG] && CAT_TRANSLATIONS[LANG][cat]) ? CAT_TRANSLATIONS[LANG][cat] : cat;
@@ -866,7 +2650,7 @@ function itemDesc(i)  {
 }
 const KITCHEN_ALLERGENS = {
   'Tuna & Avocado': { ru:'Рыба', en:'Fish' },
-  'Feta Cloud': { ru:'Молоко, моллюски, кунжут, орехи', en:'Milk, molluscs, sesame, nuts' },
+  'Feta Cloud': { ru:'Молоко, моллюски, кунжут', en:'Milk, molluscs, sesame' },
   'Smoked Eggplant': { ru:'Молоко, кунжут', en:'Milk, sesame' },
   'Roasted Peppers & Anchovies': { ru:'Молоко, рыба', en:'Milk, fish' },
   'Crudo Trio': { ru:'Ракообразные, рыба', en:'Crustaceans, fish' },
@@ -898,6 +2682,21 @@ const KITCHEN_ALLERGENS = {
   'Flank Steak': { ru:'Сельдерей, диоксид серы / сульфиты', en:'Celery, sulphur dioxide / sulphites' },
   'Ribeye': { ru:'Горчица, соя', en:'Mustard, soy' },
   'Braised Lamb Shank': { ru:'Сельдерей, яйца, люпин, молоко, горчица, кунжут', en:'Celery, eggs, lupin, milk, mustard, sesame' },
+  'Gazpacho': { ru:'Молоко', en:'Milk' },
+  'Lemon Orzo Soup': { ru:'Сельдерей, ракообразные, молоко', en:'Celery, crustaceans, milk' },
+  'Bouillabaisse': { ru:'Сельдерей, ракообразные, рыба, молоко, моллюски, диоксид серы / сульфиты', en:'Celery, crustaceans, fish, milk, molluscs, sulphur dioxide / sulphites' },
+  'Broccolini': { ru:'Молоко', en:'Milk' },
+  'Grilled Vegetables': { ru:'Сельдерей, злаки, содержащие глютен, ракообразные, яйца, рыба, молоко, моллюски, диоксид серы / сульфиты', en:'Celery, cereals containing gluten, crustaceans, eggs, fish, milk, molluscs, sulphur dioxide / sulphites' },
+  'Crispy Sweet Potato': { ru:'Яйца', en:'Eggs' },
+  'Grilled Corn': { ru:'Молоко', en:'Milk' },
+  'Coal-Roasted Potatoes': { ru:'Молоко', en:'Milk' },
+  'Dip Platter': { ru:'Сельдерей, ракообразные, молоко, моллюски, орехи, арахис, кунжут', en:'Celery, crustaceans, milk, molluscs, nuts, peanuts, sesame' },
+  'Pavlova': { ru:'Ракообразные, молоко, люпин', en:'Crustaceans, milk, lupin' },
+  'Orange & Lemongrass': { ru:'Злаки, содержащие глютен, яйца, молоко', en:'Cereals containing gluten, eggs, milk' },
+  'Azura Cheesecake': { ru:'Сельдерей, ракообразные, люпин, молоко, моллюски', en:'Celery, crustaceans, lupin, milk, molluscs' },
+  'Mini Cannoli Selection': { ru:'Злаки, содержащие глютен, яйца, молоко, орехи', en:'Cereals containing gluten, eggs, milk, nuts' },
+  'Tiramisu Crème Brûlée': { ru:'Сельдерей, ракообразные, молоко', en:'Celery, crustaceans, milk' },
+  'Chocolate Tart': { ru:'Злаки, содержащие глютен, яйца, молоко, орехи', en:'Cereals containing gluten, eggs, milk, nuts' },
 };
 function kitchenAllergenData(i) {
   return KITCHEN_ALLERGENS[i.name_en] || KITCHEN_ALLERGENS[i.name] || null;
@@ -923,6 +2722,7 @@ function translateAllergensHe(value) {
     .replace(/Яйца|Eggs/gi, 'ביצים')
     .replace(/Молоко|Milk/gi, 'חלב')
     .replace(/Орехи|Nuts/gi, 'אגוזים')
+    .replace(/Арахис|Peanuts/gi, 'בוטנים')
     .replace(/Кунжут|Sesame/gi, 'שומשום')
     .replace(/Горчица|Mustard/gi, 'חרדל')
     .replace(/Соя|Soy/gi, 'סויה')
@@ -1203,9 +3003,9 @@ function itemSearchText(sec, i) {
   return normalizeMenuSearch(parts.filter(Boolean).join(' '));
 }
 const WINE_TEXT = {
-  ru: { profile:'Профиль', notes:'Ноты', pairings:'С чем подать', composition:'Состав', body:'Тело', acidity:'Кислотность', tannins:'Танины', sweetness:'Сладость' },
-  en: { profile:'Profile', notes:'Notes', pairings:'Pair with', composition:'Composition', body:'Body', acidity:'Acidity', tannins:'Tannins', sweetness:'Sweetness' },
-  he: { profile:'פרופיל', notes:'ארומות', pairings:'התאמות מהתפריט', composition:'הרכב זנים', body:'גוף', acidity:'חמיצות', tannins:'טאנינים', sweetness:'מתיקות' }
+  ru: { profile:'Профиль', notes:'Ноты', pairings:'Идеально к', composition:'Состав', character:'Характер вина', country:'Страна', region:'Регион', body:'Тело', acidity:'Кислотность', tannins:'Танины', sweetness:'Сладость' },
+  en: { profile:'Profile', notes:'Notes', pairings:'Ideal with', composition:'Composition', character:'Wine character', country:'Country', region:'Region', body:'Body', acidity:'Acidity', tannins:'Tannins', sweetness:'Sweetness' },
+  he: { profile:'פרופיל', notes:'ארומות', pairings:'מתאים במיוחד ל', composition:'הרכב זנים', character:'אופי היין', country:'מדינה', region:'אזור', body:'גוף', acidity:'חמיצות', tannins:'טאנינים', sweetness:'מתיקות' }
 };
 const WINE_MODAL_TEXT = {
   ru: {
@@ -1344,6 +3144,64 @@ const WINE_STORAGE_NUMBERS = [
   ['La Crema Sonoma Coast Pinot Noir', '', '105'],
   ['Catena Zapata Nicasia Vineyard Malbec', '', '106'],
   ['Silver Oak Cabernet Sauvignon Alexander Valley', '', '107']
+];
+const WINE_COUNTRIES = {
+  IT: { ru:'Италия', en:'Italy', he:'איטליה' },
+  FR: { ru:'Франция', en:'France', he:'צרפת' },
+  CY: { ru:'Кипр', en:'Cyprus', he:'קפריסין' },
+  GR: { ru:'Греция', en:'Greece', he:'יוון' },
+  AT: { ru:'Австрия', en:'Austria', he:'אוסטריה' },
+  DE: { ru:'Германия', en:'Germany', he:'גרמניה' },
+  ES: { ru:'Испания', en:'Spain', he:'ספרד' },
+  CZ: { ru:'Чехия', en:'Czechia', he:'צ׳כיה' },
+  AR: { ru:'Аргентина', en:'Argentina', he:'ארגנטינה' },
+  CL: { ru:'Чили', en:'Chile', he:'צ׳ילה' },
+  US: { ru:'США', en:'USA', he:'ארה״ב' },
+  NZ: { ru:'Новая Зеландия', en:'New Zealand', he:'ניו זילנד' }
+};
+const WINE_ORIGIN_RULES = [
+  { terms:['merotto'], country:'IT', region:{ru:'Венето · Вальдоббьядене',en:'Veneto · Valdobbiadene'} },
+  { terms:['antica fratta','ca del bosco','ca dei fratti'], country:'IT', region:{ru:'Ломбардия',en:'Lombardy'} },
+  { terms:['zenato','tenute ugolini','pieropan'], country:'IT', region:{ru:'Венето',en:'Veneto'} },
+  { terms:['st michael eppan','colterenzio'], country:'IT', region:{ru:'Альто-Адидже',en:'Alto Adige'} },
+  { terms:['casanova di neri','castellare di castellina','avignonesi','guado al tasso'], country:'IT', region:{ru:'Тоскана',en:'Tuscany'} },
+  { terms:['gaja','rivetto','domenico clerico','marchesi di gresy','broglia'], country:'IT', region:{ru:'Пьемонт',en:'Piedmont'} },
+  { terms:['jermann'], country:'IT', region:{ru:'Фриули-Венеция-Джулия',en:'Friuli-Venezia Giulia'} },
+  { terms:['cervaro della sala'], country:'IT', region:{ru:'Умбрия',en:'Umbria'} },
+  { terms:['torre mora'], country:'IT', region:{ru:'Сицилия · Этна',en:'Sicily · Etna'} },
+  { terms:['billecart salmon','ruinart','champagne'], country:'FR', region:{ru:'Шампань',en:'Champagne'} },
+  { terms:['chateau talbot','chateau citran'], country:'FR', region:{ru:'Бордо',en:'Bordeaux'} },
+  { terms:['louis jadot','olivier leflaive','domaine malandes','denis carre','coste caumartin','michel sarrazin','chateau de chamirey'], country:'FR', region:{ru:'Бургундия',en:'Burgundy'} },
+  { terms:['henri bourgeois','serge laloue','michel redde'], country:'FR', region:{ru:'Долина Луары',en:'Loire Valley'} },
+  { terms:['michel stephane ogier','st patrice','vincent paris','domaine du pegau'], country:'FR', region:{ru:'Долина Роны',en:'Rhône Valley'} },
+  { terms:['jean paul dubost'], country:'FR', region:{ru:'Божоле',en:'Beaujolais'} },
+  { terms:['minuty','clos cibonne'], country:'FR', region:{ru:'Прованс',en:'Provence'} },
+  { terms:['vlassides','tsiakkas'], country:'CY', region:{ru:'Лимасол',en:'Limassol'} },
+  { terms:['aes ambelis'], country:'CY', region:{ru:'Никосия',en:'Nicosia'} },
+  { terms:['domaine sergiou'], country:'CY', region:{ru:'Кипр',en:'Cyprus'} },
+  { terms:['macarounas'], country:'CY', region:{ru:'Пафос',en:'Paphos'} },
+  { terms:['wine art estate'], country:'GR', region:{ru:'Драма',en:'Drama'} },
+  { terms:['zafeirakis'], country:'GR', region:{ru:'Фессалия',en:'Thessaly'} },
+  { terms:['novus leonidas nassiakos','panagiotopoulos','papargyriou'], country:'GR', region:{ru:'Пелопоннес',en:'Peloponnese'} },
+  { terms:['arktos elavation'], country:'GR', region:{ru:'Македония',en:'Macedonia'} },
+  { terms:['alpha estate'], country:'GR', region:{ru:'Аминдеон',en:'Amyndeon'} },
+  { terms:['estate argyros'], country:'GR', region:{ru:'Санторини',en:'Santorini'} },
+  { terms:['ieropoulos','estate papaioannou'], country:'GR', region:{ru:'Немея',en:'Nemea'} },
+  { terms:['apostolos thymiopoulos'], country:'GR', region:{ru:'Наусса',en:'Naoussa'} },
+  { terms:['anatolikos'], country:'GR', region:{ru:'Фракия',en:'Thrace'} },
+  { terms:['meinklang'], country:'AT', region:{ru:'Бургенланд',en:'Burgenland'} },
+  { terms:['gritsch'], country:'AT', region:{ru:'Вахау',en:'Wachau'} },
+  { terms:['grassl'], country:'AT', region:{ru:'Карнунтум',en:'Carnuntum'} },
+  { terms:['joh jos prum'], country:'DE', region:{ru:'Мозель',en:'Mosel'} },
+  { terms:['jose gil','lopez de heredia'], country:'ES', region:{ru:'Риоха',en:'Rioja'} },
+  { terms:['milan nestarec'], country:'CZ', region:{ru:'Моравия',en:'Moravia'} },
+  { terms:['matias riccitelli','el enemigo','catena zapata'], country:'AR', region:{ru:'Мендоса',en:'Mendoza'} },
+  { terms:['montes outer limits'], country:'CL', region:{ru:'Аконкагуа-Коста',en:'Aconcagua Costa'} },
+  { terms:['bogle'], country:'US', region:{ru:'Калифорния',en:'California'} },
+  { terms:['la crema'], country:'US', region:{ru:'Сонома · Калифорния',en:'Sonoma · California'} },
+  { terms:['lapis luna'], country:'US', region:{ru:'Северное побережье · Калифорния',en:'North Coast · California'} },
+  { terms:['silver oak'], country:'US', region:{ru:'Александер-Вэлли · Калифорния',en:'Alexander Valley · California'} },
+  { terms:['villa maria'], country:'NZ', region:{ru:'Мальборо',en:'Marlborough'} }
 ];
 const WINE_BLEND_DATA = {
   'antica fratta franciacorta essence saten brut': [{ name:'Chardonnay', percent:100 }],
@@ -1580,6 +3438,41 @@ function wineStorageNumber(i) {
   const volumeKey = ((i.vol || '').match(/\d+/) || [''])[0];
   return lookup.get(`${nameKey}|${volumeKey}`) || lookup.get(`${nameKey}|`) || '';
 }
+function wineStorageText(number) {
+  const cleanNumber = String(Number.parseInt(number, 10) || number);
+  if (LANG === 'en') return `№ ${cleanNumber} in fridge`;
+  if (LANG === 'he') return `№ ${cleanNumber} במקרר`;
+  return `№ ${cleanNumber} в холодильнике`;
+}
+function wineOrigin(i) {
+  const key = normalizeWineName(i && i.name);
+  const rule = WINE_ORIGIN_RULES.find(candidate => candidate.terms.some(term => key.includes(normalizeWineName(term))));
+  if (!rule) return null;
+  const countryNames = WINE_COUNTRIES[rule.country] || {};
+  return {
+    country: countryNames[LANG] || countryNames.ru || rule.country,
+    region: rule.region[LANG] || rule.region.en || rule.region.ru
+  };
+}
+function renderWineOrigin(i) {
+  const origin = wineOrigin(i);
+  if (!origin) return '';
+  const labels = WINE_TEXT[LANG] || WINE_TEXT.ru;
+  return `
+    <div class="wine-origin">
+      <div class="wine-origin-item">
+        <span class="wine-origin-label">${labels.country}</span>
+        <span class="wine-origin-value">${origin.country}</span>
+      </div>
+      <div class="wine-origin-item">
+        <span class="wine-origin-label">${labels.region}</span>
+        <span class="wine-origin-value">${origin.region}</span>
+      </div>
+    </div>`;
+}
+function wineCardNameMarkup(i, name) {
+  return `<span class="wine-card-product">${name}</span>`;
+}
 function hasAny(text, terms) {
   return terms.some(term => text.includes(term));
 }
@@ -1622,12 +3515,14 @@ function wineBlend(i, grapes) {
 }
 function renderWineBlend(i, grapes) {
   const labels = WINE_TEXT[LANG] || WINE_TEXT.ru;
+  const modalLabels = WINE_MODAL_TEXT[LANG] || WINE_MODAL_TEXT.ru;
   const blend = wineBlend(i, grapes);
   if (!blend.length) return '';
   return `
     <div class="card-grapes">
       <div class="wine-blend-icon" aria-label="${labels.composition}" title="${labels.composition}"><span aria-hidden="true">🍇</span></div>
       <div class="wine-blend">
+        <span class="wine-blend-label">${modalLabels.grape}</span>
         ${blend.map(g => `
           <div class="wine-blend-row">
             <span class="wine-blend-name">${g.name}</span>
@@ -1751,11 +3646,13 @@ function renderWineProfileBlock(i, desc, grapes, content) {
     </div>`).join('');
   return `
     <div class="wine-profile-block" aria-label="${labels.profile}">
+      <div class="wine-profile-title">${labels.profile}</div>
       <div class="wine-profile">${rows}</div>
     </div>`;
 }
 function renderWineCatalogue(i, desc, grapes, content) {
   const labels = WINE_TEXT[LANG] || WINE_TEXT.ru;
+  const modalLabels = WINE_MODAL_TEXT[LANG] || WINE_MODAL_TEXT.ru;
   const notes = wineNotes(i, desc, grapes, content);
   const pairings = winePairingNames(i, desc, grapes);
   return `
@@ -1767,9 +3664,9 @@ function renderWineCatalogue(i, desc, grapes, content) {
         </div>
       </section>
       <section class="wine-pairings">
-        <div class="wine-detail-title">${labels.pairings}</div>
+        <div class="wine-detail-title">${modalLabels.pairings}</div>
         <ol class="wine-pairing-list">
-          ${pairings.map((dish, idx) => `<li><span>${String(idx + 1).padStart(2, '0')}</span>${itemName(dish)}</li>`).join('')}
+          ${pairings.map(dish => `<li><span class="wine-pairing-icon" aria-hidden="true">${winePairingIcon(dish)}</span><span>${itemName(dish)}</span></li>`).join('')}
         </ol>
       </section>
     </div>`;
@@ -1826,8 +3723,8 @@ function renderWineModal(index) {
     </div>`).join('');
   return `
     <div class="wine-modal-hero">
-      <div class="wine-modal-bottle">
-        <img src="${i.img || FALLBACK}" alt="${name}" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'">
+      <div class="wine-modal-bottle rendered-scene">
+        <img src="${renderedMenuImage('wine', i) || FALLBACK}" alt="${name}" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'">
       </div>
       <div class="wine-modal-info">
         <div class="wine-modal-category">${catLabel(i.cat)}</div>
@@ -2013,6 +3910,60 @@ const kitchenItems = [
   { cat:"Десерты", name:"Шоколадный тарт", name_en:"Chocolate Tart", price:"", img:"Chocolate tart.jpg",
     desc:"Шоколадная тарталетка из песочного шоколадного теста с зеркальной какао-глазурью и муссом из тёмного шоколада со сливками.", desc_en:"Chocolate tartlet made with chocolate shortcrust pastry, mirror cocoa glaze and dark chocolate mousse with cream." },
 ];
+
+// Актуальные цены и фотографии перенесены из карточек основного сайта Azura.
+// Существующая структура, переводы и подробные описания waiter guide не меняются.
+const KITCHEN_CARD_UPDATES = {
+  'Tuna & Avocado': { price:'€14', img:'yacht-kitchen-test/01-tuna-avocado.png' },
+  'Smoked Eggplant': { price:'€11', img:'food-cards/Eggplant carpaccio.jpg' },
+  'Feta Cloud': { price:'€12', img:'yacht-kitchen-test/02-feta-cloud.png' },
+  'Roasted Peppers & Anchovies': { price:'€13', img:'food-cards/Bell Peppers.jpg' },
+  'Crudo Trio': { price:'€23', img:'food-cards/Trio crudo.jpg' },
+  'Scallop Carpaccio': { price:'€21', img:'food-cards/Scallop carpaccio.jpg' },
+  'Tuna Tartare': { price:'€21', img:'food-cards/Tuna tar-tar.jpg' },
+  'Beef Tartare': { price:'€21', img:'food-cards/Beef Tartare.jpg' },
+  'Garden Greens': { price:'€13', img:'food-cards/Garden Greens.jpg' },
+  'Tabbouleh': { price:'€12', img:'food-cards/Tabbouleh.jpg' },
+  'Burrata Salad': { price:'€14', img:'food-cards/Buratta Salad.jpg' },
+  'Mediterranean Village Salad': { price:'€16', img:'food-cards/Mediterranean Village .jpg' },
+  'Gnocchi with Beef Short Rib': { price:'€28', img:'' },
+  'Squid Ink Linguini': { price:'€29', img:'food-cards/Squid-ink linguini.jpg' },
+  'Spaghetti Cacio e Pepe & Truffle': { price:'€23', img:'food-cards/Spaghetti cacio e pepe.jpg' },
+  'Mushroom Risotto': { price:'€25', img:'' },
+  'Tomato Fettuccine & Burrata': { price:'€19', img:'food-cards/Tomato Fettucine.jpg' },
+  'Whole Sea Bream': { price:'€23', img:'food-cards/Whole sea bream.jpg' },
+  'Charcoal Seafood Grill': { price:'€35', img:'food-cards/Charcoal Grill Seafood.jpg' },
+  'Salmon': { price:'€25', img:'food-cards/Salmon.jpg' },
+  'Saganaki Shrimp': { price:'€25', img:'food-cards/Saganaki Shrimp.jpg' },
+  'Salt-Crusted Sea Bass': { price:'€70', img:'food-cards/Salt-crust sea bass.jpg' },
+  'Mediterranean Octopus': { price:'€26', img:'food-cards/Octopus.jpg' },
+  'Coal-Grilled Chicken': { price:'€16', img:'food-cards/Coal Chicken.jpg' },
+  'Rack of Lamb': { price:'€39', img:'food-cards/Rack of Lamb.jpg' },
+  'Coal-Grilled Veal': { price:'€28', img:'food-cards/Coal Veal.jpg' },
+  "Chef's Moussaka": { price:'€21', img:'food-cards/Moussaka.jpg' },
+  'Lamb Brochettes': { price:'€18', img:'food-cards/Lamb Brochettes.jpg' },
+  'Flank Steak': { price:'€49', img:'food-cards/Flank Steak.jpg' },
+  'Baby Chicken': { price:'€23', img:'food-cards/baby chicken.jpg' },
+  'Ribeye': { price:'€59', img:'food-cards/RIBEYE.jpg' },
+  'Tournedos Rossini': { price:'€39', img:'food-cards/Turnedos Rossini.jpg' },
+  'Braised Lamb Shank': { price:'€27', img:'food-cards/Lamb Shank.jpg' },
+  'Gazpacho': { price:'€12', img:'food-cards/Gazpacho.jpg' },
+  'Lemon Orzo Soup': { price:'€12', img:'food-cards/Lemon & Orzo.jpg' },
+  'Bouillabaisse': { price:'€25', img:'food-cards/Buoillabaisse.jpg' },
+  'Broccolini': { price:'€11', img:'' },
+  'Grilled Vegetables': { price:'€8', img:'' },
+  'Crispy Sweet Potato': { price:'€8', img:'' },
+  'Grilled Corn': { price:'€7', img:'' },
+  'Coal-Roasted Potatoes': { price:'€8', img:'' },
+  'Dip Platter': { price:'€23', img:'food-cards/Set of Dips.jpg' },
+  'Pavlova': { price:'€11', img:'food-cards/Pavlova.jpg' },
+  'Orange & Lemongrass': { price:'€10', img:'food-cards/Orange Lemongrass.jpg' },
+  'Azura Cheesecake': { price:'€12', img:'food-cards/Cheescake.jpg' },
+  'Mini Cannoli Selection': { price:'€12', img:'food-cards/Cannoli.jpg' },
+  'Tiramisu Crème Brûlée': { price:'€12', img:'food-cards/Tiramisu Brule.jpg' },
+  'Chocolate Tart': { price:'€11', img:'food-cards/Chocolate tart.jpg' },
+};
+kitchenItems.forEach(item => Object.assign(item, KITCHEN_CARD_UPDATES[item.name_en] || {}));
 
 // ════════════════════════════════════════════
 //  БАР — данные
@@ -2620,59 +4571,59 @@ const wineItems = [
 //  КОКТЕЙЛИ — данные
 // ════════════════════════════════════════════
 const cocktailItems = [
-  { cat:'Авторские коктейли', name:'Azura', name_ru:'Азура', price:'14€', vol:'', img:'cocktail-azura.jpg',
+  { cat:'Авторские коктейли', name:'Azura', name_ru:'Азура', price:'14€', vol:'', img:'cocktail-cards/cocktail-azura.png',
     desc:'cookie & strawberry infused aperol, vanilla vodka, sour mix, simple syrup, strawberry puree, foam', desc_ru:'Aperol, настоянный на печенье и клубнике, ванильная водка, сауэр-микс, сахарный сироп, клубничное пюре, пена' },
-  { cat:'Авторские коктейли', name:'Apricot Croissant', name_ru:'Абрикосовый Круассан', price:'14€', vol:'', img:'cocktail-apricot-croissant.jpg',
+  { cat:'Авторские коктейли', name:'Apricot Croissant', name_ru:'Абрикосовый Круассан', price:'14€', vol:'', img:'cocktail-cards/cocktail-apricot-croissant.png',
     desc:'butter wash whiskey, almond cordial, apricot liqueur, croissant foam', desc_ru:'виски, промытый сливочным маслом, миндальный кордиал, абрикосовый ликёр, пена круассан' },
-  { cat:'Авторские коктейли', name:'Passion Star Martini', name_ru:'Пэшн Стар Мартини', price:'14€', vol:'', img:'cocktail-passion-star-martini.jpg',
+  { cat:'Авторские коктейли', name:'Passion Star Martini', name_ru:'Пэшн Стар Мартини', price:'14€', vol:'', img:'cocktail-cards/cocktail-passion-star-martini.png',
     desc:'vanilla vodka, passion fruit puree, passion fruit liqueur, simple syrup, vanilla, sour mix, prosecco', desc_ru:'ванильная водка, пюре маракуйи, ликёр маракуйи, сахарный сироп, ваниль, сауэр-микс, просекко' },
-  { cat:'Авторские коктейли', name:'Yummy Sour', name_ru:'Ямми Сауэр', price:'14€', vol:'', img:'cocktail-yummy-sour.jpg',
+  { cat:'Авторские коктейли', name:'Yummy Sour', name_ru:'Ямми Сауэр', price:'14€', vol:'', img:'cocktail-cards/cocktail-yummy-sour.png',
     desc:'gin, coconut liqueur, melon liqueur, lemongrass syrup, peach bitter, sour mix, foam', desc_ru:'джин, кокосовый ликёр, дынный ликёр, сироп лемонграсса, персиковый биттер, сауэр-микс, пена' },
-  { cat:'Авторские коктейли', name:'Strawberry & Tomato Negroni', name_ru:'Клубнично-томатный Негрони', price:'14€', vol:'', img:'cocktail-strawberry-tomato-negroni.jpg',
+  { cat:'Авторские коктейли', name:'Strawberry & Tomato Negroni', name_ru:'Клубнично-томатный Негрони', price:'14€', vol:'', img:'cocktail-cards/cocktail-strawberry-tomato-negroni.png',
     desc:'tequila, strawberry infused campari, sweet vermouth, tomato liqueur, salt, vinegar', desc_ru:'текила, Campari, настоянный на клубнике, сладкий вермут, томатный ликёр, соль, уксус' },
-  { cat:'Авторские коктейли', name:'Nut Milk Punch', name_ru:'Ореховый Милк Панч', price:'14€', vol:'', img:'cocktail-nut-milk-punch.jpg',
+  { cat:'Авторские коктейли', name:'Nut Milk Punch', name_ru:'Ореховый Милк Панч', price:'14€', vol:'', img:'cocktail-cards/cocktail-nut-milk-punch.png',
     desc:'whiskey, cocoa liqueur, macadamia syrup, tonka beans, sour mix, clarified with almond milk', desc_ru:'виски, какао-ликёр, сироп макадамии, бобы тонка, сауэр-микс, осветлённый миндальным молоком' },
-  { cat:'Авторские коктейли', name:'Easy Rider', name_ru:'Изи Райдер', price:'14€', vol:'', img:'cocktail-easy-rider.jpg',
+  { cat:'Авторские коктейли', name:'Easy Rider', name_ru:'Изи Райдер', price:'14€', vol:'', img:'cocktail-cards/cocktail-easy-rider.png',
     desc:'amaro averna, frangelico, caramel, sour mix, foam', desc_ru:'Amaro Averna, Frangelico, карамель, сауэр-микс, пена' },
-  { cat:'Авторские коктейли', name:'Mango Citrus Cake', name_ru:'Манго Цитрус Кейк', price:'14€', vol:'', img:'cocktail-mango-citrus-cake.jpg',
+  { cat:'Авторские коктейли', name:'Mango Citrus Cake', name_ru:'Манго Цитрус Кейк', price:'14€', vol:'', img:'cocktail-cards/cocktail-mango-citrus-cake.png',
     desc:'mango yoghurt wash rum, cookie, peach liqueur, citrus cordial, lemon-calamansi foam', desc_ru:'ром, промытый манговым йогуртом, печенье, персиковый ликёр, цитрусовый кордиал, пена лимон-каламанси' },
-  { cat:'Авторские коктейли', name:'Passion Fizz', name_ru:'Пэшн Физз', price:'14€', vol:'', img:'cocktail-passion-fizz.jpg',
+  { cat:'Авторские коктейли', name:'Passion Fizz', name_ru:'Пэшн Физз', price:'14€', vol:'', img:'cocktail-cards/cocktail-passion-fizz.png',
     desc:'kaffir lime infused rum, passion fruit, vanilla, clarified with banana milk, acid', desc_ru:'ром, настоянный на кафрском лайме, маракуйя, ваниль, осветлённый банановым молоком, кислотный компонент' },
-  { cat:'Мировая классика', name:'Bellini', name_ru:'Беллини', price:'12€', vol:'', img:'cocktail-classic-bellini.jpg?v=bellini-flute',
+  { cat:'Мировая классика', name:'Bellini', name_ru:'Беллини', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-bellini.png',
     desc:'peach puree, prosecco, simple syrup', desc_ru:'персиковое пюре, просекко, сахарный сироп' },
-  { cat:'Мировая классика', name:'Mimosa', name_ru:'Мимоза', price:'12€', vol:'', img:'cocktail-classic-mimosa.jpg',
+  { cat:'Мировая классика', name:'Mimosa', name_ru:'Мимоза', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-mimosa.png',
     desc:'tangerine puree, prosecco, campari', desc_ru:'мандариновое пюре, просекко, Campari' },
-  { cat:'Мировая классика', name:'French 75', name_ru:'Френч 75', price:'12€', vol:'', img:'cocktail-classic-french-75.jpg',
+  { cat:'Мировая классика', name:'French 75', name_ru:'Френч 75', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-french-75.png',
     desc:'gin, sour mix, simple syrup, prosecco', desc_ru:'джин, сауэр-микс, сахарный сироп, просекко' },
-  { cat:'Мировая классика', name:'Negroni', name_ru:'Негрони', price:'12€', vol:'', img:'cocktail-classic-negroni.png',
+  { cat:'Мировая классика', name:'Negroni', name_ru:'Негрони', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-negroni.png',
     desc:'gin, campari, Azura vermouth mix', desc_ru:'джин, Campari, вермут-микс Azura' },
-  { cat:'Мировая классика', name:'Amaretto Sour', name_ru:'Амаретто Сауэр', price:'12€', vol:'', img:'cocktail-classic-amaretto-sour.jpg',
+  { cat:'Мировая классика', name:'Amaretto Sour', name_ru:'Амаретто Сауэр', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-amaretto-sour.png',
     desc:'bourbon, amaretto, apricot liqueur, simple syrup, sour mix, foam', desc_ru:'бурбон, амаретто, абрикосовый ликёр, сахарный сироп, сауэр-микс, пена' },
-  { cat:'Мировая классика', name:'Basil Smash', name_ru:'Базил Смэш', price:'12€', vol:'', img:'cocktail-classic-basil-smash.jpg',
+  { cat:'Мировая классика', name:'Basil Smash', name_ru:'Базил Смэш', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-basil-smash.png',
     desc:'gin, sour mix, simple syrup, fresh green basil', desc_ru:'джин, сауэр-микс, сахарный сироп, свежий зелёный базилик' },
-  { cat:'Мировая классика', name:'Penicillin', name_ru:'Пенициллин', price:'12€', vol:'', img:'cocktail-classic-penicillin.png',
+  { cat:'Мировая классика', name:'Penicillin', name_ru:'Пенициллин', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-penicillin.png',
     desc:'scotch whisky, ginger syrup, honey syrup, sour mix, islay whisky', desc_ru:'шотландский виски, имбирный сироп, медовый сироп, сауэр-микс, айла-виски' },
-  { cat:'Мировая классика', name:'Dry Martini', name_ru:'Сухой Мартини', price:'12€', vol:'', img:'cocktail-classic-dry-martini.jpg',
+  { cat:'Мировая классика', name:'Dry Martini', name_ru:'Сухой Мартини', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-dry-martini.png',
     desc:'gin or vodka, dry vermouth, orange bitter', desc_ru:'джин или водка, сухой вермут, апельсиновый биттер' },
-  { cat:'Мировая классика', name:'Bloody Mary', name_ru:'Кровавая Мэри', price:'12€', vol:'', img:'cocktail-classic-bloody-mary.jpg',
+  { cat:'Мировая классика', name:'Bloody Mary', name_ru:'Кровавая Мэри', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-bloody-mary.png',
     desc:'vodka, Azura mary mix, honey, sour mix, celery', desc_ru:'водка, микс Azura Mary, мёд, сауэр-микс, сельдерей' },
-  { cat:'Мировая классика', name:'Grasshopper', name_ru:'Грассхоппер', price:'12€', vol:'', img:'cocktail-classic-grasshopper.jpg',
+  { cat:'Мировая классика', name:'Grasshopper', name_ru:'Грассхоппер', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-grasshopper.png',
     desc:'cocoa liquor, mint liquor, cream', desc_ru:'какао-ликёр, мятный ликёр, сливки' },
-  { cat:'Мировая классика', name:'Whiskey Sour', name_ru:'Виски Сауэр', price:'12€', vol:'', img:'cocktail-classic-whiskey-sour.jpg',
+  { cat:'Мировая классика', name:'Whiskey Sour', name_ru:'Виски Сауэр', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-whiskey-sour.png',
     desc:'bourbon, sour mix, simple syrup, angostura bitter, foam', desc_ru:'бурбон, сауэр-микс, сахарный сироп, биттер Angostura, пена' },
-  { cat:'Мировая классика', name:'Aperol', name_ru:'Апероль', price:'12€', vol:'', img:'cocktail-classic-aperol.jpg',
+  { cat:'Мировая классика', name:'Aperol', name_ru:'Апероль', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-aperol.png',
     desc:'Aperol, prosecco, sparkling water', desc_ru:'Aperol, просекко, газированная вода' },
-  { cat:'Безалкогольные коктейли', name:'Mango & Citrus Mocktail', name_ru:'Манго-цитрус моктейль', price:'8€', vol:'', img:'cocktail-mocktail-mango-citrus.jpg',
+  { cat:'Безалкогольные коктейли', name:'Mango & Citrus Mocktail', name_ru:'Манго-цитрус моктейль', price:'8€', vol:'', img:'cocktail-cards/cocktail-mocktail-mango-citrus.png',
     desc:'passion fruit, citrus cordial, mango water, lemon-calamansi foam', desc_ru:'маракуйя, цитрусовый кордиал, манговая вода, пена лимон-каламанси' },
-  { cat:'Безалкогольные коктейли', name:'Almond Mocktail', name_ru:'Миндальный моктейль', price:'8€', vol:'', img:'cocktail-mocktail-almond.jpg?v=smokey-almond',
+  { cat:'Безалкогольные коктейли', name:'Almond Mocktail', name_ru:'Миндальный моктейль', price:'8€', vol:'', img:'cocktail-cards/cocktail-mocktail-almond.png',
     desc:'almond cordial, almond, croissant foam', desc_ru:'миндальный кордиал, миндаль, пена круассан' },
-  { cat:'Безалкогольные коктейли', name:'Clear Penicillin', name_ru:'Прозрачный Пенициллин', price:'8€', vol:'', img:'cocktail-mocktail-clear-penicillin.png',
+  { cat:'Безалкогольные коктейли', name:'Clear Penicillin', name_ru:'Прозрачный Пенициллин', price:'8€', vol:'', img:'cocktail-cards/cocktail-mocktail-clear-penicillin.png',
     desc:'ginger syrup, honey syrup, almond whey, acid', desc_ru:'имбирный сироп, медовый сироп, миндальная сыворотка, кислотный компонент' },
-  { cat:'Безалкогольные коктейли', name:'Gin & Tonic N/A', name_ru:'Джин-тоник б/а', price:'8€', vol:'', img:'cocktail-mocktail-gin-tonic.jpg',
+  { cat:'Безалкогольные коктейли', name:'Gin & Tonic N/A', name_ru:'Джин-тоник б/а', price:'8€', vol:'', img:'cocktail-cards/cocktail-mocktail-gin-tonic.png',
     desc:'Tanqueray gin 0% (three cents aegean tonic / dry tonic / pink soda)', desc_ru:'Tanqueray 0%, тоник Three Cents Aegean / Dry Tonic / Pink Soda' },
-  { cat:'Безалкогольные коктейли', name:'Bloody Mary N/A', name_ru:'Кровавая Мэри б/а', price:'8€', vol:'', img:'cocktail-classic-bloody-mary.jpg',
+  { cat:'Безалкогольные коктейли', name:'Bloody Mary N/A', name_ru:'Кровавая Мэри б/а', price:'8€', vol:'', img:'cocktail-cards/cocktail-mocktail-bloody-mary.png',
     desc:'Azura mary mix, honey, sour mix, celery', desc_ru:'микс Azura Mary, мёд, сауэр-микс, сельдерей' },
-  { cat:'Безалкогольные коктейли', name:'Gin Basil N/A', name_ru:'Джин Базилик б/а', price:'8€', vol:'', img:'cocktail-mocktail-gin-basil.jpg',
+  { cat:'Безалкогольные коктейли', name:'Gin Basil N/A', name_ru:'Джин Базилик б/а', price:'8€', vol:'', img:'cocktail-cards/cocktail-mocktail-gin-basil.png',
     desc:'Tanqueray 0%, basil, simple syrup, sour mix', desc_ru:'Tanqueray 0%, базилик, сахарный сироп, сауэр-микс' },
 ];
 
@@ -2795,6 +4746,61 @@ function setcat(sec, c) {
   pushRoute(sec);
 }
 
+function wineSceneKey(item) {
+  const category = String(item?.cat || '').toLowerCase();
+  const name = String(item?.name || '').toLowerCase();
+  const text = `${category} ${name}`;
+  if (text.includes('игрист') || text.includes('шампан')) return 'sparkling';
+  if (name.includes('orange') || name.includes('оранж') || name.includes('okr')) return 'orange';
+  if (text.includes('розов') || text.includes('rosé') || text.includes('rose') || text.includes('pink')) return 'rose';
+  if (text.includes('бел')) return 'white';
+  return 'red';
+}
+
+function wineCardTypeClass(item) {
+  const category = String(item?.cat || '').toLowerCase();
+  const name = String(item?.name || '').toLowerCase();
+  const text = `${category} ${name}`;
+  if (text.includes('шампан') || text.includes('champagne')) return 'wine-type-champagne';
+  if (text.includes('игрист') || text.includes('sparkling') || text.includes('prosecco') || text.includes('franciacorta') || text.includes('pet nat')) return 'wine-type-sparkling';
+  if (text.includes('розов') || text.includes('rosé') || text.includes('rose') || text.includes('оранжев') || text.includes('orange')) return 'wine-type-rose';
+  if (text.includes('бел')) return 'wine-type-white';
+  return 'wine-type-red';
+}
+
+function menuSceneClass(sec, item) {
+  if (sec === 'kitchen' || sec === 'bar' || sec === 'wine' || sec === 'cocktails') return ' rendered-scene';
+  return '';
+}
+
+function generatedSceneSlug(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function renderedMenuImage(sec, item) {
+  if (!item) return '';
+  if (sec === 'kitchen') {
+    return `generated-scenes/food/${generatedSceneSlug(item.name_en || item.name)}.webp`;
+  }
+  if (sec === 'cocktails') {
+    return `generated-scenes/drinks/${generatedSceneSlug(item.name)}.webp`;
+  }
+  if (sec === 'bar') {
+    return item.cat === 'Лимонады'
+      ? `generated-scenes/drinks/${generatedSceneSlug(item.name)}.webp`
+      : `generated-scenes/bar-table/${generatedSceneSlug(item.name)}.webp`;
+  }
+  if (sec === 'wine') {
+    return `generated-scenes/wine-table/${generatedSceneSlug(item.name)}.webp`;
+  }
+  if (!item.img) return '';
+  return item.img;
+}
+
 function renderSection(sec, filter = "") {
   const items = DATA[sec];
   const grid  = document.getElementById("grid-" + sec);
@@ -2832,12 +4838,14 @@ function renderSection(sec, filter = "") {
     const isKitchen = sec === 'kitchen';
     const wineIndex = sec === 'wine' ? wineItems.indexOf(i) : -1;
     const cls = sec === 'wine' ? 'wine-card' : (sec === 'bar' ? 'bottle-card' : (sec === 'cocktails' ? 'cocktail-card' : 'kitchen-card dish-card'));
+    const wineTypeClass = sec === 'wine' ? ` ${wineCardTypeClass(i)}` : '';
     const mediaClass = isKitchen ? 'card-media dish-card__image' : 'card-media';
+    const sceneClass = menuSceneClass(sec, i);
     const bodyClass = isKitchen ? 'card-body dish-card__content' : 'card-body';
     const catClass = isKitchen ? 'card-cat dish-card__category' : 'card-cat';
     const nameClass = isKitchen ? 'card-name dish-card__title' : 'card-name';
     const descClass = isKitchen ? 'card-desc dish-card__description' : 'card-desc';
-    const displaySrc = i.img ? i.img : '';
+    const displaySrc = renderedMenuImage(sec, i);
     const lightboxSrc = displaySrc;
     const hasMedia = Boolean(displaySrc);
     const name = itemName(i);
@@ -2846,32 +4854,44 @@ function renderSection(sec, filter = "") {
     const wineContent = sec === 'wine' ? resolveWineContent(i, desc, grapes) : null;
     const cleanDesc = sec === 'wine' ? wineContentDescription(wineContent, desc, i) : desc;
     const storageNumber = sec === 'wine' ? wineStorageNumber(i) : '';
+    const wineNameMarkup = sec === 'wine' ? wineCardNameMarkup(i, name) : name;
+    const lightboxScene = '';
     const imageClick = sec === 'wine'
-      ? `onclick="event.stopPropagation();openWineModal(${wineIndex})"`
-      : `onclick='openLightbox(${JSON.stringify(lightboxSrc)})'`;
+      ? `onclick='event.stopPropagation();openLightbox(${JSON.stringify(lightboxSrc)},${JSON.stringify(lightboxScene)})'`
+      : `onclick='openLightbox(${JSON.stringify(lightboxSrc)},${JSON.stringify(lightboxScene)})'`;
     const media = hasMedia
-      ? `<div class="${mediaClass}"><img src="${displaySrc}" alt="${name}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'" ${imageClick} style="cursor:${sec === 'wine' ? 'pointer' : 'zoom-in'}"></div>`
-      : (sec === 'cocktails' ? '' : `<div class="${mediaClass}" style="display:flex;align-items:center;justify-content:center;color:#c2a878;font-size:2rem;">${isBottle ? '🍾' : '📷'}</div>`);
+      ? `<div class="${mediaClass}${sceneClass}"><img src="${displaySrc}" alt="${name}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'" ${imageClick} style="cursor:zoom-in">${sec === 'wine' ? '<span class="wine-photo-expand" aria-hidden="true">↗</span>' : ''}</div>`
+      : (sec === 'cocktails' ? '' : `<div class="${mediaClass}${sceneClass}" style="display:flex;align-items:center;justify-content:center;color:#c2a878;font-size:2rem;">${isBottle ? '🍾' : '📷'}</div>`);
     const articleAttrs = sec === 'wine'
       ? ` role="button" tabindex="0" onclick="openWineModal(${wineIndex})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWineModal(${wineIndex})}"`
       : '';
     if (sec === 'wine') {
+      const wineLabels = WINE_TEXT[LANG] || WINE_TEXT.ru;
+      const wineModalLabels = WINE_MODAL_TEXT[LANG] || WINE_MODAL_TEXT.ru;
+      const glassMarkup = renderWineGlassMark(i);
+      const blendMarkup = renderWineBlend(i, grapes);
+      const storageText = storageNumber ? wineStorageText(storageNumber) : '';
       return `
-        <article class="card ${cls}${hasMedia ? '' : ' card--no-media'}"${articleAttrs}>
+        <article class="card ${cls}${wineTypeClass}${hasMedia ? '' : ' card--no-media'}"${articleAttrs}>
+          ${storageText ? `<div class="wine-storage-number" aria-label="${storageText}"><span>${storageText}</span></div>` : ''}
           <div class="wine-card-top">
             ${media}
             <div class="${bodyClass}">
-              <div class="${catClass}">${catLabel(i.cat)}</div>
-              <div class="${nameClass}">${name}</div>
-              ${i.price || i.vol ? `<div class="card-meta">${i.price || ''}${i.vol ? `<span class="card-vol"> · ${i.vol}</span>` : ""}</div>` : ""}
-              ${renderWineGlassMark(i)}
-              ${renderWineBlend(i, grapes)}
-              ${renderWineProfileBlock(i, desc, grapes, wineContent)}
+              <div class="wine-card-primary">
+                <div class="wine-card-identity">
+                  <div class="${catClass}">${catLabel(i.cat)}</div>
+                  <div class="${nameClass}">${wineNameMarkup}</div>
+                </div>
+                ${i.price || i.vol ? `<div class="card-meta">${i.price || ''}${i.vol ? `<span class="card-vol">${i.vol}</span>` : ""}</div>` : ""}
+              </div>
+              ${renderWineOrigin(i)}
+              ${cleanDesc ? `<div class="wine-card-side-description"><div class="wine-card-side-description-title">${wineModalLabels.about}</div><div class="wine-card-side-description-text">${cleanDesc}</div></div>` : ''}
             </div>
           </div>
-          ${cleanDesc ? `<div class="${descClass}">${cleanDesc}</div>` : ''}
+          ${glassMarkup || blendMarkup ? `<div class="wine-service-row">${blendMarkup}${glassMarkup}</div>` : ''}
+          ${cleanDesc ? `<section class="wine-description"><div class="wine-description-title">${wineModalLabels.about}</div><div class="${descClass}">${cleanDesc}</div></section>` : ''}
+          ${renderWineProfileBlock(i, desc, grapes, wineContent)}
           ${renderWineCatalogue(i, desc, grapes, wineContent)}
-          ${storageNumber ? `<div class="wine-storage-number" aria-label="${uiText('wineFridgeNumber')} ${storageNumber}">${storageNumber}</div>` : ''}
         </article>`;
     }
     return `
@@ -2882,9 +4902,10 @@ function renderSection(sec, filter = "") {
           <div class="${nameClass}">${name}</div>
           ${i.price || i.vol ? `<div class="card-meta">${i.price || ''}${i.vol ? `<span class="card-vol"> · ${i.vol}</span>` : ""}</div>` : ""}
           ${grapes ? `<div class="card-grapes">${grapes}</div>` : ''}
+          ${sec === 'cocktails' && cleanDesc ? `<div class="cocktail-composition-label">${cocktailCompositionLabel()}</div>` : ''}
           ${cleanDesc ? `<div class="${descClass}">${cleanDesc}</div>` : ''}
-          ${sec === 'kitchen' ? renderKitchenAllergens(i) : ''}
         </div>
+        ${sec === 'kitchen' ? renderKitchenAllergens(i) : ''}
       </article>`;
   }).join("");
 
@@ -2895,7 +4916,11 @@ function renderSection(sec, filter = "") {
 function fixOffsets() {
   const fh = document.getElementById('fixed-header');
   const pc = document.getElementById('page-content');
-  if (fh && pc) pc.style.paddingTop = fh.offsetHeight + 'px';
+  if (fh && pc) {
+    const headerHeight = fh.offsetHeight;
+    pc.style.paddingTop = headerHeight + 'px';
+    document.documentElement.style.setProperty('--fixed-header-height', headerHeight + 'px');
+  }
 }
 window.addEventListener('load', fixOffsets);
 window.addEventListener('resize', fixOffsets);
@@ -2937,13 +4962,16 @@ window.addEventListener('keydown', event => {
 });
 
 // ── Lightbox ──
-function openLightbox(src) {
+function openLightbox(src, scene = '') {
   const lb = document.getElementById('lightbox');
   document.getElementById('lightbox-img').src = src;
+  lb.classList.remove('cocktail-marble', 'scene-open', 'scene-bar');
+  if (scene === 'bar') lb.classList.add('scene-open', 'scene-bar');
   lb.classList.add('open');
 }
 function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('open', 'cocktail-marble', 'scene-open', 'scene-bar');
 }
 
 // ── Init ──
@@ -2968,7 +4996,187 @@ scrollToListStart();
 </div>
 <div id="lightbox" onclick="closeLightbox()">
   <span id="lightbox-close" onclick="closeLightbox()">✕</span>
-  <img id="lightbox-img" src="" alt="" draggable="false" oncontextmenu="return false" ondragstart="return false">
+  <div id="lightbox-scene">
+    <img id="lightbox-img" src="" alt="" draggable="false" oncontextmenu="return false" ondragstart="return false">
+  </div>
 </div>
+<script>
+(() => {
+  const canvas = document.getElementById('azura-water-bg');
+  if (!canvas) return;
+
+  const gl = canvas.getContext('webgl', {
+    alpha: false,
+    antialias: true,
+    depth: false,
+    stencil: false,
+    powerPreference: 'high-performance'
+  });
+  if (!gl) return;
+
+  const vertexSource = `
+    attribute vec2 a_position;
+    void main() {
+      gl_Position = vec4(a_position, 0.0, 1.0);
+    }
+  `;
+
+  const fragmentSource = `
+    precision highp float;
+    uniform vec2 u_resolution;
+    uniform float u_time;
+
+    float hash(vec2 p) {
+      p = fract(p * vec2(234.34, 435.345));
+      p += dot(p, p + 34.23);
+      return fract(p.x * p.y);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      float a = hash(i);
+      float b = hash(i + vec2(1.0, 0.0));
+      float c = hash(i + vec2(0.0, 1.0));
+      float d = hash(i + vec2(1.0, 1.0));
+      return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+    }
+
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+      for (int i = 0; i < 5; i++) {
+        v += a * noise(p);
+        p = m * p * 0.75 + vec2(2.0, 1.0);
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    float causticLayer(vec2 p, float t, float scale, float sharp) {
+      p *= scale;
+      vec2 wave = vec2(
+        sin(p.y * 1.8 + t * 0.9) + sin(p.y * 2.7 - t * 1.1) + sin((p.x + p.y) * 1.5 + t * 0.6),
+        sin(p.x * 1.6 - t * 0.8) + sin(p.x * 2.4 + t * 1.2) + sin((p.x - p.y) * 1.4 - t * 0.5)
+      );
+      p += 0.22 * wave;
+
+      float v1 = sin(p.x + sin(p.y + t * 0.7));
+      float v2 = sin(p.y + sin(p.x - t * 0.9));
+      float v3 = sin((p.x + p.y) * 0.7 + t * 0.35);
+      float lines = abs(v1 + v2 + v3 * 0.65);
+      float caustic = exp(-sharp * lines);
+      caustic += 0.65 * exp(-sharp * abs(v1 - v2));
+      return caustic;
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+      vec2 p = uv;
+      p.x *= u_resolution.x / u_resolution.y;
+      float t = u_time * 0.45;
+
+      float body = fbm(p * 3.6 + vec2(t * 0.18, -t * 0.12));
+      float body2 = fbm(p * 7.2 + vec2(-t * 0.12, t * 0.20));
+      vec2 q = p + (vec2(body, body2) - 0.5) * 0.12;
+
+      vec3 shallow = vec3(0.16, 0.86, 0.90);
+      vec3 midWater = vec3(0.05, 0.67, 0.77);
+      vec3 deep = vec3(0.02, 0.52, 0.64);
+      float depthVar = clamp(0.35 + body * 0.45 + body2 * 0.18, 0.0, 1.0);
+      vec3 color = mix(shallow, midWater, smoothstep(0.10, 0.58, depthVar));
+      color = mix(color, deep, smoothstep(0.60, 1.0, depthVar));
+
+      float c1 = causticLayer(q, t, 10.5, 10.0);
+      float c2 = causticLayer(q + vec2(2.4, 1.7), -t * 0.85, 14.5, 12.0);
+      float c3 = causticLayer(q + vec2(-1.2, 3.6), t * 1.15, 20.0, 14.5);
+      float caustics = pow(clamp(c1 * 0.85 + c2 * 0.65 + c3 * 0.38, 0.0, 1.4), 1.35);
+
+      vec3 highlight = mix(vec3(0.82, 0.98, 1.0), vec3(1.0), 0.55);
+      color += caustics * highlight * 0.92;
+      color += smoothstep(0.55, 1.25, caustics) * vec3(0.22, 0.29, 0.31);
+      color -= smoothstep(0.10, 0.90, body2) * 0.08;
+      color = 1.0 - exp(-color * 1.05);
+      color = pow(color, vec3(0.95));
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `;
+
+  function compileShader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.warn('Azura water shader:', gl.getShaderInfoLog(shader));
+      gl.deleteShader(shader);
+      return null;
+    }
+    return shader;
+  }
+
+  const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+  const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+  if (!vertexShader || !fragmentShader) return;
+
+  const program = gl.createProgram();
+  gl.attachShader(program, vertexShader);
+  gl.attachShader(program, fragmentShader);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.warn('Azura water program:', gl.getProgramInfoLog(program));
+    return;
+  }
+  gl.useProgram(program);
+
+  const vertices = new Float32Array([
+    -1, -1,  1, -1, -1,  1,
+    -1,  1,  1, -1,  1,  1
+  ]);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+  const position = gl.getAttribLocation(program, 'a_position');
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+  const resolution = gl.getUniformLocation(program, 'u_resolution');
+  const time = gl.getUniformLocation(program, 'u_time');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const startedAt = performance.now();
+  let frameId = 0;
+
+  function resizeWater() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const height = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, width, height);
+    }
+  }
+
+  function renderWater(now) {
+    resizeWater();
+    const seconds = reduceMotion ? 12 : (now - startedAt) / 1000;
+    gl.uniform2f(resolution, canvas.width, canvas.height);
+    gl.uniform1f(time, seconds);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    if (!reduceMotion && !document.hidden) frameId = requestAnimationFrame(renderWater);
+  }
+
+  function resumeWater() {
+    cancelAnimationFrame(frameId);
+    if (!document.hidden) frameId = requestAnimationFrame(renderWater);
+  }
+
+  window.addEventListener('resize', resizeWater, { passive:true });
+  document.addEventListener('visibilitychange', resumeWater);
+  resumeWater();
+})();
+</script>
 </body>
 </html>

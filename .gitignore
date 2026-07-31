@@ -1,6 +1,26 @@
 node_modules/
-outputs/
-spreadsheet_work/
+
+# Private environment files
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Framework caches and build output
+.next/
+.cache/
+.vite/
+.turbo/
+dist/
+build/
+coverage/
+
+# Local logs and OS/editor metadata
+*.log
 .DS_Store
 **/.DS_Store
-*.inspect.ndjson
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
