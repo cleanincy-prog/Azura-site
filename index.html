@@ -3705,7 +3705,7 @@
 
     #grid-wine .wine-card:not(.az-card-fullscreen){
       grid-template-columns:minmax(0,52%) minmax(0,48%);
-      grid-template-rows:auto auto minmax(96px,1fr) auto auto;
+      grid-template-rows:minmax(126px,.9fr) auto auto minmax(104px,.75fr) auto;
       align-content:stretch;
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .wine-card-top .card-media.rendered-scene{
@@ -3725,7 +3725,11 @@
       grid-column:2;
       grid-row:1;
       align-self:stretch;
-      padding:10px 12px 8px;
+      padding:12px 12px 10px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(240,248,248,.7));
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .wine-storage-number{
       left:auto;
@@ -3740,33 +3744,38 @@
       grid-column:1;
       grid-row:2;
       padding:8px 10px 7px;
+      background:rgba(241,248,248,.5);
+      border-top:1px solid rgba(38,126,147,.12);
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .wine-origin{
       grid-column:2;
       grid-row:2;
       padding:8px 10px 7px;
+      background:rgba(241,248,248,.5);
+      border-top:1px solid rgba(38,126,147,.12);
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .wine-description{
       grid-column:1 / -1;
       grid-row:3;
       min-height:0;
       margin:0;
-      padding:10px 13px;
+      padding:11px 14px 12px;
       display:flex;
       flex-direction:column;
-      justify-content:center;
+      justify-content:flex-start;
       overflow:hidden;
       border-top:1px solid rgba(38,126,147,.14);
-      background:rgba(255,255,255,.34);
+      border-bottom:1px solid rgba(38,126,147,.12);
+      background:rgba(255,255,255,.62);
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .wine-description-title{
       margin-bottom:5px;
       font-size:.9rem;
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .card-desc{
-      font-size:.7rem;
-      line-height:1.42;
-      -webkit-line-clamp:5;
+      font-size:.72rem;
+      line-height:1.45;
+      -webkit-line-clamp:4;
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) > .wine-profile-block{
       grid-column:1;
@@ -3774,8 +3783,8 @@
       margin:0;
       padding:8px 9px;
       justify-content:center;
-      border-top:1px solid rgba(38,126,147,.12);
       border-inline-end:1px solid rgba(38,126,147,.12);
+      background:rgba(239,247,247,.48);
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .wine-profile{
       gap:5px;
@@ -3798,7 +3807,7 @@
       display:flex;
       flex-direction:column;
       justify-content:center;
-      border-top:1px solid rgba(38,126,147,.12);
+      background:rgba(247,250,248,.58);
     }
     #grid-wine .wine-card:not(.az-card-fullscreen) .wine-notes-list{
       grid-template-columns:repeat(2,minmax(0,1fr));
