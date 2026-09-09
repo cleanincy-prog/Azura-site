@@ -3594,15 +3594,62 @@
     }
   }
 
-  /* Kitchen cards follow their content instead of stretching empty space. */
-  #grid-kitchen .card.dish-card{
-    height:auto !important;
-    align-self:start;
+  /* Mobile catalogue cards share one stable working viewport height. */
+  @media (max-width:430px) and (orientation:portrait){
+    html{
+      --azura-mobile-card-height:calc(100vh - var(--fixed-header-height,190px) - 18px);
+    }
+    @supports (height:100svh){
+      html{
+        --azura-mobile-card-height:calc(100svh - var(--fixed-header-height,190px) - 18px);
+      }
+    }
+
+    #grid-kitchen .card:not(.az-card-fullscreen),
+    #grid-bar .card:not(.az-card-fullscreen),
+    #grid-wine .card:not(.az-card-fullscreen),
+    #grid-cocktails .card:not(.az-card-fullscreen){
+      box-sizing:border-box;
+      height:var(--azura-mobile-card-height) !important;
+      min-height:var(--azura-mobile-card-height);
+      max-height:var(--azura-mobile-card-height);
+      align-self:stretch;
+      overflow:hidden;
+    }
+
+    #grid-kitchen .card.dish-card:not(.az-card-fullscreen),
+    #grid-bar .card.bottle-card:not(.az-card-fullscreen),
+    #grid-cocktails .card.cocktail-card:not(.az-card-fullscreen){
+      display:flex;
+      flex-direction:column;
+    }
+    #grid-kitchen .card.dish-card:not(.az-card-fullscreen) .dish-card__image,
+    #grid-bar .card.bottle-card:not(.az-card-fullscreen) .card-media,
+    #grid-cocktails .card.cocktail-card:not(.az-card-fullscreen) .card-media{
+      flex:0 0 auto;
+    }
+    #grid-kitchen .card.dish-card:not(.az-card-fullscreen) .dish-card__content,
+    #grid-bar .card.bottle-card:not(.az-card-fullscreen) .card-body,
+    #grid-cocktails .card.cocktail-card:not(.az-card-fullscreen) .card-body{
+      flex:1 1 auto !important;
+      min-height:0;
+      align-content:start;
+      overflow:hidden;
+    }
+    #grid-bar .card.bottle-card:not(.az-card-fullscreen) .bottle-card__art{
+      display:none;
+    }
+
+    #grid-wine .wine-card:not(.az-card-fullscreen){
+      grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    }
+    #grid-wine .wine-card:not(.az-card-fullscreen) .wine-profile-block,
+    #grid-wine .wine-card:not(.az-card-fullscreen) .wine-description{
+      min-height:0;
+      overflow:hidden;
+    }
   }
-  #grid-kitchen .card.dish-card .dish-card__content{
-    flex:0 0 auto !important;
-    align-content:start;
-  }
+
   #grid-kitchen .dish-card__ingredients-list{
     grid-template-columns:repeat(2,minmax(0,1fr));
     column-gap:16px;
@@ -3718,12 +3765,12 @@
     <p id="header-subtitle">СПРАВОЧНИК ДЛЯ ОФИЦИАНТОВ</p>
   </div>
   <div class="section-tabs" role="tablist" aria-label="Разделы справочника">
-    <button type="button" role="tab" class="section-tab active" id="tab-kitchen" data-section="kitchen" aria-selected="true" aria-controls="panel-kitchen" tabindex="0" onclick="switchSection('kitchen')">🍽 Кухня</button>
+    <button type="button" role="tab" class="section-tab" id="tab-kitchen" data-section="kitchen" aria-selected="false" aria-controls="panel-kitchen" tabindex="-1" onclick="switchSection('kitchen')">🍽 Кухня</button>
     <button type="button" role="tab" class="section-tab" id="tab-bar" data-section="bar" aria-selected="false" aria-controls="panel-bar" tabindex="-1" onclick="switchSection('bar')">🍹 Бар</button>
-    <button type="button" role="tab" class="section-tab" id="tab-wine" data-section="wine" aria-selected="false" aria-controls="panel-wine" tabindex="-1" onclick="switchSection('wine')">🍷 Вино</button>
+    <button type="button" role="tab" class="section-tab active" id="tab-wine" data-section="wine" aria-selected="true" aria-controls="panel-wine" tabindex="0" onclick="switchSection('wine')">🍷 Вино</button>
     <button type="button" role="tab" class="section-tab" id="tab-cocktails" data-section="cocktails" aria-selected="false" aria-controls="panel-cocktails" tabindex="-1" onclick="switchSection('cocktails')">🍸 Коктейли</button>
   </div>
-  <div class="controls" id="ctrl-kitchen">
+  <div class="controls" id="ctrl-kitchen" style="display:none">
     <div class="search-row">
       <input type="search" id="search-kitchen" aria-label="Поиск по блюдам" placeholder="🔍 Поиск по блюдам..." oninput="renderSection('kitchen', this.value)" autocomplete="off">
       <span class="count-badge" id="count-kitchen" role="status" aria-live="polite"></span>
@@ -3737,7 +3784,7 @@
     </div>
     <div class="cat-scroll" id="cats-bar"></div>
   </div>
-  <div class="controls" id="ctrl-wine" style="display:none">
+  <div class="controls" id="ctrl-wine" style="display:block">
     <div class="search-row">
       <input type="search" id="search-wine" aria-label="Поиск по вину" placeholder="🔍 Поиск по вину..." oninput="renderSection('wine', this.value)" autocomplete="off">
       <span class="count-badge" id="count-wine" role="status" aria-live="polite"></span>
@@ -3754,13 +3801,13 @@
 </div><!-- /fixed-header -->
 
 <div id="page-content">
-  <div class="section-panel active" id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen">
+  <div class="section-panel" id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen" hidden>
     <div class="grid" id="grid-kitchen"></div>
   </div>
   <div class="section-panel" id="panel-bar" role="tabpanel" aria-labelledby="tab-bar" hidden>
     <div class="grid" id="grid-bar"></div>
   </div>
-  <div class="section-panel" id="panel-wine" role="tabpanel" aria-labelledby="tab-wine" hidden>
+  <div class="section-panel active" id="panel-wine" role="tabpanel" aria-labelledby="tab-wine">
     <div class="grid" id="grid-wine"></div>
   </div>
   <div class="section-panel" id="panel-cocktails" role="tabpanel" aria-labelledby="tab-cocktails" hidden>
@@ -6853,9 +6900,9 @@ const state = {
   wine:      { cat: "all" },
   cocktails: { cat: "all" },
 };
-let activeSection = "kitchen";
+const DEFAULT_SECTION = "wine";
+let activeSection = DEFAULT_SECTION;
 let wineModalIndex = null;
-const DEFAULT_SECTION = "kitchen";
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 function validSection(sec) {
@@ -7413,11 +7460,7 @@ window.addEventListener('azura:detailsready', () => {
     renderSection(sec, input ? input.value : '');
   });
 });
-// Ensure only kitchen controls visible on start (kitchen is active by default)
-document.querySelectorAll(".controls").forEach(c => c.style.display = "none");
-const initCtrl = document.getElementById("ctrl-kitchen");
-if (initCtrl) initCtrl.style.display = "block";
-fixOffsets();
+setActiveSection(DEFAULT_SECTION, { clearSearch: false });
 updateTabLabels();
 initSectionTabKeyboard();
 initNavigationHistory();
