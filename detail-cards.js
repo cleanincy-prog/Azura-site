@@ -917,7 +917,9 @@
   }
 
   function expandCard(card) {
-    if (!card || card === state.current) return;
+    const section = card?.dataset?.menuSection;
+    if (section !== "kitchen" && section !== "wine") return;
+    if (card === state.current) return;
     if (state.current) close({ restoreFocus: false });
 
     state.current = card;

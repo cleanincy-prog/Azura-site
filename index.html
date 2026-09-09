@@ -7766,13 +7766,20 @@ function renderSection(sec, filter = "") {
     const cleanDesc = sec === 'wine' ? wineContentDescription(wineContent, desc, i) : desc;
     const storageNumber = sec === 'wine' ? wineStorageNumber(i) : '';
     const wineNameMarkup = sec === 'wine' ? wineCardNameMarkup(i, name) : menuSafeHtml(name);
+    const canExpandCard = sec === 'kitchen' || sec === 'wine';
     const lightboxScene = '';
     const lightboxAction = `event.stopPropagation();openLightbox(${JSON.stringify(lightboxSrc)},${JSON.stringify(lightboxScene)},${JSON.stringify(name)})`;
+    const imageMarkup = `<img src="${menuSafeHtml(displaySrc)}" alt="${menuSafeHtml(name)}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'">`;
     const media = hasMedia
-      ? `<button type="button" class="${mediaClass}${sceneClass}" aria-label="${menuSafeHtml(`${uiText('openImage')}: ${name}`)}" onclick='${menuSafeHtml(lightboxAction)}'><img src="${menuSafeHtml(displaySrc)}" alt="${menuSafeHtml(name)}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'">${sec === 'wine' ? '<span class="wine-photo-expand" aria-hidden="true">↗</span>' : ''}</button>`
+      ? (canExpandCard
+        ? `<button type="button" class="${mediaClass}${sceneClass}" aria-label="${menuSafeHtml(`${uiText('openImage')}: ${name}`)}" onclick='${menuSafeHtml(lightboxAction)}'>${imageMarkup}${sec === 'wine' ? '<span class="wine-photo-expand" aria-hidden="true">↗</span>' : ''}</button>`
+        : `<div class="${mediaClass}${sceneClass}">${imageMarkup}</div>`)
       : (sec === 'cocktails' ? '' : `<div class="${mediaClass}${sceneClass}" style="display:flex;align-items:center;justify-content:center;color:#c2a878;font-size:2rem;">${isBottle ? '🍾' : '📷'}</div>`);
     const articleAttrs = ` data-menu-section="${sec}" data-menu-index="${itemIndex}"`;
     const fullscreenLabel = menuSafeHtml(`${uiText('openFullscreen')}: ${name}`);
+    const cardNameMarkup = canExpandCard
+      ? `<button type="button" class="${nameClass} card-fullscreen-trigger" data-card-expand aria-label="${fullscreenLabel}">${wineNameMarkup}</button>`
+      : `<h2 class="${nameClass}">${wineNameMarkup}</h2>`;
     if (sec === 'wine') {
       const wineLabels = WINE_TEXT[LANG] || WINE_TEXT.ru;
       const wineModalLabels = WINE_MODAL_TEXT[LANG] || WINE_MODAL_TEXT.ru;
@@ -7788,7 +7795,7 @@ function renderSection(sec, filter = "") {
               <div class="wine-card-primary">
                 <div class="wine-card-identity">
                   <div class="${catClass}">${catLabel(i.cat)}</div>
-                  <button type="button" class="${nameClass} card-fullscreen-trigger" data-card-expand aria-label="${fullscreenLabel}">${wineNameMarkup}</button>
+                  ${cardNameMarkup}
                 </div>
                 ${i.price || i.vol ? `<div class="card-meta">${i.price || ''}${i.vol ? `<span class="card-vol">${i.vol}</span>` : ""}</div>` : ""}
               </div>
@@ -7807,7 +7814,7 @@ function renderSection(sec, filter = "") {
         ${media}
         <div class="${bodyClass}">
           <div class="${catClass}">${catLabel(i.cat)}</div>
-          <button type="button" class="${nameClass} card-fullscreen-trigger" data-card-expand aria-label="${fullscreenLabel}">${wineNameMarkup}</button>
+          ${cardNameMarkup}
           ${i.price || i.vol ? `<div class="card-meta">${i.price || ''}${i.vol ? `<span class="card-vol"> · ${i.vol}</span>` : ""}</div>` : ""}
           ${grapes ? `<div class="card-grapes">${grapes}</div>` : ''}
           ${sec === 'cocktails' && cleanDesc ? `<div class="cocktail-composition-label">${cocktailCompositionLabel(i)}</div>` : ''}
