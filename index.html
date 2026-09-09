@@ -9,7 +9,7 @@
 <meta property="og:title" content="Azura waiters guide">
 <meta name="twitter:title" content="Azura waiters guide">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=optional');
 
   :root{
     --paper:#f5f1e8;
@@ -25,14 +25,19 @@
     --shadow:0 22px 60px rgba(31,47,70,.10);
     --shadow-soft:0 12px 32px rgba(31,47,70,.08);
     --radius:28px;
-    --font-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-    --font-sans:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-serif:'Literata',Georgia,'Times New Roman',serif;
+    --font-sans:'IBM Plex Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+
+  html[lang="he"]{
+    --font-serif:'Noto Sans Hebrew',Arial,sans-serif;
+    --font-sans:'Noto Sans Hebrew',Arial,sans-serif;
   }
 
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth;background:var(--paper);}
+  html{scroll-behavior:auto;background:var(--paper);}
   body{
-    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-family:var(--font-sans);
     background:
       radial-gradient(circle at 18% 4%,rgba(194,168,120,.13),transparent 28%),
       linear-gradient(180deg,var(--paper),var(--paper-2));
@@ -58,7 +63,7 @@
     border-bottom:1px solid rgba(255,255,255,.08);
   }
   .app-header h1{
-    font-family:'Cormorant Garamond',serif;font-size:2.05rem;line-height:1;letter-spacing:0;font-weight:600;
+    font-family:var(--font-serif);font-size:2.05rem;line-height:1;letter-spacing:0;font-weight:600;
     display:inline-block;max-width:calc(100% - 112px);margin:0 auto;
   }
   .app-header p{margin-top:8px;font-size:.68rem;letter-spacing:3.4px;text-transform:uppercase;color:rgba(255,255,255,.66);}
@@ -187,6 +192,12 @@
     display:block;margin-top:8px;color:rgba(117,108,96,.88);font-family:var(--font-sans);font-size:.68rem;
     font-weight:600;letter-spacing:.6px;text-transform:none;
   }
+  @media (min-width:681px){
+    .wine-card-primary{align-items:start;}
+    .wine-card-primary .card-meta{align-self:start;margin-top:31px;}
+    .wine-card-product--medium{font-size:.86em;line-height:1;}
+    .wine-card-product--long{font-size:.72em;line-height:1.02;}
+  }
   .wine-origin{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px;padding-bottom:17px;border-bottom:1px solid var(--line);}
   .wine-origin-item{min-width:0;}
   .wine-origin-label{
@@ -233,8 +244,8 @@
   .wine-profile-row{display:grid;grid-template-columns:minmax(104px,.8fr) 1fr;gap:16px;align-items:center;}
   .wine-profile-name{color:#514b43;font-family:var(--font-sans);font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;}
   .wine-profile-scale{display:flex;gap:10px;}
-  .wine-profile-dot{width:9px;height:9px;border:1px solid rgba(24,38,58,.15);border-radius:999px;background:transparent;}
-  .wine-profile-dot.active{border-color:#6d1f28;background:#6d1f28;}
+  .wine-profile-segment{width:18px;height:5px;border:1px solid rgba(24,38,58,.15);border-radius:999px;background:transparent;}
+  .wine-profile-segment.active{border-color:#6d1f28;background:#6d1f28;}
   .wine-catalogue-details{max-width:100%;min-width:0;margin:0 22px;padding:19px 0 22px;border-top:1px solid var(--line);display:grid;gap:22px;}
   .wine-notes-list{min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;}
   .wine-note{
@@ -296,7 +307,7 @@
 
   .card-body{padding:18px 18px 20px;}
   .card-cat{font-size:.66rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
-  .card-name{font-family:'Cormorant Garamond',serif;font-size:1.62rem;line-height:1.02;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px;}
+  .card-name{font-family:var(--font-serif);font-size:1.62rem;line-height:1.02;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px;}
   .bottle-card .card-name{font-size:1.48rem;text-align:center;}
   .bottle-card .card-cat{text-align:center;}
   .card-meta{font-size:.9rem;font-weight:800;color:var(--wine);margin-bottom:10px;}
@@ -491,10 +502,17 @@
   .empty{background:rgba(255,253,249,.65);border:1px solid var(--line);border-radius:var(--radius);padding:50px 20px;text-align:center;color:var(--muted);box-shadow:var(--shadow-soft);}
   .empty-icon{font-size:2rem;margin-bottom:10px;}
 
+  body.lightbox-open{overflow:hidden;}
+  button.card-media{width:100%;margin:0;border:0;font:inherit;color:inherit;appearance:none;cursor:zoom-in;}
+  .card-fullscreen-trigger{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;}
+  .bottle-card .card-fullscreen-trigger{text-align:center;}
+  button.card-media:focus-visible,.card-fullscreen-trigger:focus-visible{outline:3px solid #2a879d;outline-offset:3px;}
+
   #lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,13,18,.86);backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:24px;}
   #lightbox.open{display:flex;}
   #lightbox-img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:22px;box-shadow:0 34px 110px rgba(0,0,0,.45);}
   #lightbox-close{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;}
+  #lightbox-close:focus-visible{outline:3px solid #fff;outline-offset:3px;}
 
   @media (max-width:680px){
     .app-header{padding:20px 12px 16px;}
@@ -578,7 +596,7 @@
     .wine-profile-row{grid-template-columns:minmax(92px,.82fr) 1fr;gap:10px;}
     .wine-profile-name{font-size:.54rem;letter-spacing:.52px;}
     .wine-profile-scale{gap:8px;}
-    .wine-profile-dot{width:8px;height:8px;}
+    .wine-profile-segment{width:14px;height:4px;}
     .wine-note{padding:0 4px;font-size:.56rem;}
     .wine-note-icon{font-size:1.24rem;}
     .wine-pairing-list li{padding:0 5px;font-size:.94rem;}
@@ -1336,9 +1354,9 @@
 
   /* One complete wine card per mobile viewport, without clipping its data. */
   @media (max-width:680px) and (orientation:portrait){
-    #grid-wine{gap:14px;padding-top:12px;scroll-snap-type:y proximity;}
+    #grid-wine{gap:14px;padding-top:12px;scroll-snap-type:none;}
     .wine-card{
-      height:calc(100dvh - var(--fixed-header-height, 180px) - 12px - env(safe-area-inset-bottom));
+      height:auto;
       min-height:0;
       display:grid;
       grid-template-columns:minmax(0,42%) minmax(0,58%);
@@ -1349,7 +1367,7 @@
       border:1px solid rgba(105,83,51,.12);
       border-radius:24px;
       box-shadow:0 22px 52px rgba(33,38,43,.14);
-      scroll-snap-align:start;
+      scroll-snap-align:none;
     }
     .wine-card .card-name,
     .wine-card .card-meta,
@@ -1593,8 +1611,8 @@
     }
     .wine-profile-name{color:#596057;font-size:.6rem;font-weight:700;letter-spacing:.34px;line-height:1.2;}
     .wine-profile-scale{gap:6px;}
-    .wine-profile-dot{width:8px;height:8px;border-width:1px;background:rgba(255,255,255,.8);}
-    .wine-profile-dot.active{border-color:#7a3138;background:#7a3138;}
+    .wine-profile-segment{width:14px;height:4px;border-width:1px;background:rgba(255,255,255,.8);}
+    .wine-profile-segment.active{border-color:#7a3138;background:#7a3138;}
     .wine-notes-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
     .wine-note{
       display:flex;
@@ -1851,13 +1869,13 @@
       text-transform:none;
     }
     .wine-profile-scale{gap:7px;}
-    .wine-profile-dot{
-      width:9px;
-      height:9px;
+    .wine-profile-segment{
+      width:14px;
+      height:4px;
       border:1px solid rgba(31,47,70,.14);
       background:#fffdf9;
     }
-    .wine-profile-dot.active{border-color:#8a2633;background:#8a2633;}
+    .wine-profile-segment.active{border-color:#8a2633;background:#8a2633;}
     .wine-catalogue-details{display:contents;}
     .wine-notes{
       grid-column:1 / -1;
@@ -2239,6 +2257,8 @@
     backdrop-filter:blur(20px) saturate(1.1);
   }
   .section-tab{
+    padding:8px 12px;
+    font-size:.7rem;
     border-color:rgba(24,88,105,.17);
     background:#ffffff;
     color:rgba(18,65,79,.66);
@@ -2261,16 +2281,75 @@
     box-shadow:0 0 0 4px rgba(72,165,185,.14);
   }
   .count-badge{color:#58747d;}
+  #ctrl-kitchen .cat-scroll,
+  #ctrl-bar .cat-scroll,
+  #ctrl-wine .cat-scroll,
+  #ctrl-cocktails .cat-scroll{
+    padding:4px 2px 8px;
+    overflow-y:hidden;
+  }
   .cat-btn{
-    border-color:rgba(25,91,108,.16);
-    background:#ffffff;
-    color:rgba(18,65,79,.70);
+    position:relative;
+    min-height:38px;
+    padding:8px 14px;
+    border-width:1.5px;
+    border-color:rgba(25,91,108,.38);
+    background:linear-gradient(180deg,#ffffff 0%,#edf7f9 100%);
+    color:#345f6b;
+    font-size:.72rem;
+    letter-spacing:.35px;
+    box-shadow:
+      0 3px 0 rgba(24,91,107,.11),
+      0 7px 15px rgba(14,69,84,.11),
+      inset 0 1px 0 rgba(255,255,255,.98);
+    transition:
+      transform .16s ease,
+      border-color .16s ease,
+      background .16s ease,
+      color .16s ease,
+      box-shadow .16s ease;
   }
   .cat-btn.active{
-    border-color:#24788d;
-    background:linear-gradient(135deg,#236b80,#2d8ba0);
+    border-color:#0f5d71;
+    background:linear-gradient(145deg,#0e5368 0%,#258da4 100%);
     color:#fff;
-    box-shadow:0 8px 20px rgba(26,105,125,.22);
+    box-shadow:
+      0 4px 0 #0b4d5f,
+      0 10px 22px rgba(18,91,110,.3),
+      inset 0 1px 0 rgba(255,255,255,.32),
+      inset 0 -1px 0 rgba(8,55,69,.28);
+    text-shadow:0 1px 2px rgba(5,42,52,.24);
+  }
+  .cat-btn:focus-visible{
+    outline:3px solid rgba(62,158,180,.24);
+    outline-offset:2px;
+    border-color:#2d8ba0;
+  }
+  @media (hover:hover){
+    .cat-btn:not(.active):hover{
+      transform:translateY(-1px);
+      border-color:rgba(35,126,147,.52);
+      background:linear-gradient(180deg,#ffffff 0%,#edf8fa 100%);
+      color:#154f61;
+      box-shadow:
+        0 4px 0 rgba(24,91,107,.14),
+        0 9px 18px rgba(14,82,99,.16),
+        inset 0 1px 0 rgba(255,255,255,.96);
+    }
+    .cat-btn.active:hover{
+      transform:translateY(-1px);
+      box-shadow:
+        0 4px 0 #0b4d5f,
+        0 12px 25px rgba(18,91,110,.35),
+        inset 0 1px 0 rgba(255,255,255,.3),
+        inset 0 -1px 0 rgba(8,55,69,.22);
+    }
+  }
+  .cat-btn:active{
+    transform:translateY(1px);
+    box-shadow:
+      0 2px 7px rgba(14,69,84,.12),
+      inset 0 1px 2px rgba(9,58,71,.12);
   }
 
   #grid-kitchen .card.dish-card,
@@ -2363,11 +2442,11 @@
   .wine-pairing-list li{
     color:rgba(21,59,73,.76);
   }
-  .wine-profile-dot{
+  .wine-profile-segment{
     border-color:rgba(25,92,109,.22);
     background:#ffffff;
   }
-  .wine-profile-dot.active{
+  .wine-profile-segment.active{
     border-color:#2b8195;
     background:#2b8195;
   }
@@ -2396,72 +2475,1295 @@
   .wine-modal-btn{color:#174f61;}
   #lightbox{background:rgba(5,34,44,.90);}
 
+  /* Negroni: operational waiter information lives inside the catalogue card. */
+  #grid-cocktails .cocktail-guide{
+    border-top:1px solid rgba(28,95,112,.20);
+    background:linear-gradient(180deg,rgba(245,251,252,.72),rgba(255,255,255,.98));
+    color:#153b49;
+  }
+  #grid-cocktails .cocktail-guide__heading{
+    min-height:48px;
+    padding:12px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:#0e3445;
+    color:#fff7e8;
+  }
+  #grid-cocktails .cocktail-guide__heading h3{
+    margin:0;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.12em;
+    line-height:1.2;
+    text-transform:uppercase;
+  }
+  #grid-cocktails .cocktail-guide__status{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    white-space:nowrap;
+    font-size:12px;
+    font-weight:750;
+  }
+  #grid-cocktails .cocktail-guide__status > span{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#67b765;
+    box-shadow:0 0 0 3px rgba(103,183,101,.18);
+  }
+  #grid-cocktails .cocktail-guide__quick-answer{
+    margin:16px 18px 14px;
+    padding:13px 14px;
+    border-inline-start:3px solid #2b8195;
+    border-radius:0 10px 10px 0;
+    background:#eaf5f7;
+  }
+  [dir="rtl"] #grid-cocktails .cocktail-guide__quick-answer{
+    border-radius:10px 0 0 10px;
+  }
+  #grid-cocktails .cocktail-guide__quick-answer > span{
+    display:block;
+    margin-bottom:5px;
+    color:#26788c;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+  }
+  #grid-cocktails .cocktail-guide__quick-answer p{
+    margin:0;
+    color:#163d4a;
+    font-size:13.5px;
+    font-weight:650;
+    line-height:1.48;
+  }
+  #grid-cocktails .cocktail-guide__facts{
+    margin:0 18px;
+    border-top:1px solid rgba(24,76,91,.14);
+  }
+  #grid-cocktails .cocktail-guide__fact{
+    min-height:41px;
+    display:grid;
+    grid-template-columns:minmax(96px,42%) minmax(0,1fr);
+    align-items:center;
+    gap:12px;
+    padding:9px 0;
+    border-bottom:1px solid rgba(24,76,91,.12);
+  }
+  #grid-cocktails .cocktail-guide__fact dt{
+    color:#688087;
+    font-size:11.5px;
+    line-height:1.3;
+  }
+  #grid-cocktails .cocktail-guide__fact dd{
+    margin:0;
+    color:#153b49;
+    font-size:12.5px;
+    font-weight:650;
+    line-height:1.35;
+  }
+  #grid-cocktails .cocktail-guide__section{
+    margin:16px 18px 0;
+  }
+  #grid-cocktails .cocktail-guide__section h4{
+    margin:0 0 10px;
+    color:#164f61;
+    font-size:11px;
+    font-weight:850;
+    letter-spacing:.09em;
+    line-height:1.2;
+    text-transform:uppercase;
+  }
+  #grid-cocktails .cocktail-guide__metrics{
+    display:grid;
+    gap:8px;
+  }
+  #grid-cocktails .cocktail-guide__metric{
+    display:grid;
+    grid-template-columns:minmax(68px,.9fr) minmax(80px,1.25fr) 34px;
+    align-items:center;
+    gap:8px;
+    font-size:11.5px;
+  }
+  #grid-cocktails .cocktail-guide__metric > span:first-child{
+    color:#58737c;
+  }
+  #grid-cocktails .cocktail-guide__metric strong{
+    color:#184b5c;
+    font-size:11px;
+    text-align:end;
+  }
+  #grid-cocktails .cocktail-guide__metric-track{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:3px;
+  }
+  #grid-cocktails .cocktail-guide__metric-segment{
+    height:6px;
+    border-radius:99px;
+    background:#dce7e9;
+  }
+  #grid-cocktails .cocktail-guide__metric-segment.is-active{
+    background:#2b8195;
+  }
+  #grid-cocktails .cocktail-guide__modifications{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    border:1px solid rgba(24,76,91,.14);
+    border-radius:11px;
+    background:#fff;
+    list-style:none;
+  }
+  #grid-cocktails .cocktail-guide__modification{
+    padding:11px 12px;
+  }
+  #grid-cocktails .cocktail-guide__modification + .cocktail-guide__modification{
+    border-top:1px solid rgba(24,76,91,.12);
+  }
+  #grid-cocktails .cocktail-guide__modification > div{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  #grid-cocktails .cocktail-guide__modification strong{
+    color:#153b49;
+    font-size:12.5px;
+    line-height:1.3;
+  }
+  #grid-cocktails .cocktail-guide__modification p{
+    margin:5px 0 0;
+    color:#647a81;
+    font-size:11.5px;
+    line-height:1.4;
+  }
+  #grid-cocktails .cocktail-guide__modification-status{
+    flex:0 0 auto;
+    padding:4px 7px;
+    border-radius:99px;
+    font-size:9.5px;
+    font-weight:850;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+  }
+  #grid-cocktails .cocktail-guide__modification-status--yes{
+    background:#e7f4e7;
+    color:#39773c;
+  }
+  #grid-cocktails .cocktail-guide__modification-status--no{
+    background:#f8e9ec;
+    color:#912c42;
+  }
+  #grid-cocktails .cocktail-guide__modification-status--alternative{
+    background:#e8f1f5;
+    color:#1a667b;
+  }
+  #grid-cocktails .cocktail-guide__callout,
+  #grid-cocktails .cocktail-guide__guest{
+    margin:16px 18px 0;
+    padding:13px 14px;
+    border:1px solid rgba(54,132,103,.28);
+    border-radius:11px;
+    background:#f6fbf7;
+    font-size:12.5px;
+    line-height:1.45;
+  }
+  #grid-cocktails .cocktail-guide__callout{
+    display:grid;
+    gap:4px;
+  }
+  #grid-cocktails .cocktail-guide__callout strong{
+    color:#347648;
+  }
+  #grid-cocktails .cocktail-guide__guest{
+    border-color:rgba(29,99,119,.22);
+    background:#f4f9fb;
+  }
+  #grid-cocktails .cocktail-guide__guest p{
+    margin:0;
+  }
+  #grid-cocktails .cocktail-guide__guest p + p{
+    margin-top:8px;
+  }
+  #grid-cocktails .cocktail-guide__guest strong{
+    color:#18576a;
+  }
+  #grid-cocktails .cocktail-guide__verification{
+    margin:14px 18px 17px;
+    color:#71868c;
+    font-size:10.5px;
+    line-height:1.4;
+  }
+
   @media (max-width:680px) and (orientation:portrait){
     .wine-card .wine-storage-number{
       top:0;
     }
   }
 
+  @media (max-width:430px){
+    #grid-cocktails .cocktail-guide__heading{padding-inline:16px;}
+    #grid-cocktails .cocktail-guide__quick-answer,
+    #grid-cocktails .cocktail-guide__facts,
+    #grid-cocktails .cocktail-guide__section,
+    #grid-cocktails .cocktail-guide__callout,
+    #grid-cocktails .cocktail-guide__guest,
+    #grid-cocktails .cocktail-guide__verification{
+      margin-inline:16px;
+    }
+    #grid-cocktails .cocktail-guide__fact{
+      grid-template-columns:minmax(92px,40%) minmax(0,1fr);
+    }
+  }
+
+  /* Flat cocktail details: no modal-like cards inside catalogue cards. */
+  #grid-cocktails .card.cocktail-card .cocktail-guide{
+    grid-column:1 / -1;
+    margin:15px 0 0;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:rgba(21,59,73,.74);
+  }
+  #grid-cocktails .cocktail-guide__summary{
+    margin:0;
+    padding:13px 0;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+    border-top:1px solid rgba(38,126,147,.25);
+    border-bottom:1px solid rgba(38,126,147,.18);
+  }
+  #grid-cocktails .cocktail-guide__stat{
+    min-width:0;
+  }
+  #grid-cocktails .cocktail-guide__stat + .cocktail-guide__stat{
+    padding-inline-start:10px;
+    border-inline-start:1px solid rgba(38,126,147,.16);
+  }
+  #grid-cocktails .cocktail-guide__stat dt{
+    margin:0 0 5px;
+    color:rgba(21,83,98,.62);
+    font-size:9px;
+    font-weight:750;
+    letter-spacing:.06em;
+    line-height:1.25;
+    text-transform:uppercase;
+  }
+  #grid-cocktails .cocktail-guide__stat dd{
+    margin:0;
+    color:#153b49;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__section{
+    margin:0;
+    padding:14px 0 0;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__section + .cocktail-guide__section{
+    margin-top:14px;
+    border-top:1px solid rgba(38,126,147,.18);
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__section h3{
+    margin:0 0 11px;
+    color:rgba(21,83,98,.64);
+    font-size:9px;
+    font-weight:750;
+    letter-spacing:.12em;
+    line-height:1.2;
+    text-transform:uppercase;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__metrics{
+    gap:7px;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__metric{
+    grid-template-columns:minmax(66px,.9fr) minmax(76px,1.3fr) 32px;
+    color:rgba(21,59,73,.74);
+    font-size:11.5px;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__metric strong{
+    color:#153b49;
+    font-size:11px;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__metric-segment{
+    height:5px;
+    background:rgba(21,59,73,.14);
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__metric-segment.is-active{
+    background:#2b8195;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__facts{
+    margin:0;
+    border-top:1px solid rgba(38,126,147,.14);
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__fact{
+    min-height:0;
+    grid-template-columns:minmax(94px,40%) minmax(0,1fr);
+    gap:11px;
+    padding:9px 0;
+    border-bottom:1px solid rgba(38,126,147,.13);
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__fact dt,
+  #grid-cocktails .card.cocktail-card .cocktail-guide__fact dd{
+    color:rgba(21,59,73,.74);
+    font-size:11.5px;
+    font-weight:500;
+    line-height:1.45;
+  }
+  #grid-cocktails .card.cocktail-card .cocktail-guide__fact dd{
+    color:#153b49;
+    font-weight:650;
+  }
+
+  @media (max-width:430px){
+    #grid-cocktails .cocktail-guide__summary{gap:8px;}
+    #grid-cocktails .cocktail-guide__stat + .cocktail-guide__stat{padding-inline-start:8px;}
+    #grid-cocktails .cocktail-guide__stat dd{font-size:11.5px;}
+    #grid-cocktails .card.cocktail-card .cocktail-guide__fact{
+      grid-template-columns:minmax(92px,39%) minmax(0,1fr);
+    }
+  }
+
+  /* Use the desktop width and keep cocktail cards aligned within every row. */
+  @media (min-width:760px){
+    #page-content{
+      width:calc(100% - 24px);
+      max-width:1600px;
+      padding-inline:0;
+    }
+    #grid-cocktails{
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      align-items:stretch;
+    }
+    #grid-cocktails .card.cocktail-card{
+      height:100%;
+    }
+    #grid-cocktails .card.cocktail-card .card-body{
+      flex:1 1 auto;
+      grid-template-rows:auto;
+      grid-auto-rows:auto;
+      align-content:start;
+    }
+  }
+
+  @media (min-width:1500px){
+    #grid-cocktails{
+      grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+  }
+
+  /* Kitchen catalogue: concise operational facts inside the existing cards. */
+  #grid-kitchen .card.dish-card .dish-card__content{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto;
+    align-content:start;
+  }
+  #grid-kitchen .dish-card__description-block{
+    grid-column:1 / -1;
+    margin-top:14px;
+    padding-top:13px;
+    border-top:1px solid rgba(38,126,147,.18);
+  }
+  #grid-kitchen .dish-card__description-label,
+  #grid-kitchen .dish-card__ingredients-label{
+    margin:0 0 8px;
+    color:rgba(21,83,98,.64);
+    font-size:9px;
+    font-weight:750;
+    letter-spacing:.12em;
+    line-height:1.2;
+    text-transform:uppercase;
+  }
+  #grid-kitchen .card.dish-card .dish-card__description{
+    margin:0;
+    color:rgba(21,59,73,.74);
+    font-size:12.5px;
+    line-height:1.52;
+  }
+  #grid-kitchen .dish-card__facts{
+    grid-column:1 / -1;
+    margin:14px 0 0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    border-top:1px solid rgba(38,126,147,.18);
+    border-bottom:1px solid rgba(38,126,147,.18);
+  }
+  #grid-kitchen .dish-card__fact{
+    min-width:0;
+    padding:11px 0 12px;
+  }
+  #grid-kitchen .dish-card__fact + .dish-card__fact{
+    padding-inline-start:14px;
+    border-inline-start:1px solid rgba(38,126,147,.16);
+  }
+  #grid-kitchen .dish-card__fact dt{
+    margin:0 0 5px;
+    color:rgba(21,83,98,.62);
+    font-size:9px;
+    font-weight:750;
+    letter-spacing:.07em;
+    line-height:1.25;
+    text-transform:uppercase;
+  }
+  #grid-kitchen .dish-card__fact dd{
+    margin:0;
+    color:#153b49;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  #grid-kitchen .dish-card__ingredients{
+    grid-column:1 / -1;
+    margin-top:14px;
+    padding-top:13px;
+    border-top:1px solid rgba(38,126,147,.18);
+  }
+  #grid-kitchen .dish-card__ingredients-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:14px;
+    row-gap:10px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  #grid-kitchen .dish-card__ingredient{
+    min-width:0;
+    display:block;
+    padding:0;
+    color:rgba(21,59,73,.8);
+    background:transparent;
+    border:0;
+    border-radius:0;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  #grid-kitchen .dish-card__ingredient-link{
+    min-width:0;
+    min-height:24px;
+    display:grid;
+    grid-template-columns:18px minmax(0,1fr);
+    align-items:center;
+    gap:6px;
+    color:inherit;
+    text-decoration:none;
+    text-underline-offset:2px;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(38,126,147,.16);
+  }
+  #grid-kitchen .dish-card__ingredient-link:hover,
+  #grid-kitchen .dish-card__ingredient-link:active{
+    color:#176d81;
+    text-decoration:underline;
+  }
+  #grid-kitchen .dish-card__ingredient-link:focus-visible{
+    outline:2px solid rgba(38,126,147,.55);
+    outline-offset:3px;
+    border-radius:3px;
+  }
+  #grid-kitchen .dish-card__ingredient-icon{
+    width:18px;
+    height:18px;
+    display:grid;
+    place-items:center;
+    flex:0 0 auto;
+    color:#153b49;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    font-size:14px;
+    line-height:1;
+  }
+  #grid-kitchen .dish-card__ingredients-label{
+    font-size:10px;
+  }
+  #grid-kitchen .card.dish-card .dish-card__allergens{
+    margin:0 18px;
+    padding:12px 0 15px;
+    border-top:0;
+    color:rgba(20,51,65,.78);
+    font-size:12.5px;
+    font-weight:500;
+    line-height:1.55;
+  }
+  #grid-kitchen .card.dish-card .dish-card__allergens strong{
+    margin-bottom:5px;
+    color:#15586a;
+    font-size:10.5px;
+    font-weight:750;
+    letter-spacing:.11em;
+  }
+
+  @media (min-width:760px){
+    #grid-kitchen{
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      align-items:stretch;
+      padding-top:14px;
+    }
+    #grid-kitchen .card.dish-card{height:100%;}
+    #grid-kitchen .card.dish-card .dish-card__content{flex:1 1 auto;}
+  }
+
+  @media (min-width:1500px){
+    #grid-kitchen{grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
+
+  @media (min-width:1120px){
+    #grid-kitchen .dish-card__ingredients-list{
+      grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+  }
+
+  @media (max-width:430px){
+    #grid-kitchen .dish-card__facts{grid-template-columns:1fr;}
+    #grid-kitchen .dish-card__fact + .dish-card__fact{
+      padding-inline-start:0;
+      border-inline-start:0;
+      border-top:1px solid rgba(38,126,147,.14);
+    }
+    #grid-kitchen .dish-card__ingredient-link{min-height:34px;}
+  }
+
+  /* Redmi Note 14 portrait: 393 CSS px on a 1080 × 2400 display. */
+  @media (max-width:430px) and (orientation:portrait){
+    html{
+      -webkit-text-size-adjust:100%;
+      text-size-adjust:100%;
+      scroll-padding-top:var(--fixed-header-height,238px);
+    }
+    body{min-width:0;}
+    .app-header{
+      min-height:60px;
+      padding:10px 12px;
+      padding-top:max(10px,env(safe-area-inset-top));
+      display:flex;
+      align-items:center;
+      text-align:left;
+    }
+    .app-header h1{
+      max-width:calc(100% - 132px);
+      margin:0;
+      overflow:hidden;
+      font-size:1.25rem;
+      line-height:1.08;
+      white-space:nowrap;
+      text-overflow:ellipsis;
+    }
+    .lang-toggle{
+      top:max(8px,env(safe-area-inset-top));
+      right:8px;
+    }
+    html[dir="rtl"] .app-header{text-align:right;}
+    html[dir="rtl"] .app-header h1{margin-left:auto;margin-right:0;text-align:right;direction:ltr;}
+    html[dir="rtl"] .lang-toggle{right:auto;left:8px;}
+    .section-tabs{
+      gap:5px;
+      padding:6px 8px 7px;
+      overscroll-behavior-x:contain;
+    }
+    .section-tab{
+      min-height:40px;
+      padding:7px 9px;
+    }
+    .controls{padding:7px 10px 8px;}
+    .search-row{
+      min-width:0;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+    }
+    .search-row input{min-width:0;width:100%;}
+    .cat-scroll{
+      overscroll-behavior-x:contain;
+      scroll-snap-type:x proximity;
+    }
+    .cat-btn{scroll-snap-align:start;}
+    #page-content{
+      width:100%;
+      max-width:none;
+      padding-inline:10px;
+    }
+    #grid-kitchen,
+    #grid-bar,
+    #grid-wine,
+    #grid-cocktails{
+      width:100%;
+      min-width:0;
+    }
+    #grid-kitchen .card,
+    #grid-bar .card,
+    #grid-wine .card,
+    #grid-cocktails .card{
+      min-width:0;
+    }
+
+    .wine-card-primary{padding:40px 10px 7px;}
+    .wine-card .card-cat{font-size:.54rem;letter-spacing:1.35px;}
+    .wine-card .card-name{font-size:clamp(1.02rem,4.45vw,1.22rem);line-height:1.02;}
+    .wine-card .card-meta{
+      margin-top:7px;
+      display:grid;
+      justify-items:start;
+      gap:4px;
+      font-size:1.02rem;
+      line-height:1.05;
+      white-space:normal;
+    }
+    .wine-card .card-vol{
+      display:block;
+      max-width:100%;
+      font-size:.58rem;
+      line-height:1.25;
+      white-space:normal;
+    }
+    .wine-origin{padding-inline:10px;}
+    .wine-origin-value{font-size:.62rem;line-height:1.35;}
+    .wine-card .card-grapes{font-size:.64rem;line-height:1.3;}
+    .wine-blend-label{font-size:.57rem;}
+    .wine-profile-name{font-size:.64rem;}
+    .wine-card .card-desc{font-size:.72rem;line-height:1.5;}
+    .wine-note{font-size:.64rem;line-height:1.18;}
+    .wine-pairing-list li{font-size:.64rem;line-height:1.22;}
+  }
+
+  /* Compact mobile catalogue: one useful card fits inside the working viewport. */
+  @media (max-width:430px) and (orientation:portrait){
+    #grid-kitchen,
+    #grid-bar,
+    #grid-wine,
+    #grid-cocktails{
+      gap:10px;
+      padding-top:8px;
+      scroll-snap-type:none;
+    }
+    #grid-kitchen .card,
+    #grid-bar .card,
+    #grid-wine .card,
+    #grid-cocktails .card{
+      scroll-snap-align:none;
+      scroll-margin-top:calc(var(--fixed-header-height, 190px) + 8px);
+    }
+
+    /* Kitchen cards */
+    #grid-kitchen .card.dish-card .dish-card__image,
+    #grid-kitchen .card.dish-card .card-media.rendered-scene{
+      width:100%;
+      height:clamp(108px,29vw,122px) !important;
+      min-height:0;
+      aspect-ratio:auto;
+    }
+    #grid-kitchen .card.dish-card .dish-card__image img,
+    #grid-kitchen .card.dish-card .card-media.rendered-scene img{
+      object-fit:cover;
+      object-position:center 48%;
+    }
+    #grid-kitchen .card.dish-card .dish-card__content{
+      padding:9px 12px 5px;
+      gap:0 9px;
+    }
+    #grid-kitchen .card.dish-card .dish-card__category{
+      margin-bottom:4px;
+      font-size:7.5px;
+      letter-spacing:.11em;
+    }
+    #grid-kitchen .card.dish-card .dish-card__title{
+      font-size:clamp(1.12rem,5.2vw,1.3rem);
+      line-height:1.02;
+    }
+    #grid-kitchen .card.dish-card .card-meta{
+      font-size:1.12rem;
+      line-height:1;
+    }
+    #grid-kitchen .dish-card__description-block{
+      margin-top:7px;
+      padding-top:7px;
+    }
+    #grid-kitchen .dish-card__description-label,
+    #grid-kitchen .dish-card__ingredients-label{
+      margin-bottom:4px;
+      font-size:8px;
+      letter-spacing:.09em;
+    }
+    #grid-kitchen .card.dish-card .dish-card__description{
+      display:-webkit-box;
+      overflow:hidden;
+      font-size:10.8px;
+      line-height:1.34;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:3;
+    }
+    #grid-kitchen .dish-card__facts{
+      margin-top:7px;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    #grid-kitchen .dish-card__fact{
+      padding:6px 0 7px;
+    }
+    #grid-kitchen .dish-card__fact + .dish-card__fact{
+      padding-inline-start:9px;
+      border-top:0;
+      border-inline-start:1px solid rgba(38,126,147,.14);
+    }
+    #grid-kitchen .dish-card__fact dt{
+      margin-bottom:2px;
+      font-size:7.5px;
+      letter-spacing:.05em;
+    }
+    #grid-kitchen .dish-card__fact dd{
+      font-size:10.5px;
+      line-height:1.25;
+    }
+    #grid-kitchen .dish-card__ingredients{
+      margin-top:7px;
+      padding-top:7px;
+    }
+    #grid-kitchen .dish-card__ingredients-list{
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      column-gap:6px;
+      row-gap:3px;
+    }
+    #grid-kitchen .dish-card__ingredient{
+      font-size:9.8px;
+      line-height:1.18;
+    }
+    #grid-kitchen .dish-card__ingredient-link{
+      min-height:22px;
+      grid-template-columns:15px minmax(0,1fr);
+      gap:4px;
+    }
+    #grid-kitchen .dish-card__ingredient-icon{
+      width:15px;
+      height:15px;
+      font-size:12px;
+    }
+    #grid-kitchen .card.dish-card .dish-card__allergens{
+      margin:0 12px;
+      padding:7px 0 9px;
+      font-size:10.5px;
+      line-height:1.3;
+    }
+    #grid-kitchen .card.dish-card .dish-card__allergens strong{
+      display:inline;
+      margin:0 5px 0 0;
+      font-size:8.5px;
+      letter-spacing:.08em;
+    }
+
+    /* Cocktail cards */
+    #grid-cocktails .card.cocktail-card .card-media,
+    #grid-cocktails .card.cocktail-card .card-media.rendered-scene{
+      width:100%;
+      height:clamp(104px,28vw,118px) !important;
+      min-height:0;
+      aspect-ratio:auto;
+    }
+    #grid-cocktails .card.cocktail-card .card-media img,
+    #grid-cocktails .card.cocktail-card .card-media.rendered-scene img{
+      object-fit:cover !important;
+    }
+    #grid-cocktails .card.cocktail-card .card-body{
+      padding:9px 12px 11px;
+      gap:0 8px;
+    }
+    #grid-cocktails .card.cocktail-card .card-cat{
+      margin-bottom:4px;
+      font-size:7px;
+    }
+    #grid-cocktails .card.cocktail-card .card-name{
+      font-size:clamp(1.22rem,5.8vw,1.42rem);
+      line-height:1;
+    }
+    #grid-cocktails .card.cocktail-card .card-meta{
+      font-size:1.05rem;
+    }
+    #grid-cocktails .cocktail-composition-label{
+      margin-top:6px;
+      padding-top:6px;
+      font-size:6.8px;
+    }
+    #grid-cocktails .card.cocktail-card .card-desc{
+      margin-top:4px;
+      display:-webkit-box;
+      overflow:hidden;
+      font-size:10.5px;
+      line-height:1.32;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+    }
+    #grid-cocktails .card.cocktail-card .cocktail-guide{
+      margin-top:7px;
+    }
+    #grid-cocktails .cocktail-guide__summary{
+      gap:6px;
+      padding:6px 0 7px;
+    }
+    #grid-cocktails .cocktail-guide__stat + .cocktail-guide__stat{
+      padding-inline-start:6px;
+    }
+    #grid-cocktails .cocktail-guide__stat dt{
+      margin-bottom:2px;
+      font-size:7px;
+      letter-spacing:.04em;
+    }
+    #grid-cocktails .cocktail-guide__stat dd{
+      font-size:9.5px;
+      line-height:1.2;
+    }
+    #grid-cocktails .card.cocktail-card .cocktail-guide__section{
+      padding-top:7px;
+    }
+    #grid-cocktails .card.cocktail-card .cocktail-guide__section h3{
+      margin-bottom:5px;
+      font-size:7.5px;
+    }
+    #grid-cocktails .card.cocktail-card .cocktail-guide__facts{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:0 10px;
+      border-bottom:1px solid rgba(38,126,147,.13);
+    }
+    #grid-cocktails .card.cocktail-card .cocktail-guide__fact{
+      display:block;
+      padding:5px 0 6px;
+      border-bottom:1px solid rgba(38,126,147,.10);
+    }
+    #grid-cocktails .card.cocktail-card .cocktail-guide__fact dt,
+    #grid-cocktails .card.cocktail-card .cocktail-guide__fact dd{
+      font-size:9.4px;
+      line-height:1.24;
+    }
+    #grid-cocktails .card.cocktail-card .cocktail-guide__fact dt{
+      margin-bottom:2px;
+      color:rgba(21,83,98,.64);
+    }
+
+    /* Bar catalogue cards */
+    #grid-bar .card.bottle-card .card-media,
+    #grid-bar .card.bottle-card .card-media.rendered-scene{
+      height:clamp(116px,31vw,132px) !important;
+      min-height:0;
+      padding:6px 10px;
+    }
+    #grid-bar .card.bottle-card .card-body{
+      padding:10px 12px 12px;
+    }
+    #grid-bar .card.bottle-card .card-cat{
+      margin-bottom:4px;
+      font-size:7.5px;
+    }
+    #grid-bar .card.bottle-card .card-name{
+      font-size:1.2rem;
+      line-height:1.02;
+    }
+    #grid-bar .card.bottle-card .card-name:after{
+      width:22px;
+      margin:7px auto 8px;
+    }
+    #grid-bar .card.bottle-card .card-meta{
+      margin-bottom:7px;
+      font-size:1rem;
+    }
+    #grid-bar .card.bottle-card .card-desc{
+      display:-webkit-box;
+      overflow:hidden;
+      font-size:10.8px;
+      line-height:1.34;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:3;
+    }
+
+    /* Restore the compact, single-viewport wine composition. */
+    #grid-wine{
+      gap:10px;
+      padding-top:8px;
+    }
+    #grid-wine .wine-card{
+      height:auto;
+      min-height:0;
+      display:grid;
+      grid-template-columns:minmax(0,65%) minmax(0,35%);
+      grid-template-rows:auto auto minmax(0,1fr) auto auto;
+      align-content:start;
+      overflow:hidden;
+    }
+    #grid-wine .wine-card .wine-card-top{
+      display:contents !important;
+    }
+    #grid-wine .wine-card .card-body{
+      display:contents;
+    }
+    #grid-wine .wine-card .wine-card-top .card-media.rendered-scene{
+      grid-column:1;
+      grid-row:1;
+      width:100%;
+      height:auto !important;
+      min-height:0;
+      margin:0;
+      aspect-ratio:3 / 2;
+      border-radius:21px 0 0 0;
+    }
+    #grid-wine .wine-card-primary{
+      grid-column:2;
+      grid-row:1;
+      align-self:start;
+      min-width:0;
+      padding:38px 10px 6px;
+      overflow:hidden;
+      border:0;
+    }
+    #grid-wine .wine-origin{
+      grid-column:2;
+      grid-row:2;
+      padding:6px 10px;
+    }
+    #grid-wine .wine-service-row{
+      grid-column:1;
+      grid-row:2;
+      padding:7px 10px 5px;
+    }
+    #grid-wine .wine-card > .wine-profile-block{
+      grid-column:1;
+      grid-row:3;
+      min-height:0;
+      padding:8px 11px;
+      overflow:hidden;
+    }
+    #grid-wine .wine-description{
+      grid-column:2;
+      grid-row:3;
+      min-height:0;
+      padding:8px 10px;
+      overflow:hidden;
+    }
+    #grid-wine .wine-description-title{
+      margin-bottom:5px;
+      font-size:.92rem;
+    }
+    #grid-wine .wine-card .card-desc{
+      font-size:.63rem;
+      line-height:1.38;
+      -webkit-line-clamp:8;
+    }
+    #grid-wine .wine-notes{
+      grid-column:1 / -1;
+      grid-row:4;
+      padding:5px 14px 6px;
+    }
+    #grid-wine .wine-pairings{
+      grid-column:1 / -1;
+      grid-row:5;
+      padding:5px 14px 9px;
+    }
+    #grid-wine .wine-pairings .wine-detail-title{
+      margin-bottom:5px;
+      font-size:.96rem;
+    }
+    #grid-wine .wine-pairing-list{
+      gap:7px;
+    }
+    #grid-wine .wine-pairing-list li{
+      font-size:.58rem;
+    }
+  }
+
+  /* Mobile catalogue scrolls as one page: the complete card moves with its content. */
+  .bottle-card__art{display:none;}
+
+  @media (max-width:430px) and (orientation:portrait){
+    html,
+    body{
+      width:100%;
+      max-width:100%;
+      overflow-x:hidden;
+      overscroll-behavior-y:auto;
+    }
+    #page-content{
+      width:100%;
+      max-width:100%;
+      overflow:visible;
+    }
+    #grid-kitchen,
+    #grid-bar,
+    #grid-wine,
+    #grid-cocktails{
+      width:100%;
+      max-width:100%;
+      overflow:visible;
+      scroll-snap-type:none;
+    }
+    #grid-kitchen .card,
+    #grid-bar .card,
+    #grid-wine .card,
+    #grid-cocktails .card{
+      width:100%;
+      max-width:100%;
+      height:auto !important;
+      min-height:0;
+      max-height:none;
+      scroll-snap-align:none;
+    }
+    #grid-kitchen .card.dish-card .dish-card__image,
+    #grid-kitchen .card.dish-card .card-media.rendered-scene{
+      height:clamp(160px,52vw,220px) !important;
+    }
+    #grid-kitchen .card.dish-card .dish-card__content{
+      min-height:0;
+      align-content:space-between;
+    }
+    #grid-bar .card.bottle-card .card-media,
+    #grid-bar .card.bottle-card .card-media.rendered-scene{
+      height:clamp(170px,56vw,235px) !important;
+    }
+    #grid-bar .card.bottle-card--has-art .bottle-card__art{
+      display:block;
+      flex:1 1 155px;
+      width:72%;
+      max-width:285px;
+      min-height:clamp(135px,44vw,190px);
+      margin:0 auto 14px;
+      background-repeat:no-repeat;
+      background-position:center bottom;
+      background-size:100% auto;
+      opacity:.88;
+      pointer-events:none;
+      -webkit-mask-image:radial-gradient(ellipse 76% 86% at 50% 100%,#000 36%,rgba(0,0,0,.92) 58%,transparent 100%);
+      mask-image:radial-gradient(ellipse 76% 86% at 50% 100%,#000 36%,rgba(0,0,0,.92) 58%,transparent 100%);
+    }
+    #grid-wine .wine-card{
+      height:auto !important;
+      grid-template-rows:auto auto minmax(0,1fr) auto auto;
+      overflow:hidden;
+    }
+  }
+
+  /* Slightly smaller mobile cards with a little more breathing room around them. */
+  @media (max-width:430px) and (orientation:portrait){
+    #grid-kitchen .card,
+    #grid-bar .card,
+    #grid-wine .card,
+    #grid-cocktails .card{
+      width:calc(100% - 13px);
+      max-width:calc(100% - 13px);
+      margin-inline:auto;
+    }
+
+    #grid-kitchen .card.dish-card .dish-card__image,
+    #grid-kitchen .card.dish-card .card-media.rendered-scene{
+      height:clamp(140px,44vw,184px) !important;
+    }
+    #grid-kitchen .card.dish-card .dish-card__content{
+      padding:7px 10px 3px;
+    }
+
+    #grid-bar .card.bottle-card .card-media,
+    #grid-bar .card.bottle-card .card-media.rendered-scene{
+      height:clamp(150px,48vw,197px) !important;
+    }
+    #grid-bar .card.bottle-card .card-body{
+      padding:8px 10px 8px;
+    }
+
+    #grid-cocktails .card.cocktail-card .card-media,
+    #grid-cocktails .card.cocktail-card .card-media.rendered-scene{
+      height:clamp(92px,24vw,102px) !important;
+    }
+    #grid-cocktails .card.cocktail-card .card-body{
+      padding:7px 10px 9px;
+    }
+
+    #grid-wine .wine-card-primary{
+      padding:34px 8px 4px;
+    }
+    #grid-wine .wine-origin{
+      padding:4px 8px;
+    }
+    #grid-wine .wine-service-row{
+      padding:5px 8px 3px;
+    }
+  }
+
+  /* Kitchen cards follow their content instead of stretching empty space. */
+  #grid-kitchen .card.dish-card{
+    height:auto !important;
+    align-self:start;
+  }
+  #grid-kitchen .card.dish-card .dish-card__content{
+    flex:0 0 auto !important;
+    align-content:start;
+  }
+  #grid-kitchen .dish-card__ingredients-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:16px;
+    row-gap:8px;
+  }
+  #grid-kitchen .card.dish-card .dish-card__allergens{
+    grid-column:1 / -1;
+    align-self:auto;
+    margin:14px 0 0;
+    padding:13px 0 0;
+    border-top:1px solid rgba(38,126,147,.18);
+  }
+
+  @media (max-width:680px){
+    #grid-kitchen .dish-card__ingredients-list{
+      grid-template-columns:1fr;
+      row-gap:5px;
+    }
+    #grid-kitchen .dish-card__ingredient-link{
+      min-height:28px;
+    }
+  }
+
+  @property --azura-neon-angle{
+    syntax:"<angle>";
+    initial-value:0deg;
+    inherits:false;
+  }
+
+  @keyframes azura-neon-flow{
+    to{--azura-neon-angle:360deg;}
+  }
+
+  @keyframes azura-neon-pulse{
+    0%,100%{opacity:.62;}
+    50%{opacity:1;}
+  }
+
+  /* Thin iridescent neon edge without a wide background halo. */
+  #grid-kitchen .card.dish-card,
+  #grid-bar .card.bottle-card,
+  #grid-wine .card.wine-card,
+  #grid-cocktails .card.cocktail-card{
+    position:relative;
+    isolation:isolate;
+    box-shadow:0 0 0 1px rgba(175,244,255,.58),0 0 7px rgba(42,210,255,.32);
+    transition:box-shadow .24s ease;
+  }
+
+  #grid-kitchen .card.dish-card::before,
+  #grid-bar .card.bottle-card::before,
+  #grid-wine .card.wine-card::before,
+  #grid-cocktails .card.cocktail-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:20;
+    display:block;
+    padding:4px;
+    border-radius:inherit;
+    pointer-events:none;
+    background:conic-gradient(
+      from var(--azura-neon-angle),
+      #d9fbff 0deg,
+      #54e8ff 52deg,
+      #a982ff 112deg,
+      #39c9ff 174deg,
+      #baffef 232deg,
+      #45e0ff 298deg,
+      #d9fbff 360deg
+    );
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    filter:drop-shadow(0 0 3px rgba(72,224,255,.92));
+    animation:
+      azura-neon-flow 2.2s linear infinite,
+      azura-neon-pulse .9s ease-in-out infinite;
+  }
+
+  @media (hover:hover){
+    #grid-kitchen .card.dish-card:hover,
+    #grid-bar .card.bottle-card:hover,
+    #grid-wine .card.wine-card:hover,
+    #grid-cocktails .card.cocktail-card:hover{
+      box-shadow:0 0 0 1px rgba(198,250,255,.78),0 0 9px rgba(52,218,255,.44);
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    #grid-kitchen .card.dish-card::before,
+    #grid-bar .card.bottle-card::before,
+    #grid-wine .card.wine-card::before,
+    #grid-cocktails .card.cocktail-card::before{
+      --azura-neon-angle:135deg;
+      animation:none;
+    }
+  }
+
 </style>
+<link rel="stylesheet" href="detail-cards.css">
 </head>
 <body>
 <div id="fixed-header">
   <div class="app-header">
     <h1>Azura waiters guide</h1>
-    <div class="lang-toggle">
-      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
-      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="btn-he" onclick="setLang('he')">HE</button>
+    <div class="lang-toggle" role="group" aria-label="Язык интерфейса">
+      <button type="button" class="lang-btn active" id="btn-ru" aria-pressed="true" onclick="setLang('ru')">RU</button>
+      <button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+      <button type="button" class="lang-btn" id="btn-he" aria-pressed="false" onclick="setLang('he')">HE</button>
     </div>
     <p id="header-subtitle">СПРАВОЧНИК ДЛЯ ОФИЦИАНТОВ</p>
   </div>
-  <div class="section-tabs">
-    <button class="section-tab active" id="tab-kitchen" data-section="kitchen" onclick="switchSection('kitchen')">🍽 Кухня</button>
-    <button class="section-tab" id="tab-bar" data-section="bar" onclick="switchSection('bar')">🍹 Бар</button>
-    <button class="section-tab" id="tab-wine" data-section="wine" onclick="switchSection('wine')">🍷 Вино</button>
-    <button class="section-tab" id="tab-cocktails" data-section="cocktails" onclick="switchSection('cocktails')">🍸 Коктейли</button>
+  <div class="section-tabs" role="tablist" aria-label="Разделы справочника">
+    <button type="button" role="tab" class="section-tab active" id="tab-kitchen" data-section="kitchen" aria-selected="true" aria-controls="panel-kitchen" tabindex="0" onclick="switchSection('kitchen')">🍽 Кухня</button>
+    <button type="button" role="tab" class="section-tab" id="tab-bar" data-section="bar" aria-selected="false" aria-controls="panel-bar" tabindex="-1" onclick="switchSection('bar')">🍹 Бар</button>
+    <button type="button" role="tab" class="section-tab" id="tab-wine" data-section="wine" aria-selected="false" aria-controls="panel-wine" tabindex="-1" onclick="switchSection('wine')">🍷 Вино</button>
+    <button type="button" role="tab" class="section-tab" id="tab-cocktails" data-section="cocktails" aria-selected="false" aria-controls="panel-cocktails" tabindex="-1" onclick="switchSection('cocktails')">🍸 Коктейли</button>
   </div>
   <div class="controls" id="ctrl-kitchen">
     <div class="search-row">
-      <input type="search" id="search-kitchen" placeholder="🔍 Поиск по блюдам..." oninput="renderSection('kitchen', this.value)" autocomplete="off">
-      <span class="count-badge" id="count-kitchen"></span>
+      <input type="search" id="search-kitchen" aria-label="Поиск по блюдам" placeholder="🔍 Поиск по блюдам..." oninput="renderSection('kitchen', this.value)" autocomplete="off">
+      <span class="count-badge" id="count-kitchen" role="status" aria-live="polite"></span>
     </div>
-    <div class="cat-scroll" id="cats-kitchen"></div>
+    <div class="cat-scroll" id="cats-kitchen" role="group" aria-label="Категории кухни"></div>
   </div>
   <div class="controls" id="ctrl-bar" style="display:none">
     <div class="search-row">
-      <input type="search" id="search-bar" placeholder="🔍 Поиск по напиткам..." oninput="renderSection('bar', this.value)" autocomplete="off">
-      <span class="count-badge" id="count-bar"></span>
+      <input type="search" id="search-bar" aria-label="Поиск по напиткам" placeholder="🔍 Поиск по напиткам..." oninput="renderSection('bar', this.value)" autocomplete="off">
+      <span class="count-badge" id="count-bar" role="status" aria-live="polite"></span>
     </div>
     <div class="cat-scroll" id="cats-bar"></div>
   </div>
   <div class="controls" id="ctrl-wine" style="display:none">
     <div class="search-row">
-      <input type="search" id="search-wine" placeholder="🔍 Поиск по вину..." oninput="renderSection('wine', this.value)" autocomplete="off">
-      <span class="count-badge" id="count-wine"></span>
+      <input type="search" id="search-wine" aria-label="Поиск по вину" placeholder="🔍 Поиск по вину..." oninput="renderSection('wine', this.value)" autocomplete="off">
+      <span class="count-badge" id="count-wine" role="status" aria-live="polite"></span>
     </div>
     <div class="cat-scroll" id="cats-wine"></div>
   </div>
   <div class="controls" id="ctrl-cocktails" style="display:none">
     <div class="search-row">
-      <input type="search" id="search-cocktails" placeholder="🔍 Поиск по коктейлям..." oninput="renderSection('cocktails', this.value)" autocomplete="off">
-      <span class="count-badge" id="count-cocktails"></span>
+      <input type="search" id="search-cocktails" aria-label="Поиск по коктейлям" placeholder="🔍 Поиск по коктейлям..." oninput="renderSection('cocktails', this.value)" autocomplete="off">
+      <span class="count-badge" id="count-cocktails" role="status" aria-live="polite"></span>
     </div>
     <div class="cat-scroll" id="cats-cocktails"></div>
   </div>
 </div><!-- /fixed-header -->
 
 <div id="page-content">
-  <div class="section-panel active" id="panel-kitchen">
+  <div class="section-panel active" id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen">
     <div class="grid" id="grid-kitchen"></div>
   </div>
-  <div class="section-panel" id="panel-bar">
+  <div class="section-panel" id="panel-bar" role="tabpanel" aria-labelledby="tab-bar" hidden>
     <div class="grid" id="grid-bar"></div>
   </div>
-  <div class="section-panel" id="panel-wine">
+  <div class="section-panel" id="panel-wine" role="tabpanel" aria-labelledby="tab-wine" hidden>
     <div class="grid" id="grid-wine"></div>
   </div>
-  <div class="section-panel" id="panel-cocktails">
+  <div class="section-panel" id="panel-cocktails" role="tabpanel" aria-labelledby="tab-cocktails" hidden>
     <div class="grid" id="grid-cocktails"></div>
   </div>
 </div>
@@ -2520,6 +3822,13 @@ const UI_TEXT = {
   nothingFound: { ru:'Ничего не найдено', en:'Nothing found', he:'לא נמצאו תוצאות' },
   itemCount: { ru:'поз.', en:'items', he:'פריטים' },
   glass: { ru:'Бокал', en:'glass', he:'כוס' },
+  language: { ru:'Язык интерфейса', en:'Interface language', he:'שפת הממשק' },
+  sections: { ru:'Разделы справочника', en:'Guide sections', he:'חלקי המדריך' },
+  categories: { ru:'Категории', en:'Categories', he:'קטגוריות' },
+  openFullscreen: { ru:'Открыть карточку на весь экран', en:'Open card full screen', he:'פתיחת הכרטיס במסך מלא' },
+  openImage: { ru:'Увеличить изображение', en:'Enlarge image', he:'הגדלת תמונה' },
+  imageDialog: { ru:'Увеличенное изображение', en:'Enlarged image', he:'תמונה מוגדלת' },
+  closeImage: { ru:'Закрыть изображение', en:'Close image', he:'סגירת התמונה' },
 };
 const CAT_EN = {
   // Kitchen
@@ -2608,11 +3917,224 @@ const CAT_TRANSLATIONS = { en: CAT_EN, he: CAT_HE };
 function uiText(key) {
   return (UI_TEXT[key] && (UI_TEXT[key][LANG] || UI_TEXT[key].ru)) || '';
 }
-function cocktailCompositionLabel() {
+function cocktailCompositionLabel(item) {
+  if (item && COCKTAIL_GUIDE_DATA[item.name]) {
+    if (LANG === 'he') return 'תיאור';
+    if (LANG === 'en') return 'Description';
+    return 'Описание';
+  }
   if (LANG === 'he') return 'מרכיבים';
   if (LANG === 'en') return 'Ingredients';
   return 'Состав';
 }
+
+const COCKTAIL_GUIDE_TEXT = {
+  ru: {
+    category:'Категория', spirit_forward:'крепкий коктейль', baseSpirit:'Базовый алкоголь', abv:'Крепость',
+    glass:'Бокал', ice:'Лёд', garnish:'Украшение', volume:'Объём', ingredients:'Основные ингредиенты',
+    tasteProfile:'Профиль вкуса',
+    bitterness:'Горечь', sweetness:'Сладость', acidity:'Кислотность', freshness:'Свежесть', strength:'Крепость',
+    ml:'мл'
+  },
+  en: {
+    category:'Category', spirit_forward:'spirit-forward', baseSpirit:'Base spirit', abv:'Strength',
+    glass:'Glass', ice:'Ice', garnish:'Garnish', volume:'Volume', ingredients:'Main ingredients',
+    tasteProfile:'Taste profile',
+    bitterness:'Bitterness', sweetness:'Sweetness', acidity:'Acidity', freshness:'Freshness', strength:'Strength',
+    ml:'ml'
+  },
+  he: {
+    category:'קטגוריה', spirit_forward:'מבוסס אלכוהול', baseSpirit:'אלכוהול בסיס', abv:'חוזק',
+    glass:'כוס', ice:'קרח', garnish:'קישוט', volume:'נפח', ingredients:'מרכיבים עיקריים',
+    tasteProfile:'פרופיל טעם',
+    bitterness:'מרירות', sweetness:'מתיקות', acidity:'חמיצות', freshness:'רעננות', strength:'חוזק',
+    ml:'מ״ל'
+  }
+};
+
+function catalogueCocktailText(ru, en, he) {
+  return { ru, en, he };
+}
+
+const COCKTAIL_GUIDE_OPTIONS = {
+  category: {
+    signature: catalogueCocktailText('авторский коктейль', 'signature cocktail', 'קוקטייל מקורי'),
+    sour: catalogueCocktailText('сауэр', 'sour', 'סאוור'),
+    spirit: catalogueCocktailText('крепкий коктейль', 'spirit-forward', 'מבוסס אלכוהול'),
+    sparkling: catalogueCocktailText('игристый коктейль', 'sparkling cocktail', 'קוקטייל מבעבע'),
+    long: catalogueCocktailText('лонг-дринк', 'long drink', 'משקה ארוך'),
+    savory: catalogueCocktailText('пряный коктейль', 'savory cocktail', 'קוקטייל מתובל'),
+    dessert: catalogueCocktailText('десертный коктейль', 'dessert cocktail', 'קוקטייל קינוח'),
+    aperitivo: catalogueCocktailText('аперитив', 'aperitivo', 'אפריטיף'),
+    nonAlcoholic: catalogueCocktailText('безалкогольный коктейль', 'non-alcoholic cocktail', 'קוקטייל ללא אלכוהול'),
+  },
+  base: {
+    aperolVodka: catalogueCocktailText('Aperol и ванильная водка', 'Aperol and vanilla vodka', 'אפרול וודקה וניל'),
+    whiskey: catalogueCocktailText('виски', 'whiskey', 'וויסקי'),
+    vanillaVodka: catalogueCocktailText('ванильная водка', 'vanilla vodka', 'וודקה וניל'),
+    gin: catalogueCocktailText('джин', 'gin', 'ג׳ין'),
+    tequila: catalogueCocktailText('текила', 'tequila', 'טקילה'),
+    amaro: catalogueCocktailText('Amaro Averna', 'Amaro Averna', 'אמרו אוורנה'),
+    rum: catalogueCocktailText('ром', 'rum', 'רום'),
+    prosecco: catalogueCocktailText('просекко', 'prosecco', 'פרוסקו'),
+    bourbonAmaretto: catalogueCocktailText('бурбон и амаретто', 'bourbon and amaretto', 'בורבון ואמרטו'),
+    scotch: catalogueCocktailText('шотландский виски', 'Scotch whisky', 'וויסקי סקוטי'),
+    ginVodka: catalogueCocktailText('джин или водка', 'gin or vodka', 'ג׳ין או וודקה'),
+    vodka: catalogueCocktailText('водка', 'vodka', 'וודקה'),
+    creamLiqueurs: catalogueCocktailText('какао- и мятный ликёры', 'cocoa and mint liqueurs', 'ליקר קקאו וליקר מנטה'),
+    bourbon: catalogueCocktailText('бурбон', 'bourbon', 'בורבון'),
+    aperolProsecco: catalogueCocktailText('Aperol и просекко', 'Aperol and prosecco', 'אפרול ופרוסקו'),
+    none: catalogueCocktailText('без алкоголя', 'alcohol-free', 'ללא אלכוהול'),
+    zeroGin: catalogueCocktailText('Tanqueray 0%', 'Tanqueray 0%', 'Tanqueray 0%'),
+  },
+  glass: {
+    coupe: catalogueCocktailText('коктейльный бокал', 'coupe', 'כוס קופה'),
+    rocks: catalogueCocktailText('old fashioned', 'old fashioned', 'אולד פאשנד'),
+    flute: catalogueCocktailText('флюте', 'flute', 'כוס פלוט'),
+    highball: catalogueCocktailText('хайбол', 'highball', 'הייבול'),
+    martini: catalogueCocktailText('бокал мартини', 'martini glass', 'כוס מרטיני'),
+    wine: catalogueCocktailText('винный бокал', 'wine glass', 'כוס יין'),
+  },
+  ice: {
+    none: catalogueCocktailText('без льда', 'no ice', 'ללא קרח'),
+    large: catalogueCocktailText('крупный куб', 'large cube', 'קוביית קרח גדולה'),
+    cubes: catalogueCocktailText('кубики льда', 'ice cubes', 'קוביות קרח'),
+  },
+  garnish: {
+    foam: catalogueCocktailText('пена', 'foam', 'קצף'),
+    croissant: catalogueCocktailText('пена круассан', 'croissant foam', 'קצף קרואסון'),
+    passion: catalogueCocktailText('маракуйя', 'passion fruit', 'פסיפלורה'),
+    basil: catalogueCocktailText('свежий базилик', 'fresh basil', 'בזיליקום טרי'),
+    orangePeel: catalogueCocktailText('апельсиновая цедра', 'orange peel', 'קליפת תפוז'),
+    orange: catalogueCocktailText('долька апельсина', 'orange slice', 'פלח תפוז'),
+    lemon: catalogueCocktailText('лимонная цедра', 'lemon peel', 'קליפת לימון'),
+    peach: catalogueCocktailText('долька персика', 'peach slice', 'פלח אפרסק'),
+    strawberry: catalogueCocktailText('клубника', 'strawberry', 'תות'),
+    cocoa: catalogueCocktailText('какао и бобы тонка', 'cocoa and tonka bean', 'קקאו ופולי טונקה'),
+    citrusFoam: catalogueCocktailText('цитрусовая пена', 'citrus foam', 'קצף הדרים'),
+    ginger: catalogueCocktailText('имбирь', 'ginger', 'ג׳ינג׳ר'),
+    celery: catalogueCocktailText('сельдерей', 'celery', 'סלרי'),
+    mint: catalogueCocktailText('мята', 'mint', 'נענע'),
+    cherryOrange: catalogueCocktailText('вишня и апельсин', 'cherry and orange', 'דובדבן ותפוז'),
+    herbs: catalogueCocktailText('цитрус или травы', 'citrus or herbs', 'הדרים או עשבי תיבול'),
+    none: catalogueCocktailText('без украшения', 'no garnish', 'ללא קישוט'),
+  },
+  taste: {
+    bitterness: catalogueCocktailText('горький', 'bitter', 'מר'),
+    sweetness: catalogueCocktailText('сладкий', 'sweet', 'מתוק'),
+    acidity: catalogueCocktailText('кислотный', 'tart', 'חמצמץ'),
+    freshness: catalogueCocktailText('свежий', 'fresh', 'רענן'),
+    strength: catalogueCocktailText('крепкий', 'strong', 'חזק'),
+  },
+};
+
+const COCKTAIL_GUIDE_DATA = {
+  'Azura': { abv:16, volumeMl:120, category:'signature', base:'aperolVodka', glass:'coupe', ice:'none', garnish:'foam', metrics:[2,4,3,3,3] },
+  'Apricot Croissant': { abv:22, volumeMl:100, category:'dessert', base:'whiskey', glass:'coupe', ice:'none', garnish:'croissant', metrics:[1,4,1,1,4] },
+  'Passion Star Martini': { abv:15, volumeMl:150, category:'sparkling', base:'vanillaVodka', glass:'coupe', ice:'none', garnish:'passion', metrics:[1,4,3,4,2] },
+  'Yummy Sour': { abv:18, volumeMl:120, category:'sour', base:'gin', glass:'coupe', ice:'none', garnish:'foam', metrics:[1,4,3,3,3] },
+  'Strawberry & Tomato Negroni': { abv:23, volumeMl:90, category:'spirit', base:'tequila', glass:'rocks', ice:'large', garnish:'strawberry', metrics:[4,3,2,2,4] },
+  'Nut Milk Punch': { abv:18, volumeMl:120, category:'dessert', base:'whiskey', glass:'rocks', ice:'large', garnish:'cocoa', metrics:[1,4,2,2,3] },
+  'Easy Rider': { abv:16, volumeMl:110, category:'dessert', base:'amaro', glass:'coupe', ice:'none', garnish:'foam', metrics:[3,4,2,1,3] },
+  'Mango Citrus Cake': { abv:17, volumeMl:120, category:'dessert', base:'rum', glass:'coupe', ice:'none', garnish:'citrusFoam', metrics:[1,4,3,3,3] },
+  'Passion Fizz': { abv:12, volumeMl:160, category:'long', base:'rum', glass:'highball', ice:'cubes', garnish:'passion', metrics:[1,3,4,5,2] },
+  'Bellini': { abv:8, volumeMl:150, category:'sparkling', base:'prosecco', glass:'flute', ice:'none', garnish:'peach', metrics:[1,3,2,4,1] },
+  'Mimosa': { abv:9, volumeMl:150, category:'sparkling', base:'prosecco', glass:'flute', ice:'none', garnish:'orange', metrics:[2,3,3,4,1] },
+  'French 75': { abv:15, volumeMl:150, category:'sparkling', base:'gin', glass:'flute', ice:'none', garnish:'lemon', metrics:[1,2,3,4,3] },
+  'Negroni': { abv:24, exactAbv:true, volumeMl:90, exactVolume:true, category:'spirit', base:'gin', glass:'rocks', ice:'large', garnish:'orangePeel', metrics:[5,2,1,2,4], ingredients:catalogueCocktailText('джин, Campari, красный вермут', 'gin, Campari, sweet red vermouth', 'ג׳ין, קמפרי, ורמוט אדום מתוק') },
+  'Amaretto Sour': { abv:18, volumeMl:120, category:'sour', base:'bourbonAmaretto', glass:'rocks', ice:'cubes', garnish:'cherryOrange', metrics:[1,4,4,3,3] },
+  'Basil Smash': { abv:18, volumeMl:120, category:'sour', base:'gin', glass:'rocks', ice:'cubes', garnish:'basil', metrics:[1,2,4,5,3] },
+  'Penicillin': { abv:20, volumeMl:100, category:'sour', base:'scotch', glass:'rocks', ice:'large', garnish:'ginger', metrics:[1,3,3,3,4] },
+  'Dry Martini': { abv:29, volumeMl:90, category:'spirit', base:'ginVodka', glass:'martini', ice:'none', garnish:'lemon', metrics:[2,1,1,2,5] },
+  'Bloody Mary': { abv:12, volumeMl:200, category:'savory', base:'vodka', glass:'highball', ice:'cubes', garnish:'celery', metrics:[1,2,3,3,2] },
+  'Grasshopper': { abv:15, volumeMl:100, category:'dessert', base:'creamLiqueurs', glass:'coupe', ice:'none', garnish:'mint', metrics:[1,5,1,2,2] },
+  'Whiskey Sour': { abv:20, volumeMl:120, category:'sour', base:'bourbon', glass:'rocks', ice:'cubes', garnish:'cherryOrange', metrics:[2,3,4,3,4] },
+  'Aperol': { abv:11, volumeMl:180, category:'aperitivo', base:'aperolProsecco', glass:'wine', ice:'cubes', garnish:'orange', metrics:[3,3,2,5,2] },
+  'Mango & Citrus Mocktail': { abv:0, exactAbv:true, volumeMl:160, category:'nonAlcoholic', base:'none', glass:'highball', ice:'cubes', garnish:'citrusFoam', metrics:[1,4,4,5,0] },
+  'Almond Mocktail': { abv:0, exactAbv:true, volumeMl:120, category:'nonAlcoholic', base:'none', glass:'coupe', ice:'none', garnish:'croissant', metrics:[1,4,2,2,0] },
+  'Clear Penicillin': { abv:0, exactAbv:true, volumeMl:140, category:'nonAlcoholic', base:'none', glass:'rocks', ice:'large', garnish:'ginger', metrics:[1,3,4,4,0] },
+  'Gin & Tonic N/A': { abv:0, exactAbv:true, volumeMl:200, category:'nonAlcoholic', base:'zeroGin', glass:'highball', ice:'cubes', garnish:'herbs', metrics:[3,1,2,5,0] },
+  'Bloody Mary N/A': { abv:0, exactAbv:true, volumeMl:200, category:'nonAlcoholic', base:'none', glass:'highball', ice:'cubes', garnish:'celery', metrics:[1,2,3,3,0] },
+  'Gin Basil N/A': { abv:0, exactAbv:true, volumeMl:150, category:'nonAlcoholic', base:'zeroGin', glass:'rocks', ice:'cubes', garnish:'basil', metrics:[1,2,4,5,0] },
+};
+
+function cocktailGuideText(key) {
+  const dictionary = COCKTAIL_GUIDE_TEXT[LANG] || COCKTAIL_GUIDE_TEXT.ru;
+  return dictionary[key] || COCKTAIL_GUIDE_TEXT.ru[key] || key;
+}
+
+function localizedCocktailValue(value) {
+  if (value == null) return '';
+  if (typeof value === 'string' || typeof value === 'number') return String(value);
+  return value[LANG] || value.ru || value.en || value.he || '';
+}
+
+function menuSafeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function cocktailGuideFact(label, value) {
+  if (!value) return '';
+  return `<div class="cocktail-guide__fact"><dt>${menuSafeHtml(label)}</dt><dd>${menuSafeHtml(value)}</dd></div>`;
+}
+
+function cocktailGuideStat(label, value) {
+  if (!value) return '';
+  return `<div class="cocktail-guide__stat"><dt>${menuSafeHtml(label)}</dt><dd>${menuSafeHtml(value)}</dd></div>`;
+}
+
+function cocktailGuideOption(group, key) {
+  return localizedCocktailValue(COCKTAIL_GUIDE_OPTIONS[group]?.[key] || key);
+}
+
+function cocktailGuideDescription(meta) {
+  if (!meta) return '';
+  const metricKeys = ['bitterness', 'sweetness', 'acidity', 'freshness', 'strength'];
+  const profile = metricKeys
+    .map((key, index) => ({ key, value:Number(meta.metrics?.[index]) || 0 }))
+    .filter(metric => metric.value > 0)
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 2)
+    .map(metric => cocktailGuideOption('taste', metric.key));
+  const category = cocktailGuideOption('category', meta.category);
+  const base = cocktailGuideOption('base', meta.base);
+  if (LANG === 'en') return `${category}. Base: ${base}. Profile: ${profile.join(' and ')}.`;
+  if (LANG === 'he') return `${category}. בסיס: ${base}. פרופיל: ${profile.join(' ו')}.`;
+  return `${category}. Основа: ${base}. Профиль: ${profile.join(' и ')}.`;
+}
+
+function renderCocktailGuide(item) {
+  const meta = item ? COCKTAIL_GUIDE_DATA[item.name] : null;
+  if (!meta) return '';
+  const abvPrefix = meta.exactAbv ? '' : '≈';
+  const volumePrefix = meta.exactVolume ? '' : '≈';
+  const ingredientText = meta.ingredients ? localizedCocktailValue(meta.ingredients) : itemDesc(item);
+
+  const stats = [
+    cocktailGuideStat(cocktailGuideText('abv'), `${abvPrefix}${meta.abv}% ABV`),
+    cocktailGuideStat(cocktailGuideText('category'), cocktailGuideOption('category', meta.category)),
+    cocktailGuideStat(cocktailGuideText('volume'), `${volumePrefix}${meta.volumeMl} ${cocktailGuideText('ml')}`),
+  ].join('');
+
+  const ingredients = [
+    cocktailGuideFact(cocktailGuideText('baseSpirit'), cocktailGuideOption('base', meta.base)),
+    cocktailGuideFact(cocktailGuideText('ingredients'), ingredientText),
+    cocktailGuideFact(cocktailGuideText('glass'), cocktailGuideOption('glass', meta.glass)),
+    cocktailGuideFact(cocktailGuideText('ice'), cocktailGuideOption('ice', meta.ice)),
+    cocktailGuideFact(cocktailGuideText('garnish'), cocktailGuideOption('garnish', meta.garnish)),
+  ].join('');
+
+  return `<div class="cocktail-guide" data-cocktail-guide="${menuSafeHtml(item.name)}" aria-label="${menuSafeHtml(cocktailGuideText('ingredients'))}">
+    <dl class="cocktail-guide__summary">${stats}</dl>
+    <section class="cocktail-guide__section"><h3>${menuSafeHtml(cocktailGuideText('ingredients'))}</h3><dl class="cocktail-guide__facts">${ingredients}</dl></section>
+  </div>`;
+}
+
 function catLabel(cat) {
   if (cat === 'all') return uiText('all');
   return (CAT_TRANSLATIONS[LANG] && CAT_TRANSLATIONS[LANG][cat]) ? CAT_TRANSLATIONS[LANG][cat] : cat;
@@ -2650,6 +4172,7 @@ function itemDesc(i)  {
 }
 const KITCHEN_ALLERGENS = {
   'Tuna & Avocado': { ru:'Рыба', en:'Fish' },
+  'Sea Bass Ceviche': { ru:'Рыба', en:'Fish', he:'דגים' },
   'Feta Cloud': { ru:'Молоко, моллюски, кунжут', en:'Milk, molluscs, sesame' },
   'Smoked Eggplant': { ru:'Молоко, кунжут', en:'Milk, sesame' },
   'Roasted Peppers & Anchovies': { ru:'Молоко, рыба', en:'Milk, fish' },
@@ -2674,7 +4197,7 @@ const KITCHEN_ALLERGENS = {
   'Mediterranean Octopus': { ru:'Сельдерей, ракообразные, рыба, моллюски, соя', en:'Celery, crustaceans, fish, molluscs, soy' },
   'Coal-Grilled Chicken': { ru:'Сельдерей, молоко, горчица, соя', en:'Celery, milk, mustard, soy' },
   'Coal-Grilled Veal': { ru:'Сельдерей, молоко, горчица, кунжут', en:'Celery, milk, mustard, sesame' },
-  'Lamb Brochettes': { ru:'Сельдерей, молоко, горчица, орехи, кунжут', en:'Celery, milk, mustard, nuts, sesame' },
+  'Lamb Kebab': { ru:'Сельдерей, молоко, горчица, орехи, кунжут', en:'Celery, milk, mustard, nuts, sesame' },
   'Baby Chicken': { ru:'Сельдерей, яйца, люпин, молоко, горчица, кунжут', en:'Celery, eggs, lupin, milk, mustard, sesame' },
   'Tournedos Rossini': { ru:'Сельдерей, молоко, диоксид серы / сульфиты', en:'Celery, milk, sulphur dioxide / sulphites' },
   'Rack of Lamb': { ru:'Горчица, соя', en:'Mustard, soy' },
@@ -2705,12 +4228,660 @@ function kitchenAllergenSearchText(i) {
   const allergens = kitchenAllergenData(i);
   return allergens ? `${allergens.ru} ${allergens.en}` : '';
 }
+
 function renderKitchenAllergens(i) {
   const allergens = kitchenAllergenData(i);
   if (!allergens) return '';
-  const label = LANG === 'he' ? 'אלרגנים:' : (LANG === 'en' ? 'Allergens:' : 'Алергены :');
+  const label = LANG === 'he' ? 'אלרגנים' : (LANG === 'en' ? 'Allergens' : 'Аллергены');
   const value = LANG === 'he' ? (allergens.he || translateAllergensHe(allergens.ru || allergens.en)) : (LANG === 'en' ? (allergens.en || allergens.ru) : allergens.ru);
-  return `<div class="dish-card__allergens"><strong>${label}</strong> ${value}</div>`;
+  return `<div class="dish-card__allergens"><strong>${menuSafeHtml(label)}</strong> ${menuSafeHtml(value)}</div>`;
+}
+
+const KITCHEN_GUIDE_TEXT = {
+  ru: {
+    description:'Описание', ingredients:'Ингредиенты', serving:'Подача', method:'Приготовление',
+    chilled:'холодное', hot:'горячее', starter:'закуска', dessert:'десерт',
+    raw:'без термообработки', marinated:'маринование', sousVide:'су-вид',
+    confitGrill:'конфи и гриль', charcoal:'на углях', grill:'гриль',
+    baked:'запекание', braised:'томление', fried:'обжаривание', boiled:'варка',
+    assembled:'сборка', mousse:'мусс и сборка', smokedMarinated:'копчение и маринование',
+    boiledBraised:'варка и томление', risotto:'томление ризотто',
+    sousVideBaked:'су-вид и запекание', saltBaked:'запекание в соли',
+    saganaki:'томление в соусе', marinatedGlazed:'маринование и глазирование',
+    braisedBaked:'томление и запекание', blended:'смешивание без нагрева',
+    meringue:'приготовление безе', soup:'варка супа', pastry:'кондитерская техника',
+    confirm:'уточнить у кухни'
+  },
+  en: {
+    description:'Description', ingredients:'Ingredients', serving:'Serving', method:'Preparation',
+    chilled:'chilled', hot:'hot', starter:'starter', dessert:'dessert',
+    raw:'no heat treatment', marinated:'marinated', sousVide:'sous-vide',
+    confitGrill:'confit and grill', charcoal:'charcoal', grill:'grilled',
+    baked:'baked', braised:'slow-cooked', fried:'fried', boiled:'boiled',
+    assembled:'assembled', mousse:'mousse and assembly', smokedMarinated:'smoked and marinated',
+    boiledBraised:'boiled and slow-cooked', risotto:'risotto method',
+    sousVideBaked:'sous-vide and baked', saltBaked:'salt-baked',
+    saganaki:'simmered in sauce', marinatedGlazed:'marinated and glazed',
+    braisedBaked:'slow-cooked and baked', blended:'blended without heat',
+    meringue:'meringue method', soup:'simmered soup', pastry:'pastry technique',
+    confirm:'confirm with kitchen'
+  },
+  he: {
+    description:'תיאור', ingredients:'מרכיבים', serving:'הגשה', method:'הכנה',
+    chilled:'קר', hot:'חם', starter:'מנה ראשונה', dessert:'קינוח',
+    raw:'ללא בישול', marinated:'השריה', sousVide:'סו-ויד',
+    confitGrill:'קונפי וגריל', charcoal:'על גחלים', grill:'גריל',
+    baked:'אפייה', braised:'בישול איטי', fried:'טיגון', boiled:'בישול',
+    assembled:'הרכבה', mousse:'מוס והרכבה', smokedMarinated:'עישון והשריה',
+    boiledBraised:'בישול ובישול איטי', risotto:'שיטת ריזוטו',
+    sousVideBaked:'סו-ויד ואפייה', saltBaked:'אפייה במלח',
+    saganaki:'בישול ברוטב', marinatedGlazed:'השריה וזיגוג',
+    braisedBaked:'בישול איטי ואפייה', blended:'ערבוב ללא חימום',
+    meringue:'הכנת מרנג', soup:'בישול מרק', pastry:'קונדיטוריה',
+    confirm:'יש לוודא מול המטבח'
+  }
+};
+
+const KITCHEN_INGREDIENTS = {
+  'Tuna & Avocado': {
+    ru:'авокадо, тунец, сальса из лука и печёного перца, оливковое масло, томатная вода, кинза, шнитт-лук, чёрный хлеб',
+    en:'avocado, tuna, onion and roasted pepper salsa, olive oil, tomato water, coriander, chives, black bread'
+  },
+  'Feta Cloud': {
+    ru:'овечья и коровья фета, сливки, оливки Kalamata, чеснок, миндаль, орегано, вяленые томаты, мята',
+    en:'sheep and cow feta, cream, Kalamata olives, garlic, almonds, oregano, sun-dried tomatoes, mint'
+  },
+  'Smoked Eggplant': {
+    ru:'баклажан, чесночное масло, тахини, йогурт, зира, кориандр, мухаммара, грецкий орех, гремолата, харисса, копчёная соль',
+    en:'eggplant, garlic oil, tahini, yogurt, cumin, coriander, muhammara, walnut, gremolata, harissa, smoked salt'
+  },
+  'Roasted Peppers & Anchovies': {
+    ru:'перцы Florina, анчоусы, каперсы, соус тоннато, горчица, йогурт, зелёное масло, шнитт-лук',
+    en:'Florina peppers, anchovies, capers, tonnato sauce, mustard, yogurt, herb oil, chives'
+  },
+  'Sea Bass Ceviche': {
+    ru:'сибас, цитрусовая основа, чили, кориандр',
+    en:'sea bass, citrus base, chilli, coriander'
+  },
+  'Crudo Trio': {
+    ru:'лангустин, жёлтый тунец, gambero rosso, гуакамоле, лайм, оливковое масло, соль',
+    en:'langoustine, yellowfin tuna, gambero rosso, guacamole, lime, olive oil, salt'
+  },
+  'Tuna Tartare': {
+    ru:'тунец, авокадо, малина, шнитт-лук, манго, маракуйя, мёд, понзу, оливковое масло',
+    en:'tuna, avocado, raspberry, chives, mango, passion fruit, honey, ponzu, olive oil'
+  },
+  'Scallop Carpaccio': {
+    ru:'гребешок, маракуйя, мёд, понзу, оливковое масло, чили, шнитт-лук',
+    en:'scallop, passion fruit, honey, ponzu, olive oil, chilli, chives'
+  },
+  'Beef Tartare': {
+    ru:'говяжья вырезка, желток, каперсы, горчица, красный лук, шрирача, оливковое масло, луковый майонез, пармезан, гренки',
+    en:'beef tenderloin, egg yolk, capers, mustard, red onion, sriracha, olive oil, onion mayonnaise, parmesan, croutons'
+  },
+  'Garden Greens': {
+    ru:'беби-шпинат, ромэн, зелёное яблоко, виноград, авокадо, кедровый орех, масло лесного ореха, юзу, лимон, мёд',
+    en:'baby spinach, romaine, green apple, grapes, avocado, pine nuts, hazelnut oil, yuzu, lemon, honey'
+  },
+  'Burrata Salad': {
+    ru:'буррата, томаты, базиликовый песто, оливковое масло, бальзамик, чёрная соль, базилик',
+    en:'burrata, tomatoes, basil pesto, olive oil, balsamic, black salt, basil'
+  },
+  'Tabbouleh': {
+    ru:'булгур, вяленая слива, петрушка, мята, кинза, томатная паста, йогурт, зелёное масло, копчёная паприка, чеснок',
+    en:'bulgur, dried plum, parsley, mint, coriander, tomato paste, yogurt, herb oil, smoked paprika, garlic'
+  },
+  'Mediterranean Village Salad': {
+    ru:'томаты, огурцы, оливки Kalamata, фета, красный лук, оливковое масло, орегано, томатная вода, бальзамик',
+    en:'tomatoes, cucumbers, Kalamata olives, feta, red onion, olive oil, oregano, tomato water, balsamic'
+  },
+  'Gnocchi with Beef Short Rib': {
+    ru:'картофельные ньокки, говяжье ребро, демиглас, красное вино, соевый соус, шнитт-лук',
+    en:'potato gnocchi, beef short rib, demi-glace, red wine, soy sauce, chives'
+  },
+  'Spaghetti Cacio e Pepe & Truffle': {
+    ru:'спагетти, Pecorino Romano, сливочное масло, чёрный перец, трюфельное масло, свежий трюфель',
+    en:'spaghetti, Pecorino Romano, butter, black pepper, truffle oil, fresh truffle'
+  },
+  'Tomato Fettuccine & Burrata': {
+    ru:'феттучине, томаты pelati, лук, базилик, буррата, томаты черри, оливковое масло, трюфельная соль',
+    en:'fettuccine, pelati tomatoes, onion, basil, burrata, cherry tomatoes, olive oil, truffle salt'
+  },
+  'Squid Ink Linguini': {
+    ru:'лингвини, чернила каракатицы, кальмар, креветка, vongole, дорадо, фенхель, порей, чеснок, чили, имбирь, шафран, узо, белое вино, цитрусы, томат, рыбный бульон',
+    en:'linguini, cuttlefish ink, squid, shrimp, vongole, sea bream, fennel, leek, garlic, chilli, ginger, saffron, ouzo, white wine, citrus, tomato, fish stock'
+  },
+  'Mushroom Risotto': {
+    ru:'рис арборио, лук, чеснок, белое вино, сливочное масло, пармезан, трюфельное масло, грибы эринги, шнитт-лук',
+    en:'arborio rice, onion, garlic, white wine, butter, parmesan, truffle oil, eryngii mushrooms, chives'
+  },
+  'Whole Sea Bream': {
+    ru:'дорадо, лимонный beurre blanc, рыбный бульон, сливочное масло, петрушка, лук, кинза, укроп, мята, тархун, цитрусовая цедра, оливковое масло',
+    en:'sea bream, lemon beurre blanc, fish stock, butter, parsley, onion, coriander, dill, mint, tarragon, citrus zest, olive oil'
+  },
+  'Salmon': {
+    ru:'лосось, понзу, апельсин, брокколини, фенхель, перец, порей, чеснок, чили, имбирь, шафран, белое вино, томат, рыбный бульон',
+    en:'salmon, ponzu, orange, broccolini, fennel, pepper, leek, garlic, chilli, ginger, saffron, white wine, tomato, fish stock'
+  },
+  'Salt-Crusted Sea Bass': {
+    ru:'сибас, соль, цедра лимона, тимьян',
+    en:'sea bass, salt, lemon zest, thyme'
+  },
+  'Charcoal Seafood Grill': {
+    ru:'креветка, кальмар, гребешок, осьминог, гремолата, брокколини, ферментированный кумкват, мухаммара, сладкий чили, соевый соус',
+    en:'shrimp, squid, scallop, octopus, gremolata, broccolini, fermented kumquat, muhammara, sweet chilli, soy sauce'
+  },
+  'Saganaki Shrimp': {
+    ru:'креветки, лук, чеснок, томаты pelati, фета, оливковое масло, зелень, пита',
+    en:'shrimp, onion, garlic, pelati tomatoes, feta, olive oil, greens, pita'
+  },
+  'Mediterranean Octopus': {
+    ru:'осьминог, томатный соус, сладкий чили, томаты черри, оливки, песто, кинза, беби-картофель',
+    en:'octopus, tomato sauce, sweet chilli, cherry tomatoes, olives, pesto, coriander, baby potatoes'
+  },
+  'Coal-Grilled Chicken': {
+    ru:'куриные бёдра, сухая аджика, специи, беби-картофель, кукуруза, кетчуп, кинза, лук, петрушка, горчица',
+    en:'chicken thighs, dry adjika, spices, baby potatoes, corn, ketchup, coriander, onion, parsley, mustard'
+  },
+  'Coal-Grilled Veal': {
+    ru:'телячья вырезка, сухая аджика, специи, беби-картофель, кукуруза, кетчуп, кинза, лук, петрушка, горчица',
+    en:'veal tenderloin, dry adjika, spices, baby potatoes, corn, ketchup, coriander, onion, parsley, mustard'
+  },
+  'Lamb Kebab': {
+    ru:'баранина, чили, кинза, петрушка, кетчуп, лук, горчица',
+    en:'lamb, chilli, coriander, parsley, ketchup, onion, mustard'
+  },
+  'Baby Chicken': {
+    ru:'цыплёнок, сухая аджика, мёд, лимон, лайм, понзу, куриный бульон, перцы, чеснок, тимьян',
+    en:'baby chicken, dry adjika, honey, lemon, lime, ponzu, chicken stock, peppers, garlic, thyme'
+  },
+  'Tournedos Rossini': {
+    ru:'говяжья вырезка, картофельное пюре, сливки, сливочное масло, трюфельное масло, фуа-гра, демиглас, грибы эринги, свежий трюфель',
+    en:'beef tenderloin, potato purée, cream, butter, truffle oil, foie gras, demi-glace, eryngii mushrooms, fresh truffle'
+  },
+  'Rack of Lamb': {
+    ru:'каре ягнёнка, кориандр, аджика, соевый соус, кукуруза, картофель, соус барбекю',
+    en:'rack of lamb, coriander, adjika, soy sauce, corn, potatoes, barbecue sauce'
+  },
+  "Chef's Moussaka": {
+    ru:'баклажан, болгарский перец, томаты, лук, куриный бульон, чеснок, бешамель, голяшка ягнёнка, моцарелла',
+    en:'eggplant, bell pepper, tomatoes, onion, chicken stock, garlic, béchamel, lamb shank, mozzarella'
+  },
+  'Flank Steak': {
+    ru:'говяжий flank, перцы, говяжий бульон, демиглас, томат, сливочное масло, мука, чили-масло',
+    en:'beef flank, peppers, beef stock, demi-glace, tomato, butter, flour, chilli oil'
+  },
+  'Ribeye': {
+    ru:'рибай, картофель, кукуруза, запечённый чеснок, домашний соус барбекю',
+    en:'ribeye, potatoes, corn, roasted garlic, house barbecue sauce'
+  },
+  'Braised Lamb Shank': {
+    ru:'голяшка ягнёнка, нут, томатный соус, мята, томаты черри, беби-картофель, лук, сельдерей, морковь, тимьян, розмарин, демиглас, красное вино',
+    en:'lamb shank, chickpeas, tomato sauce, mint, cherry tomatoes, baby potatoes, onion, celery, carrot, thyme, rosemary, demi-glace, red wine'
+  },
+  'Gazpacho': {
+    ru:'томаты pelati, огурец, перец, лимонный сок, оливковое масло, овощная сальса, вяленые томаты, буррата, трюфельная соль, базилик',
+    en:'pelati tomatoes, cucumber, pepper, lemon juice, olive oil, vegetable salsa, sun-dried tomatoes, burrata, truffle salt, basil'
+  },
+  'Bouillabaisse': {
+    ru:'сибас, vongole, креветка, кальмар, осьминог, гребешок, фенхель, порей, чеснок, чили, имбирь, шафран, узо, белое вино, цитрусы, томат, рыбный бульон, гренки',
+    en:'sea bass, vongole, shrimp, squid, octopus, scallop, fennel, leek, garlic, chilli, ginger, saffron, ouzo, white wine, citrus, tomato, fish stock, croutons'
+  },
+  'Lemon Orzo Soup': {
+    ru:'куриный бульон, лимонная цедра, паста орзо, куриное бедро',
+    en:'chicken stock, lemon zest, orzo pasta, chicken thigh'
+  },
+  'Broccolini': {
+    ru:'брокколини, сыр гравьера, масло, соевый соус, имбирь, чеснок, оливковое масло, зелёное масло',
+    en:'broccolini, graviera cheese, oil, soy sauce, ginger, garlic, olive oil, herb oil'
+  },
+  'Crispy Sweet Potato': {
+    ru:'батат, сыр гравьера, апельсиновый айоли, майонез, апельсин, шрирача',
+    en:'sweet potato, graviera cheese, orange aioli, mayonnaise, orange, sriracha'
+  },
+  'Coal-Roasted Potatoes': {
+    ru:'молодой картофель, масло, майонез, йогурт, лимон, горчица, укроп, шнитт-лук, чеснок',
+    en:'new potatoes, oil, mayonnaise, yogurt, lemon, mustard, dill, chives, garlic'
+  },
+  'Grilled Vegetables': {
+    ru:'красный лук, перец, цукини, томаты черри, специи, сухая аджика, оливковое масло, шнитт-лук',
+    en:'red onion, pepper, zucchini, cherry tomatoes, spices, dry adjika, olive oil, chives'
+  },
+  'Grilled Corn': {
+    ru:'кукуруза',
+    en:'corn'
+  },
+  'Dip Platter': {
+    ru:'лабне, овечий йогурт, сметана, оливки, чеснок, вяленые томаты, баклажан, красный лук, шпинат, петрушка, сладкий перец, грецкий орех, хумус, тахини, огурец, майонез, мята, лимон',
+    en:'labneh, sheep yogurt, sour cream, olives, garlic, sun-dried tomatoes, eggplant, red onion, spinach, parsley, sweet pepper, walnut, hummus, tahini, cucumber, mayonnaise, mint, lemon'
+  },
+  'Pavlova': {
+    ru:'безе, клубничный соус, свежая клубника, ванильный заварной крем, дегидрированная малина',
+    en:'meringue, strawberry sauce, fresh strawberries, vanilla custard, dehydrated raspberry'
+  },
+  'Azura Cheesecake': {
+    ru:'фисташковая основа, вафля, Philadelphia, сливки, желатин, ваниль, клубничный соус, малина, фисташка',
+    en:'pistachio base, wafer, Philadelphia, cream, gelatin, vanilla, strawberry sauce, raspberry, pistachio'
+  },
+  'Tiramisu Crème Brûlée': {
+    ru:'савоярди, кофе, Baileys или ром, желток, сливки, ваниль, тростниковый сахар',
+    en:'savoiardi, coffee, Baileys or rum, egg yolk, cream, vanilla, cane sugar'
+  },
+  'Orange & Lemongrass': {
+    ru:'яйца, мука, сахар, апельсиновый сироп, взбитые сливки, гель из лемонграсса',
+    en:'eggs, flour, sugar, orange syrup, whipped cream, lemongrass gel'
+  },
+  'Mini Cannoli Selection': {
+    ru:'тесто канноли, рикотта, сливки, шоколад, апельсин, фисташка',
+    en:'cannoli pastry, ricotta, cream, chocolate, orange, pistachio'
+  },
+  'Chocolate Tart': {
+    ru:'шоколадное песочное тесто, какао-глазурь, мусс из тёмного шоколада, сливки',
+    en:'chocolate shortcrust pastry, cocoa glaze, dark chocolate mousse, cream'
+  }
+};
+
+const KITCHEN_METHODS = {
+  'Tuna & Avocado':'assembled',
+  'Feta Cloud':'mousse',
+  'Smoked Eggplant':'charcoal',
+  'Roasted Peppers & Anchovies':'smokedMarinated',
+  'Sea Bass Ceviche':'marinated',
+  'Crudo Trio':'raw',
+  'Tuna Tartare':'raw',
+  'Scallop Carpaccio':'raw',
+  'Beef Tartare':'raw',
+  'Garden Greens':'assembled',
+  'Burrata Salad':'assembled',
+  'Tabbouleh':'assembled',
+  'Mediterranean Village Salad':'assembled',
+  'Gnocchi with Beef Short Rib':'boiledBraised',
+  'Spaghetti Cacio e Pepe & Truffle':'boiled',
+  'Tomato Fettuccine & Burrata':'boiled',
+  'Squid Ink Linguini':'boiled',
+  'Mushroom Risotto':'risotto',
+  'Whole Sea Bream':'grill',
+  'Salmon':'sousVideBaked',
+  'Salt-Crusted Sea Bass':'saltBaked',
+  'Charcoal Seafood Grill':'charcoal',
+  'Saganaki Shrimp':'saganaki',
+  'Mediterranean Octopus':'sousVide',
+  'Coal-Grilled Chicken':'charcoal',
+  'Coal-Grilled Veal':'charcoal',
+  'Lamb Kebab':'grill',
+  'Baby Chicken':'marinatedGlazed',
+  'Tournedos Rossini':'fried',
+  'Rack of Lamb':'grill',
+  "Chef's Moussaka":'braisedBaked',
+  'Flank Steak':'grill',
+  'Ribeye':'grill',
+  'Braised Lamb Shank':'braised',
+  'Gazpacho':'blended',
+  'Bouillabaisse':'soup',
+  'Lemon Orzo Soup':'soup',
+  'Broccolini':'grill',
+  'Crispy Sweet Potato':'fried',
+  'Coal-Roasted Potatoes':'confitGrill',
+  'Grilled Vegetables':'grill',
+  'Grilled Corn':'grill',
+  'Dip Platter':'assembled',
+  'Pavlova':'meringue',
+  'Azura Cheesecake':'pastry',
+  'Tiramisu Crème Brûlée':'pastry',
+  'Orange & Lemongrass':'baked',
+  'Mini Cannoli Selection':'pastry',
+  'Chocolate Tart':'pastry'
+};
+
+function kitchenGuideText(key) {
+  const labels = KITCHEN_GUIDE_TEXT[LANG] || KITCHEN_GUIDE_TEXT.ru;
+  return labels[key] || KITCHEN_GUIDE_TEXT.ru[key] || key;
+}
+
+function kitchenServingKey(item) {
+  const category = String(item && item.cat || '').toLowerCase();
+  const name = String(item && (item.name_en || item.name) || '').toLowerCase();
+  if (category.includes('сырые') || category.includes('салат') || name.includes('gazpacho')) return 'chilled';
+  if (category.includes('паста') || category.includes('моря') || category.includes('мясо') || category.includes('суп') || category.includes('гарнир')) return 'hot';
+  if (category.includes('десерт')) return 'dessert';
+  return 'starter';
+}
+
+function kitchenMethodKey(item) {
+  return KITCHEN_METHODS[item && item.name_en] || 'confirm';
+}
+
+function renderKitchenDescription(description) {
+  if (!description) return '';
+  return `<section class="dish-card__description-block">
+    <h3 class="dish-card__description-label">${kitchenGuideText('description')}</h3>
+    <p class="dish-card__description">${description}</p>
+  </section>`;
+}
+
+function renderKitchenGuide(item) {
+  const serving = kitchenGuideText(kitchenServingKey(item));
+  const method = kitchenGuideText(kitchenMethodKey(item));
+  return `<dl class="dish-card__facts" aria-label="${kitchenGuideText('serving')}">
+    <div class="dish-card__fact">
+      <dt>${kitchenGuideText('serving')}</dt>
+      <dd>${serving}</dd>
+    </div>
+    <div class="dish-card__fact">
+      <dt>${kitchenGuideText('method')}</dt>
+      <dd>${method}</dd>
+    </div>
+  </dl>`;
+}
+
+const KITCHEN_INGREDIENT_ICON_RULES = [
+  { pattern:/авокад|avocado|אבוקדו/i, icon:'🥑' },
+  { pattern:/гуакамол|guacamole/i, icon:'🥑' },
+  { pattern:/батат|sweet potato/i, icon:'🍠' },
+  { pattern:/картоф|potato/i, icon:'🥔' },
+  { pattern:/баклажан|eggplant/i, icon:'🍆' },
+  { pattern:/томат|помидор|tomato/i, icon:'🍅' },
+  { pattern:/огур|cucumber/i, icon:'🥒' },
+  { pattern:/цукини|zucchini/i, icon:'🥒' },
+  { pattern:/морков|carrot/i, icon:'🥕' },
+  { pattern:/броккол|broccol/i, icon:'🥦' },
+  { pattern:/кукуруз|corn/i, icon:'🌽' },
+  { pattern:/перец|перц|чили|харисс|аджик|паприк|шрирач|pepper|chilli|harissa|adjika|paprika|sriracha/i, icon:'🌶️' },
+  { pattern:/чеснок|garlic/i, icon:'🧄' },
+  { pattern:/лук|onion|leek|порей/i, icon:'🧅' },
+  { pattern:/гриб|трюфел|mushroom|truffle/i, icon:'🍄' },
+  { pattern:/олив|olive/i, icon:'🟢' },
+  { pattern:/лимон|лемонграс|лайм|цитрус|юзу|lemongrass|lemon|lime|citrus|yuzu/i, icon:'🍋' },
+  { pattern:/апельсин|orange|кумкват|kumquat/i, icon:'🍊' },
+  { pattern:/манго|mango/i, icon:'🥭' },
+  { pattern:/маракуй|passion fruit/i, icon:'🥭' },
+  { pattern:/яблок|apple/i, icon:'🍏' },
+  { pattern:/клубник|малин|виноград|вяленая слива|strawber|raspber|grape|plum/i, icon:'🍓' },
+  { pattern:/мёд|мед|honey/i, icon:'🍯' },
+  { pattern:/тун|сибас|лосос|анчоус|дорад|рыб|sea bass|salmon|anchov|tuna|fish|sea bream/i, icon:'🐟' },
+  { pattern:/кревет|лангустин|gambero|shrimp|prawn|langoustine/i, icon:'🦐' },
+  { pattern:/кальмар|squid/i, icon:'🦑' },
+  { pattern:/осьминог|octopus/i, icon:'🐙' },
+  { pattern:/гребеш|vongole|scallop|mollusc/i, icon:'🦪' },
+  { pattern:/говяж|теляч|рибай|flank|стейк|beef|veal|ribeye|steak/i, icon:'🥩' },
+  { pattern:/баран|ягн|lamb/i, icon:'🍖' },
+  { pattern:/кур|цыпл|chicken/i, icon:'🍗' },
+  { pattern:/фета|буррат|сыр|пармез|Pecorino|моцарел|рикотт|Philadelphia|graviera|cheese|parmesan|mozzarella|ricotta|burrata|feta/i, icon:'🧀' },
+  { pattern:/сливк|молок|йогурт|сметан|масло слив|бешамел|лабне|cream|milk|yogurt|yoghurt|butter|béchamel|custard|labneh/i, icon:'🥛' },
+  { pattern:/яйц|желток|майонез|айоли|egg|yolk|mayonnaise|aioli/i, icon:'🥚' },
+  { pattern:/миндал|орех|фисташ|арахис|тахини|зира|almond|walnut|hazelnut|pistach|peanut|tahini|pine nut|cumin/i, icon:'🥜' },
+  { pattern:/паста|спагет|феттуч|лингвин|орзо|ньокк|risotto|рис |arborio|pasta|spaghetti|fettuccine|linguini|orzo|gnocchi/i, icon:'🍝' },
+  { pattern:/хлеб|гренк|пит|булгур|мук|вафл|тесто|савоярди|bread|crouton|pita|bulgur|flour|wafer|pastry|savoiardi/i, icon:'🍞' },
+  { pattern:/шоколад|какао|chocolate|cocoa/i, icon:'🍫' },
+  { pattern:/кофе|coffee/i, icon:'☕' },
+  { pattern:/вино|узо|ром|Baileys|wine|ouzo|rum/i, icon:'🥂' },
+  { pattern:/петруш|кинз|кориандр|мят|базилик|орегано|тимьян|розмарин|укроп|тархун|шнитт|зелень|шпинат|ромэн|гремолат|фенхел|сельдер|gremolata|parsley|coriander|mint|basil|oregano|thyme|rosemary|dill|tarragon|chives|greens|spinach|romaine|herb|fennel|celery/i, icon:'🌿' },
+  { pattern:/соль|salt/i, icon:'🧂' },
+  { pattern:/соус|сальс|песто|понзу|демиглас|бульон|вода|глазур|сироп|мухаммар|хумус|кетчуп|горчиц|бальзамик|sauce|salsa|pesto|ponzu|demi-glace|stock|water|glaze|syrup|muhammara|hummus|ketchup|mustard|balsamic/i, icon:'🥣' },
+  { pattern:/масло|oil/i, icon:'💧' },
+  { pattern:/каперс|capers/i, icon:'🌿' },
+  { pattern:/чернил.*каракатиц|cuttlefish ink/i, icon:'🦑' },
+  { pattern:/имбир|ginger/i, icon:'🌱' },
+  { pattern:/шафран|saffron|специ|spices/i, icon:'✺' },
+  { pattern:/фуа-гра|foie gras/i, icon:'🍗' },
+  { pattern:/нут|chickpeas/i, icon:'🌰' },
+  { pattern:/безе|meringue|желатин|gelatin|ванил|vanilla/i, icon:'🍮' },
+  { pattern:/сахар|карамел|sugar|caramel/i, icon:'🍬' },
+];
+
+// Canonical culinary topics prevent long dish-description fragments from
+// producing unrelated Wikipedia search results. The English ingredient list
+// is the stable semantic key shared by all three interface languages.
+const KITCHEN_WIKIPEDIA_RULES = [
+  { pattern:/^coriander$/i, topic:{ru:'Кинза',en:'Cilantro',he:'כוסברה'}, page:{ru:'Кориандр#Применение_в_кулинарии',en:'Coriander#Leaves',he:'כוסברה#עלים_ושורשים'} },
+  { pattern:/baileys/i, topic:{ru:'Baileys',en:'Baileys Irish Cream',he:'בייליס אייריש קרים'} },
+  { pattern:/barbecue sauce/i, topic:{ru:'Соус барбекю',en:'Barbecue sauce',he:'רוטב ברביקיו'} },
+  { pattern:/tonnato sauce/i, topic:{ru:'Соус тоннато',en:'Vitello tonnato',he:'ויטלו טונאטו'} },
+  { pattern:/lemon beurre blanc/i, topic:{ru:'Бёр блан',en:'Beurre blanc',he:'בר בלאן'} },
+  { pattern:/demi-glace/i, topic:{ru:'Демиглас',en:'Demi-glace',he:'דמי גלאס'} },
+  { pattern:/soy sauce/i, topic:{ru:'Соевый соус',en:'Soy sauce',he:'רוטב סויה'} },
+  { pattern:/balsamic/i, topic:{ru:'Бальзамический уксус',en:'Balsamic vinegar',he:'חומץ בלסמי'} },
+  { pattern:/ponzu/i, topic:{ru:'Понзу',en:'Ponzu',he:'פונזו'} },
+  { pattern:/sriracha/i, topic:{ru:'Шрирача',en:'Sriracha',he:'סריראצ׳ה'} },
+  { pattern:/harissa/i, topic:{ru:'Харисса',en:'Harissa',he:'חריסה'} },
+  { pattern:/adjika/i, topic:{ru:'Аджика',en:'Ajika',he:'אדג׳יקה'} },
+  { pattern:/muhammara/i, topic:{ru:'Мухаммара',en:'Muhammara',he:'מוחמרה'} },
+  { pattern:/guacamole/i, topic:{ru:'Гуакамоле',en:'Guacamole',he:'גוואקמולה'} },
+  { pattern:/hummus/i, topic:{ru:'Хумус',en:'Hummus',he:'חומוס'} },
+  { pattern:/tahini/i, topic:{ru:'Тахини',en:'Tahini',he:'טחינה'} },
+  { pattern:/pesto/i, topic:{ru:'Песто',en:'Pesto',he:'פסטו'} },
+  { pattern:/aioli/i, topic:{ru:'Айоли',en:'Aioli',he:'איולי'} },
+  { pattern:/mayonnaise/i, topic:{ru:'Майонез',en:'Mayonnaise',he:'מיונז'} },
+  { pattern:/ketchup/i, topic:{ru:'Кетчуп',en:'Ketchup',he:'קטשופ'} },
+  { pattern:/mustard/i, topic:{ru:'Горчица',en:'Mustard',he:'חרדל'} },
+  { pattern:/salsa/i, topic:{ru:'Сальса (соус)',en:'Salsa (food)',he:'רוטב'}, label:{ru:'Сальса',en:'Salsa',he:'סלסה'}, page:{ru:'Сальса (соус)',en:'Salsa (food)'} },
+  { pattern:/tomato water/i, topic:{ru:'Томат',en:'Tomato',he:'עגבנייה'}, label:{ru:'Томатная вода',en:'Tomato water',he:'מי עגבניות'} },
+  { pattern:/tomato paste/i, topic:{ru:'Томатная паста',en:'Tomato paste',he:'רסק עגבניות'} },
+  { pattern:/tomato sauce/i, topic:{ru:'Томатный соус',en:'Tomato sauce',he:'רוטב עגבניות'} },
+  { pattern:/strawberry sauce/i, topic:{ru:'Клубничный соус',en:'Strawberry sauce',he:'רוטב תותים'} },
+  { pattern:/orange syrup/i, topic:{ru:'Апельсиновый сироп',en:'Orange syrup',he:'סירופ תפוזים'} },
+  { pattern:/cocoa glaze/i, topic:{ru:'Шоколадная глазурь',en:'Chocolate glaze',he:'זיגוג שוקולד'} },
+  { pattern:/citrus base/i, topic:{ru:'Цитрусовые',en:'Citrus',he:'פרי הדר'} },
+  { pattern:/chilli oil/i, topic:{ru:'Масло чили',en:'Chili oil',he:'שמן צ׳ילי'} },
+  { pattern:/truffle oil/i, topic:{ru:'Трюфельное масло',en:'Truffle oil',he:'שמן כמהין'} },
+  { pattern:/hazelnut oil/i, topic:{ru:'Фундучное масло',en:'Hazelnut oil',he:'שמן אגוזי לוז'} },
+  { pattern:/garlic oil/i, topic:{ru:'Чесночное масло',en:'Garlic oil',he:'שמן שום'} },
+  { pattern:/herb oil/i, topic:{ru:'Зелёное масло',en:'Herb oil',he:'שמן עשבים'} },
+  { pattern:/olive oil/i, topic:{ru:'Оливковое масло',en:'Olive oil',he:'שמן זית'} },
+  { pattern:/^oil$/i, topic:{ru:'Растительное масло',en:'Vegetable oil',he:'שמן צמחי'} },
+  { pattern:/truffle salt/i, topic:{ru:'Трюфельная соль',en:'Truffle salt',he:'מלח כמהין'} },
+  { pattern:/smoked salt/i, topic:{ru:'Копчёная соль',en:'Smoked salt',he:'מלח מעושן'} },
+  { pattern:/black salt/i, topic:{ru:'Чёрная соль',en:'Black salt',he:'מלח שחור'} },
+  { pattern:/^salt$/i, topic:{ru:'Поваренная соль',en:'Salt',he:'מלח בישול'} },
+  { pattern:/sheep and cow feta|^feta$/i, topic:{ru:'Фета',en:'Feta',he:'פטה'} },
+  { pattern:/burrata/i, topic:{ru:'Буррата',en:'Burrata',he:'בוראטה'} },
+  { pattern:/pecorino romano/i, topic:{ru:'Пекорино романо',en:'Pecorino Romano',he:'פקורינו רומנו'} },
+  { pattern:/parmesan/i, topic:{ru:'Пармезан',en:'Parmesan',he:'פרמזן'} },
+  { pattern:/mozzarella/i, topic:{ru:'Моцарелла',en:'Mozzarella',he:'מוצרלה'} },
+  { pattern:/ricotta/i, topic:{ru:'Рикотта',en:'Ricotta',he:'ריקוטה'} },
+  { pattern:/philadelphia/i, topic:{ru:'Сливочный сыр',en:'Cream cheese',he:'גבינת שמנת'} },
+  { pattern:/graviera cheese/i, topic:{ru:'Гравьера',en:'Graviera',he:'גרביירה'} },
+  { pattern:/béchamel/i, topic:{ru:'Бешамель',en:'Béchamel sauce',he:'בשמל'} },
+  { pattern:/labneh/i, topic:{ru:'Лабне',en:'Labneh',he:'לבנה'} },
+  { pattern:/sheep yogurt/i, topic:{ru:'Овечий йогурт',en:'Sheep milk yogurt',he:'יוגורט כבשים'} },
+  { pattern:/yogurt/i, topic:{ru:'Йогурт',en:'Yogurt',he:'יוגורט'} },
+  { pattern:/sour cream/i, topic:{ru:'Сметана',en:'Sour cream',he:'שמנת חמוצה'} },
+  { pattern:/whipped cream/i, topic:{ru:'Взбитые сливки',en:'Whipped cream',he:'קצפת'} },
+  { pattern:/vanilla custard/i, topic:{ru:'Заварной крем',en:'Custard',he:'חביצה'} },
+  { pattern:/^cream$/i, topic:{ru:'Сливки',en:'Cream',he:'שמנת'} },
+  { pattern:/^butter$/i, topic:{ru:'Сливочное масло',en:'Butter',he:'חמאה'} },
+  { pattern:/egg yolk/i, topic:{ru:'Яичный желток',en:'Egg yolk',he:'חלמון'} },
+  { pattern:/^eggs$/i, topic:{ru:'Куриное яйцо',en:'Egg as food',he:'ביצה (מזון)'} },
+  { pattern:/foie gras/i, topic:{ru:'Фуа-гра',en:'Foie gras',he:'כבד אווז'} },
+  { pattern:/beef tenderloin/i, topic:{ru:'Говяжья вырезка',en:'Beef tenderloin',he:'פילה בקר'} },
+  { pattern:/beef short rib/i, topic:{ru:'Говяжьи рёбра',en:'Short ribs',he:'צלעות בקר'} },
+  { pattern:/beef flank/i, topic:{ru:'Пашина',en:'Flank steak',he:'פלאנק סטייק'} },
+  { pattern:/ribeye/i, topic:{ru:'Рибай',en:'Rib eye steak',he:'סטייק אנטריקוט'} },
+  { pattern:/veal tenderloin/i, topic:{ru:'Телятина',en:'Veal',he:'בשר עגל'} },
+  { pattern:/rack of lamb/i, topic:{ru:'Каре ягнёнка',en:'Rack of lamb',he:'צלעות טלה'} },
+  { pattern:/lamb shank/i, topic:{ru:'Голяшка ягнёнка',en:'Lamb shank',he:'שוק טלה'} },
+  { pattern:/^lamb$/i, topic:{ru:'Баранина',en:'Lamb and mutton',he:'בשר כבש'} },
+  { pattern:/baby chicken/i, topic:{ru:'Цыплёнок',en:'Chicken as food',he:'עוף (מזון)'} },
+  { pattern:/chicken thigh/i, topic:{ru:'Куриное бедро',en:'Chicken as food',he:'ירך עוף'} },
+  { pattern:/beef stock/i, topic:{ru:'Мясной бульон',en:'Beef stock',he:'ציר בקר'} },
+  { pattern:/chicken stock/i, topic:{ru:'Куриный бульон',en:'Chicken soup',he:'ציר עוף'} },
+  { pattern:/fish stock/i, topic:{ru:'Рыбный бульон',en:'Fish stock',he:'ציר דגים'} },
+  { pattern:/yellowfin tuna/i, topic:{ru:'Желтопёрый тунец',en:'Yellowfin tuna',he:'טונה צהובת-סנפיר'} },
+  { pattern:/^tuna$/i, topic:{ru:'Тунец',en:'Tuna',he:'טונה'} },
+  { pattern:/^salmon$/i, topic:{ru:'Лосось',en:'Salmon',he:'סלמון'} },
+  { pattern:/sea bass/i, topic:{ru:'Лаврак',en:'European seabass',he:'לברק'} },
+  { pattern:/sea bream/i, topic:{ru:'Золотистый спар',en:'Gilt-head bream',he:'דניס'} },
+  { pattern:/anchovies/i, topic:{ru:'Анчоусы',en:'Anchovy',he:'אנשובי'} },
+  { pattern:/langoustine/i, topic:{ru:'Лангустин',en:'Nephrops norvegicus',he:'לנגוסטין'} },
+  { pattern:/gambero rosso/i, topic:{ru:'Красная глубоководная креветка',en:'Aristaeomorpha foliacea',he:'גמברו רוסו'} },
+  { pattern:/^shrimp$/i, topic:{ru:'Креветки',en:'Shrimp',he:'שרימפס'} },
+  { pattern:/^squid$/i, topic:{ru:'Кальмары',en:'Squid',he:'דיונון'} },
+  { pattern:/cuttlefish ink/i, topic:{ru:'Чернила каракатицы',en:'Cephalopod ink',he:'דיו דיונון'} },
+  { pattern:/^octopus$/i, topic:{ru:'Осьминоги',en:'Octopus',he:'תמנון'} },
+  { pattern:/^scallop$/i, topic:{ru:'Морские гребешки',en:'Scallop',he:'צדפה (רכיכה)'} },
+  { pattern:/vongole/i, topic:{ru:'Венериды',en:'Veneridae',he:'צדפות ונוס'} },
+  { pattern:/^avocado$/i, topic:{ru:'Авокадо',en:'Avocado',he:'אבוקדו'} },
+  { pattern:/sweet potato/i, topic:{ru:'Батат',en:'Sweet potato',he:'בטטה'} },
+  { pattern:/potato gnocchi/i, topic:{ru:'Ньокки',en:'Gnocchi',he:'ניוקי'} },
+  { pattern:/potato purée/i, topic:{ru:'Картофельное пюре',en:'Mashed potato',he:'פירה'} },
+  { pattern:/potato/i, topic:{ru:'Картофель',en:'Potato',he:'תפוח אדמה'} },
+  { pattern:/^eggplant$/i, topic:{ru:'Баклажан',en:'Eggplant',he:'חציל'} },
+  { pattern:/pelati tomatoes/i, topic:{ru:'Консервированные томаты',en:'Canned tomato',he:'עגבניות משומרות'} },
+  { pattern:/sun-dried tomatoes/i, topic:{ru:'Вяленые томаты',en:'Sun-dried tomato',he:'עגבניות מיובשות'} },
+  { pattern:/cherry tomatoes/i, topic:{ru:'Томаты черри',en:'Cherry tomato',he:'עגבניית שרי'} },
+  { pattern:/tomato/i, topic:{ru:'Томат',en:'Tomato',he:'עגבנייה'} },
+  { pattern:/florina peppers/i, topic:{ru:'Перец Флорина',en:'Florina pepper',he:'פלפל פלורינה'} },
+  { pattern:/smoked paprika/i, topic:{ru:'Паприка',en:'Paprika',he:'פפריקה'} },
+  { pattern:/sweet chilli|sweet pepper|bell pepper|^peppers?$|^chilli$/i, topic:{ru:'Перец стручковый',en:'Capsicum',he:'פלפל'} },
+  { pattern:/^broccolini$/i, topic:{ru:'Брокколини',en:'Broccolini',he:'ברוקוליני'} },
+  { pattern:/^corn$/i, topic:{ru:'Кукуруза',en:'Maize',he:'תירס'} },
+  { pattern:/^cucumbers?$/i, topic:{ru:'Огурец',en:'Cucumber',he:'מלפפון'} },
+  { pattern:/^zucchini$/i, topic:{ru:'Кабачок',en:'Zucchini',he:'קישוא'} },
+  { pattern:/^carrot$/i, topic:{ru:'Морковь',en:'Carrot',he:'גזר'} },
+  { pattern:/^celery$/i, topic:{ru:'Сельдерей',en:'Celery',he:'סלרי'} },
+  { pattern:/^fennel$/i, topic:{ru:'Фенхель',en:'Fennel',he:'שומר פשוט'} },
+  { pattern:/^leek$/i, topic:{ru:'Лук-порей',en:'Leek',he:'כרישה'} },
+  { pattern:/red onion|^onion$/i, topic:{ru:'Репчатый лук',en:'Onion',he:'בצל הגינה'} },
+  { pattern:/roasted garlic|^garlic$/i, topic:{ru:'Чеснок',en:'Garlic',he:'שום'} },
+  { pattern:/^ginger$/i, topic:{ru:'Имбирь',en:'Ginger',he:'זנגביל'} },
+  { pattern:/^chickpeas$/i, topic:{ru:'Нут',en:'Chickpea',he:'חמצה'} },
+  { pattern:/kalamata olives/i, topic:{ru:'Оливки Каламата',en:'Kalamata olive',he:'זיתי קלמטה'} },
+  { pattern:/^olives$/i, topic:{ru:'Олива европейская',en:'Olive',he:'זית אירופי'} },
+  { pattern:/green apple/i, topic:{ru:'Яблоко',en:'Apple',he:'תפוח'} },
+  { pattern:/^grapes$/i, topic:{ru:'Виноград',en:'Grape',he:'גפן היין'} },
+  { pattern:/^mango$/i, topic:{ru:'Манго',en:'Mango',he:'מנגו'} },
+  { pattern:/passion fruit/i, topic:{ru:'Маракуйя',en:'Passiflora edulis',he:'פסיפלורה'} },
+  { pattern:/fermented kumquat/i, topic:{ru:'Кумкват',en:'Kumquat',he:'קומקוואט'} },
+  { pattern:/^orange$/i, topic:{ru:'Апельсин',en:'Orange (fruit)',he:'תפוז'} },
+  { pattern:/^lemons?$|lemon juice|lemon zest/i, topic:{ru:'Лимон',en:'Lemon',he:'לימון'} },
+  { pattern:/^lime$/i, topic:{ru:'Лайм',en:'Lime (fruit)',he:'ליים'} },
+  { pattern:/^yuzu$/i, topic:{ru:'Юдзу',en:'Yuzu',he:'יוזו'} },
+  { pattern:/^citrus|citrus zest/i, topic:{ru:'Цитрусовые',en:'Citrus',he:'הדרים'} },
+  { pattern:/fresh strawberries/i, topic:{ru:'Клубника',en:'Strawberry',he:'תות שדה'} },
+  { pattern:/raspberry/i, topic:{ru:'Малина',en:'Raspberry',he:'פטל'} },
+  { pattern:/dried plum/i, topic:{ru:'Чернослив',en:'Prune',he:'שזיף מיובש'} },
+  { pattern:/^honey$/i, topic:{ru:'Мёд',en:'Honey',he:'דבש'} },
+  { pattern:/^almonds$/i, topic:{ru:'Миндаль',en:'Almond',he:'שקד מצוי'} },
+  { pattern:/pine nuts/i, topic:{ru:'Кедровый орех',en:'Pine nut',he:'צנובר'} },
+  { pattern:/^walnut$/i, topic:{ru:'Грецкий орех',en:'Walnut',he:'אגוז מלך'} },
+  { pattern:/pistachio/i, topic:{ru:'Фисташка',en:'Pistachio',he:'אלת הבטנה'} },
+  { pattern:/eryngii mushrooms/i, topic:{ru:'Вёшенка степная',en:'Pleurotus eryngii',he:'פטריית מלך היער'} },
+  { pattern:/fresh truffle/i, topic:{ru:'Трюфель',en:'Truffle',he:'כמהין'} },
+  { pattern:/^capers$/i, topic:{ru:'Каперсы',en:'Caper',he:'צלף קוצני'} },
+  { pattern:/^cumin$/i, topic:{ru:'Кумин',en:'Cumin',he:'כמון'} },
+  { pattern:/^saffron$/i, topic:{ru:'Шафран',en:'Saffron',he:'זעפרן'} },
+  { pattern:/black pepper/i, topic:{ru:'Чёрный перец',en:'Black pepper',he:'פלפל שחור'} },
+  { pattern:/^spices$/i, topic:{ru:'Пряности',en:'Spice',he:'תבלין'} },
+  { pattern:/^basil$/i, topic:{ru:'Базилик душистый',en:'Basil',he:'ריחן מצוי'} },
+  { pattern:/^oregano$/i, topic:{ru:'Орегано',en:'Oregano',he:'אורגנו'} },
+  { pattern:/^mint$/i, topic:{ru:'Мята',en:'Mentha',he:'נענע'} },
+  { pattern:/^parsley$/i, topic:{ru:'Петрушка',en:'Parsley',he:'פטרוזיליה'} },
+  { pattern:/^dill$/i, topic:{ru:'Укроп',en:'Dill',he:'שמיר'} },
+  { pattern:/^tarragon$/i, topic:{ru:'Эстрагон',en:'Tarragon',he:'טרגון'} },
+  { pattern:/^thyme$/i, topic:{ru:'Тимьян',en:'Thyme',he:'קורנית'} },
+  { pattern:/^rosemary$/i, topic:{ru:'Розмарин',en:'Rosemary',he:'רוזמרין רפואי'} },
+  { pattern:/^chives$/i, topic:{ru:'Шнитт-лук',en:'Chives',he:'עירית'} },
+  { pattern:/gremolata/i, topic:{ru:'Гремолата',en:'Gremolata',he:'גרמולטה'} },
+  { pattern:/baby spinach|^spinach$/i, topic:{ru:'Шпинат',en:'Spinach',he:'תרד'} },
+  { pattern:/^romaine$/i, topic:{ru:'Салат ромэн',en:'Romaine lettuce',he:'חסה רומית'} },
+  { pattern:/^greens$/i, topic:{ru:'Листовые овощи',en:'Leaf vegetable',he:'ירקות עלים'} },
+  { pattern:/arborio rice/i, topic:{ru:'Рис арборио',en:'Arborio rice',he:'אורז ארבוריו'} },
+  { pattern:/^bulgur$/i, topic:{ru:'Булгур',en:'Bulgur',he:'בורגול'} },
+  { pattern:/^spaghetti$/i, topic:{ru:'Спагетти',en:'Spaghetti',he:'ספגטי'} },
+  { pattern:/^fettuccine$/i, topic:{ru:'Феттучине',en:'Fettuccine',he:'פטוצ׳יני'} },
+  { pattern:/^linguini$/i, topic:{ru:'Лингвине',en:'Linguine',he:'לינגווינה'} },
+  { pattern:/orzo pasta/i, topic:{ru:'Орзо',en:'Orzo',he:'אורזו'} },
+  { pattern:/black bread/i, topic:{ru:'Ржаной хлеб',en:'Rye bread',he:'לחם שיפון'} },
+  { pattern:/^pita$/i, topic:{ru:'Пита',en:'Pita',he:'פיתה'} },
+  { pattern:/^croutons$/i, topic:{ru:'Гренки',en:'Crouton',he:'קרוטונים'} },
+  { pattern:/savoiardi/i, topic:{ru:'Савоярди',en:'Ladyfinger (biscuit)',he:'בישקוטים'} },
+  { pattern:/cannoli pastry/i, topic:{ru:'Канноли',en:'Cannoli',he:'קנולי'} },
+  { pattern:/chocolate shortcrust pastry/i, topic:{ru:'Песочное тесто',en:'Shortcrust pastry',he:'בצק פריך'} },
+  { pattern:/^flour$/i, topic:{ru:'Мука',en:'Flour',he:'קמח'} },
+  { pattern:/^wafer$/i, topic:{ru:'Вафля',en:'Wafer',he:'ופל'} },
+  { pattern:/dark chocolate mousse/i, topic:{ru:'Шоколадный мусс',en:'Chocolate mousse',he:'מוס שוקולד'} },
+  { pattern:/^chocolate$/i, topic:{ru:'Шоколад',en:'Chocolate',he:'שוקולד'} },
+  { pattern:/^coffee$/i, topic:{ru:'Кофе',en:'Coffee',he:'קפה'} },
+  { pattern:/^meringue$/i, topic:{ru:'Безе',en:'Meringue',he:'מרנג'} },
+  { pattern:/^gelatin$/i, topic:{ru:'Желатин',en:'Gelatin',he:'ג׳לטין'} },
+  { pattern:/^vanilla$/i, topic:{ru:'Ваниль',en:'Vanilla',he:'וניל'} },
+  { pattern:/cane sugar/i, topic:{ru:'Тростниковый сахар',en:'Brown sugar',he:'סוכר חום'} },
+  { pattern:/^sugar$/i, topic:{ru:'Сахар',en:'Sugar',he:'סוכר'} },
+  { pattern:/lemongrass gel/i, topic:{ru:'Лемонграсс',en:'Cymbopogon',he:'עשב לימון'} },
+  { pattern:/^ouzo$/i, topic:{ru:'Узо',en:'Ouzo',he:'אוזו'} },
+  { pattern:/red wine/i, topic:{ru:'Красное вино',en:'Red wine',he:'יין אדום'} },
+  { pattern:/white wine/i, topic:{ru:'Белое вино',en:'White wine',he:'יין לבן'} },
+];
+
+function kitchenIngredientIcon(ingredient) {
+  const match = KITCHEN_INGREDIENT_ICON_RULES.find(rule => rule.pattern.test(ingredient));
+  return match ? match.icon : '◆';
+}
+
+function kitchenWikipediaRule(referenceIngredient) {
+  return KITCHEN_WIKIPEDIA_RULES.find(rule => rule.pattern.test(String(referenceIngredient || ''))) || null;
+}
+
+function kitchenWikipediaTopic(referenceIngredient, language = LANG) {
+  const rule = kitchenWikipediaRule(referenceIngredient);
+  return (rule && rule.topic && (rule.topic[language] || rule.topic.en)) || String(referenceIngredient || '');
+}
+
+function kitchenWikipediaDisplayName(referenceIngredient, language = LANG) {
+  const rule = kitchenWikipediaRule(referenceIngredient);
+  if (rule && rule.label) return rule.label[language] || rule.label.en || kitchenWikipediaTopic(referenceIngredient, language);
+  return kitchenWikipediaTopic(referenceIngredient, language);
+}
+
+function kitchenWikipediaArticleUrl(language, page) {
+  const [title, fragment] = String(page || '').split('#');
+  const path = encodeURIComponent(title.trim().replace(/\s+/g, '_'));
+  const hash = fragment ? `#${encodeURIComponent(fragment.trim().replace(/\s+/g, '_'))}` : '';
+  return `https://${language}.wikipedia.org/wiki/${path}${hash}`;
+}
+
+function kitchenWikipediaUrl(ingredient, referenceIngredient = ingredient) {
+  const wikiLanguage = LANG === 'he' ? 'he' : (LANG === 'en' ? 'en' : 'ru');
+  const rule = kitchenWikipediaRule(referenceIngredient);
+  if (rule && rule.page && rule.page[wikiLanguage]) {
+    return kitchenWikipediaArticleUrl(wikiLanguage, rule.page[wikiLanguage]);
+  }
+  const query = kitchenWikipediaTopic(referenceIngredient, wikiLanguage) || ingredient;
+  return `https://${wikiLanguage}.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(query)}`;
+}
+
+function kitchenWikipediaLabel(ingredient) {
+  if (LANG === 'he') return `פתיחת ${ingredient} בוויקיפדיה העברית`;
+  if (LANG === 'en') return `Open ${ingredient} in English Wikipedia`;
+  return `Открыть «${ingredient}» в русской Википедии`;
+}
+
+function kitchenIngredientList(value) {
+  return String(value || '')
+    .split(/\s*[,;]\s*/)
+    .map(ingredient => ingredient.trim())
+    .filter(Boolean);
+}
+
+function renderKitchenIngredients(item) {
+  const ingredients = KITCHEN_INGREDIENTS[item && item.name_en] || {};
+  const referenceItems = kitchenIngredientList(ingredients.en || ingredients.ru || itemDesc(item));
+  const localizedItems = LANG === 'he'
+    ? referenceItems.map(reference => kitchenWikipediaDisplayName(reference, 'he'))
+    : kitchenIngredientList(ingredients[LANG] || ingredients.ru || itemDesc(item));
+  const ingredientMarkup = localizedItems.map((ingredient, index) => {
+    const referenceIngredient = referenceItems[index] || ingredient;
+    return `<li class="dish-card__ingredient">
+      <a class="dish-card__ingredient-link" href="${menuSafeHtml(kitchenWikipediaUrl(ingredient, referenceIngredient))}" aria-label="${menuSafeHtml(kitchenWikipediaLabel(ingredient))}" title="${menuSafeHtml(kitchenWikipediaLabel(ingredient))}">
+        <span class="dish-card__ingredient-icon" aria-hidden="true">${kitchenIngredientIcon(`${ingredient} ${referenceIngredient}`)}</span>
+        <span>${menuSafeHtml(ingredient)}</span>
+      </a>
+    </li>`;
+  }).join('');
+  return `<section class="dish-card__ingredients">
+    <h3 class="dish-card__ingredients-label">${kitchenGuideText('ingredients')}</h3>
+    <ul class="dish-card__ingredients-list">${ingredientMarkup}</ul>
+  </section>`;
 }
 function translateAllergensHe(value) {
   if (!value) return '';
@@ -2758,7 +4929,7 @@ const HE_ITEM_TEXT = {
   'Mediterranean Octopus': { name:'תמנון ים־תיכוני', desc:'תמנון בבישול סו־ויד עם רוטב עגבניות, צ׳ילי מתוק, עגבניות שרי, זיתים, פסטו, כוסברה ותפוחי אדמה קטנים.' },
   'Coal-Grilled Chicken': { name:'עוף על גחלים', desc:'פרגיות במרינדת אדג׳יקה יבשה ותבלינים. מוגשות עם תפוחי אדמה קטנים, תירס ורוטב שישליק על בסיס קטשופ, כוסברה, בצל, פטרוזיליה וחרדל.' },
   'Coal-Grilled Veal': { name:'עגל על גחלים', desc:'פילה עגל במרינדת אדג׳יקה יבשה ותבלינים. מוגש עם תפוחי אדמה קטנים, תירס ורוטב שישליק על בסיס קטשופ, כוסברה, בצל, פטרוזיליה וחרדל.' },
-  'Lamb Brochettes': { name:'שיפודי טלה', desc:'קבב טלה עם צ׳ילי, כוסברה ופטרוזיליה. מוגש עם רוטב שישליק על בסיס קטשופ, כוסברה, בצל, פטרוזיליה וחרדל.' },
+  'Lamb Kebab': { name:'קבב טלה', desc:'קבב טלה עם צ׳ילי, כוסברה ופטרוזיליה. מוגש עם רוטב שישליק על בסיס קטשופ, כוסברה, בצל, פטרוזיליה וחרדל.' },
   'Baby Chicken': { name:'עוף צעיר', desc:'עוף צעיר במרינדת אדג׳יקה יבשה, בזיגוג דבש, לימון, ליים ופונזו. מוגש עם רוטב על בסיס ציר עוף, אדג׳יקה, תערובת פלפלים, שום, טימין, גרידת לימון ומיץ לימון טרי.' },
   'Tournedos Rossini': { name:'טורנדו רוסיני', desc:'פילה בקר Creekstone: כ־220 גרם לפני צלייה וכ־180 גרם לאחר הכנה. מוגש עם פירה שמנת, חמאה ושמן כמהין, כבד אווז, דמי־גלס עם פטריות ארינג׳י וכמהין טרייה.' },
   'Rack of Lamb': { name:'צלעות טלה', desc:'ראק טלה צעיר מניו זילנד. המרינדה עשויה כוסברה, אדג׳יקה וסויה. המנה כוללת 4 צלעות ומוגשת עם תירס, תפוחי אדמה ורוטב BBQ הבית.' },
@@ -2793,7 +4964,7 @@ const HE_ITEM_TEXT = {
   'Bellini': { name:'בליני', desc:'מחית אפרסק, פרוסקו וסירופ סוכר.' },
   'Mimosa': { name:'מימוזה', desc:'מחית מנדרינה, פרוסקו וקמפרי.' },
   'French 75': { name:'פרנץ׳ 75', desc:'ג׳ין, מיקס סאוור, סירופ סוכר ופרוסקו.' },
-  'Negroni': { name:'נגרוני', desc:'ג׳ין, קמפרי ומיקס הוורמוט של Azura.' },
+  'Negroni': { name:'נגרוני', desc:'קוקטייל ג׳ין קלאסי, מר וחזק, עם פרופיל עשבוני והדרי עשיר.' },
   'Amaretto Sour': { name:'אמרטו סאוור', desc:'בורבון, אמרטו, ליקר משמש, סירופ סוכר, מיקס סאוור וקצף.' },
   'Basil Smash': { name:'בזיל סמאש', desc:'ג׳ין, מיקס סאוור, סירופ סוכר ובזיליקום ירוק טרי.' },
   'Penicillin': { name:'פניצילין', desc:'וויסקי סקוטי, סירופ ג׳ינג׳ר, סירופ דבש, מיקס סאוור וויסקי איילה.' },
@@ -2991,7 +5162,11 @@ function wineNameSearchAliases(i) {
 }
 function itemSearchText(sec, i) {
   if (sec === 'kitchen') {
-    return normalizeMenuSearch([i.name, i.name_en, i.name_ru, heItemText(i).name, heItemText(i).desc].filter(Boolean).join(' '));
+    return normalizeMenuSearch([
+      i.name, i.name_en, i.name_ru, i.name_he, i.desc, i.desc_en, i.desc_he,
+      heItemText(i).name, heItemText(i).desc, kitchenAllergenSearchText(i),
+      window.AzuraDetails?.searchText(sec, i)
+    ].filter(Boolean).join(' '));
   }
   const parts = [
     i.cat, CAT_EN[i.cat], CAT_HE[i.cat], i.name, i.name_en, i.name_ru, heItemText(i).name,
@@ -3000,6 +5175,7 @@ function itemSearchText(sec, i) {
   if (sec === 'wine') {
     parts.push(i.img, wineVolumeSearchAliases(i), wineNameSearchAliases(i));
   }
+  parts.push(window.AzuraDetails?.searchText(sec, i));
   return normalizeMenuSearch(parts.filter(Boolean).join(' '));
 }
 const WINE_TEXT = {
@@ -3079,6 +5255,7 @@ const WINE_STORAGE_NUMBERS = [
   ['Wine Art Estate Sauvignon Blanc Techni Alipias', '', '40'],
   ['Arktos Elavation Vineyards Pnoe', '', '41'],
   ['Alpha Estate Chardonnay Tramonto', '', '42'],
+  ['Assyrtiko', '150', '43'],
   ['Estate Argyros Santorini Cuvée Palatia', '', '43'],
   ['Gritsch Grüner Veltliner Kirchpoint', '', '44'],
   ['Gritsch Riesling Steinterrassen', '', '45'],
@@ -3446,12 +5623,13 @@ function wineStorageText(number) {
 }
 function wineOrigin(i) {
   const key = normalizeWineName(i && i.name);
-  const rule = WINE_ORIGIN_RULES.find(candidate => candidate.terms.some(term => key.includes(normalizeWineName(term))));
+  const rule = (i && i.origin) || WINE_ORIGIN_RULES.find(candidate => candidate.terms.some(term => key.includes(normalizeWineName(term))));
   if (!rule) return null;
   const countryNames = WINE_COUNTRIES[rule.country] || {};
+  const regionNames = rule.region || {};
   return {
     country: countryNames[LANG] || countryNames.ru || rule.country,
-    region: rule.region[LANG] || rule.region.en || rule.region.ru
+    region: regionNames[LANG] || regionNames.en || regionNames.ru || ''
   };
 }
 function renderWineOrigin(i) {
@@ -3471,7 +5649,11 @@ function renderWineOrigin(i) {
     </div>`;
 }
 function wineCardNameMarkup(i, name) {
-  return `<span class="wine-card-product">${name}</span>`;
+  const titleLength = Array.from(String(name || '')).length;
+  const sizeClass = titleLength > 42
+    ? ' wine-card-product--long'
+    : (titleLength > 28 ? ' wine-card-product--medium' : '');
+  return `<span class="wine-card-product${sizeClass}">${name}</span>`;
 }
 function hasAny(text, terms) {
   return terms.some(term => text.includes(term));
@@ -3611,7 +5793,7 @@ function winePairingNames(i, desc, grapes) {
     } else if (hasAny(t, ['cabernet','malbec','bordeaux','ribeye','steak','bbq','barbecue','насыщ','firm structure'])) {
       names = ['Рибай','Фланк-стейк','Турнедо Россини'];
     } else if (hasAny(t, ['syrah','grenache','mourvedre','mourvèdre','xinomavro','agiorgitiko','lamb','баранина','ягн'])) {
-      names = ['Каре молодого ягнёнка','Томлёная голяшка ягнёнка','Шашлычки из ягнёнка'];
+      names = ['Каре молодого ягнёнка','Томлёная голяшка ягнёнка','Кебаб из ягнёнка'];
     } else if (hasAny(t, ['valpolicella','corvina','rondinella','molinara'])) {
       names = ['Телятина на углях','Томатные феттучине с бурратой','Ньокки с говяжьим ребром'];
     } else {
@@ -3629,7 +5811,7 @@ function winePairingNames(i, desc, grapes) {
   return names.map(findKitchenDish).filter(Boolean).slice(0, 3);
 }
 function renderWineRating(value) {
-  return Array.from({length:5}, (_, idx) => `<span class="wine-profile-dot${idx < value ? ' active' : ''}"></span>`).join('');
+  return Array.from({length:5}, (_, idx) => `<span class="wine-profile-segment${idx < value ? ' active' : ''}"></span>`).join('');
 }
 function renderWineProfileBlock(i, desc, grapes, content) {
   const labels = WINE_TEXT[LANG] || WINE_TEXT.ru;
@@ -3765,27 +5947,45 @@ const SEARCH_PH = {
   cocktails: { ru: '🔍 Поиск по коктейлям...', en: '🔍 Search cocktails...', he: '🔍 חיפוש קוקטיילים...' },
 };
 function updateTabLabels() {
+  document.querySelector('.lang-toggle')?.setAttribute('aria-label', uiText('language'));
+  document.querySelector('.section-tabs')?.setAttribute('aria-label', uiText('sections'));
   ['kitchen','bar','wine','cocktails'].forEach(sec => {
     const tab = document.getElementById('tab-' + sec);
     if (tab) tab.textContent = TAB_LABELS[sec][LANG] || TAB_LABELS[sec].ru;
     const inp = document.getElementById('search-' + sec);
-    if (inp) inp.placeholder = SEARCH_PH[sec][LANG] || SEARCH_PH[sec].ru;
+    if (inp) {
+      inp.placeholder = SEARCH_PH[sec][LANG] || SEARCH_PH[sec].ru;
+      inp.setAttribute('aria-label', inp.placeholder.replace(/^🔍\s*/, '').replace(/\.\.\.$/, ''));
+    }
   });
+  document.getElementById('lightbox')?.setAttribute('aria-label', uiText('imageDialog'));
+  document.getElementById('lightbox-close')?.setAttribute('aria-label', uiText('closeImage'));
 }
 function setLang(lang) {
   LANG = LANG_LIST.includes(lang) ? lang : 'ru';
   document.documentElement.lang = LANG;
-  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-pressed', 'false');
+  });
   const activeBtn = document.getElementById('btn-' + LANG);
-  if (activeBtn) activeBtn.classList.add('active');
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    activeBtn.setAttribute('aria-pressed', 'true');
+  }
   const sub = document.getElementById('header-subtitle');
   if (sub) sub.textContent = uiText('subtitle');
   updateTabLabels();
   // re-render ALL sections so switching tabs always shows correct language
-  ['kitchen', 'bar', 'wine', 'cocktails'].forEach(sec => renderSection(sec));
+  ['kitchen', 'bar', 'wine', 'cocktails'].forEach(sec => {
+    const input = document.getElementById('search-' + sec);
+    renderSection(sec, input ? input.value : '');
+  });
   if (wineModalIndex != null && document.getElementById('wine-modal')?.classList.contains('open')) {
     document.getElementById('wine-modal-content').innerHTML = renderWineModal(wineModalIndex);
   }
+  window.dispatchEvent(new CustomEvent('azura:languagechange', { detail: { lang: LANG } }));
 }
 
 // ── CDN helpers ──
@@ -3807,6 +6007,8 @@ const kitchenItems = [
     desc:"Копчёные сладкие перцы Florina с маринованными анчоусами и каперсами. Подаются с соусом тоннато на основе горчицы, каперсов, анчоусов и йогурта. Завершается зелёным маслом и шнитт-луком.", desc_en:"Smoked sweet Florina peppers with marinated anchovies and capers. Served with tonnato sauce made with mustard, capers, anchovies and yogurt. Finished with herb oil and chives." },
 
   // ─── СЫРЫЕ И ХОЛОДНЫЕ БЛЮДА ───
+  { cat:"Сырые и холодные блюда", name:"Севиче из сибаса", name_en:"Sea Bass Ceviche", name_he:"סביצ׳ה סיבס", price:"€23", renderImage:"generated-scenes/food/scallop-carpaccio.webp",
+    desc:"Свежее холодное блюдо из сибаса с яркой цитрусовой кислотностью, лёгкой остротой и кориандром.", desc_en:"A fresh chilled sea bass dish with bright citrus acidity, gentle heat and coriander.", desc_he:"מנה קרה ורעננה מסיבס, עם חמיצות הדרית בולטת, חריפות עדינה וכוסברה." },
   { cat:"Сырые и холодные блюда", name:"Трио крудо", name_en:"Crudo Trio", price:"", img:"Trio crudo.jpg",
     desc:"Три вида морепродуктов: лангустин, жёлтый тунец и gambero rosso. Подаются с оливковым маслом, гуакамоле, лаймом и солью.", desc_en:"Three seafood preparations: langoustine, yellowfin tuna and gambero rosso. Served with olive oil, guacamole, lime and salt." },
   { cat:"Сырые и холодные блюда", name:"Тартар из тунца", name_en:"Tuna Tartare", price:"", img:"Tuna tar-tar.jpg",
@@ -3857,8 +6059,8 @@ const kitchenItems = [
     desc:"Маринованные куриные бёдра с сухой аджикой и специями. Подаются с беби-картофелем, кукурузой и шашлычным соусом на основе кетчупа, кинзы, лука, петрушки и горчицы.", desc_en:"Marinated chicken thighs with dry adjika and spices. Served with baby potatoes, corn and shashlik sauce made with ketchup, coriander, onion, parsley and mustard." },
   { cat:"Мясо и огонь", name:"Телятина на углях", name_en:"Coal-Grilled Veal", price:"", img:"Coal Veal.jpg",
     desc:"Маринованная телячья вырезка с сухой аджикой и специями. Подаётся с беби-картофелем, кукурузой и шашлычным соусом на основе кетчупа, кинзы, лука, петрушки и горчицы.", desc_en:"Marinated veal tenderloin with dry adjika and spices. Served with baby potatoes, corn and shashlik sauce made with ketchup, coriander, onion, parsley and mustard." },
-  { cat:"Мясо и огонь", name:"Шашлычки из ягнёнка", name_en:"Lamb Brochettes", price:"", img:"Lamb Brochettes.jpg",
-    desc:"Кебаб из баранины с чили, кинзой и петрушкой. Подаётся с шашлычным соусом на основе кетчупа, кинзы, лука, петрушки и горчицы.", desc_en:"Lamb kebab with chili, coriander and parsley. Served with shashlik sauce made with ketchup, coriander, onion, parsley and mustard." },
+  { cat:"Мясо и огонь", name:"Кебаб из ягнёнка", name_en:"Lamb Kebab", price:"", img:"Lamb Brochettes.jpg", renderImage:"generated-scenes/food/lamb-brochettes.webp",
+    desc:"Кебаб из ягнёнка с чили, кинзой и петрушкой. Подаётся с шашлычным соусом на основе кетчупа, кинзы, лука, петрушки и горчицы.", desc_en:"Lamb kebab with chili, coriander and parsley. Served with shashlik sauce made with ketchup, coriander, onion, parsley and mustard." },
   { cat:"Мясо и огонь", name:"Цыплёнок", name_en:"Baby Chicken", price:"", img:"baby chicken.jpg",
     desc:"Baby-цыплёнок, маринованный в сухой аджике. Сверху покрывается глазурью из мёда, лимона, лайма и понзу. Подаётся с соусом на основе куриного бульона, аджики, перцев, чеснока, тимьяна, лимонной цедры и лимонного фреша.", desc_en:"Baby chicken marinated in dry adjika, then glazed with honey, lemon, lime and ponzu. Served with a sauce based on chicken stock, adjika, mixed peppercorns, garlic, thyme, lemon zest and fresh lemon juice." },
   { cat:"Мясо и огонь", name:"Турнедо Россини", name_en:"Tournedos Rossini", price:"", img:"Turnedos Rossini.jpg",
@@ -3941,7 +6143,7 @@ const KITCHEN_CARD_UPDATES = {
   'Rack of Lamb': { price:'€39', img:'food-cards/Rack of Lamb.jpg' },
   'Coal-Grilled Veal': { price:'€28', img:'food-cards/Coal Veal.jpg' },
   "Chef's Moussaka": { price:'€21', img:'food-cards/Moussaka.jpg' },
-  'Lamb Brochettes': { price:'€18', img:'food-cards/Lamb Brochettes.jpg' },
+  'Lamb Kebab': { price:'€18', img:'food-cards/Lamb Brochettes.jpg' },
   'Flank Steak': { price:'€49', img:'food-cards/Flank Steak.jpg' },
   'Baby Chicken': { price:'€23', img:'food-cards/baby chicken.jpg' },
   'Ribeye': { price:'€59', img:'food-cards/RIBEYE.jpg' },
@@ -4300,6 +6502,9 @@ const barItems = [
 // ════════════════════════════════════════════
 const wineItems = [
   // ─── ПО БОКАЛАМ 150 МЛ ───
+  { cat:'По бокалам — Белые', name:'Assyrtiko', price:'€11 / €48', vol:'150 / 750 мл', renderImage:'generated-scenes/wine-table/estate-argyros-santorini-cuv-e-palatia.webp',
+    origin:{ country:'GR', region:{ ru:'Санторини', en:'Santorini', he:'סנטוריני' } },
+    desc:'Демонстрационная позиция: сухое белое вино из Санторини с высокой кислотностью, цитрусом и минеральностью. (Assyrtiko)', desc_en:'Demo selection: a dry Santorini white with high acidity, citrus and minerality. (Assyrtiko)', desc_he:'בחירת הדגמה: יין לבן יבש מסנטוריני עם חמיצות גבוהה, הדרים ומינרליות. (Assyrtiko)' },
   { cat:'По бокалам — Игристые', name:'Merotto Bareta Valdobbiadene Prosecco Superiore Brut', price:'9€', vol:'150 мл', img:'Merotto Bareta Valdobbiadene Prosecco Superiore Brut.png',
     desc:'Легкое сухое игристое, свежее и понятное, отлично подходит для начала ужина. 🍽 аперитив, морепродукты, легкие закуски. (Glera)', desc_en:'Light, dry sparkling — fresh and approachable, perfect to start the evening. 🍽 aperitif, seafood, light snacks. (Glera)' },
   { cat:'По бокалам — Игристые', name:'Vlassides Eddial Brut Traditional Method', price:'11€', vol:'150 мл', img:'Vlassides Eddial Brut Traditional Method Cyprus.png',
@@ -4596,7 +6801,7 @@ const cocktailItems = [
   { cat:'Мировая классика', name:'French 75', name_ru:'Френч 75', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-french-75.png',
     desc:'gin, sour mix, simple syrup, prosecco', desc_ru:'джин, сауэр-микс, сахарный сироп, просекко' },
   { cat:'Мировая классика', name:'Negroni', name_ru:'Негрони', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-negroni.png',
-    desc:'gin, campari, Azura vermouth mix', desc_ru:'джин, Campari, вермут-микс Azura' },
+    desc:'A bitter, strong gin classic with a rich herbal-citrus profile.', desc_ru:'Горький, крепкий классический коктейль на джине с насыщенным травяно-цитрусовым профилем.' },
   { cat:'Мировая классика', name:'Amaretto Sour', name_ru:'Амаретто Сауэр', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-amaretto-sour.png',
     desc:'bourbon, amaretto, apricot liqueur, simple syrup, sour mix, foam', desc_ru:'бурбон, амаретто, абрикосовый ликёр, сахарный сироп, сауэр-микс, пена' },
   { cat:'Мировая классика', name:'Basil Smash', name_ru:'Базил Смэш', price:'12€', vol:'', img:'cocktail-cards/cocktail-classic-basil-smash.png',
@@ -4628,6 +6833,20 @@ const cocktailItems = [
 ];
 
 const DATA = { kitchen: kitchenItems, bar: barItems, wine: wineItems, cocktails: cocktailItems };
+window.AzuraGuideBridge = {
+  getLanguage: () => LANG,
+  getItem: (section, index) => DATA[section]?.[index] || null,
+  getItemName: item => itemName(item),
+  getItemDescription: item => itemDesc(item),
+  getImage: (section, item) => renderedMenuImage(section, item),
+  getAllergens: item => {
+    const allergens = kitchenAllergenData(item);
+    if (!allergens) return '';
+    return LANG === 'he'
+      ? (allergens.he || translateAllergensHe(allergens.ru || allergens.en))
+      : (allergens[LANG] || allergens.ru || allergens.en || '');
+  },
+};
 const state = {
   kitchen:   { cat: "all" },
   bar:       { cat: "all" },
@@ -4637,7 +6856,6 @@ const state = {
 let activeSection = "kitchen";
 let wineModalIndex = null;
 const DEFAULT_SECTION = "kitchen";
-const START_ROUTE = { azuraGuideRoute: true, section: DEFAULT_SECTION, cat: "all", search: "" };
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 function validSection(sec) {
@@ -4660,30 +6878,27 @@ function pushRoute(sec = activeSection) {
   history.pushState(routeState(sec), "", location.href);
 }
 
-function scrollToListStart(options = {}) {
-  const behavior = options.smooth ? "smooth" : "auto";
-  requestAnimationFrame(() => {
-    window.scrollTo({ top: 0, behavior });
-  });
-}
-
 function setActiveSection(sec, options = {}) {
   const section = validSection(sec);
   activeSection = section;
-  document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".section-tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".section-panel").forEach(panel => {
+    const active = panel.id === "panel-" + section;
+    panel.classList.toggle("active", active);
+    panel.hidden = !active;
+  });
+  document.querySelectorAll(".section-tab").forEach(tab => {
+    const active = tab.dataset.section === section;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
   document.querySelectorAll(".controls").forEach(c => c.style.display = "none");
-  document.getElementById("panel-" + section).classList.add("active");
-  document.querySelector(`[data-section="${section}"]`).classList.add("active");
   const ctrl = document.getElementById("ctrl-" + section);
   if (ctrl) ctrl.style.display = "block";
   const inp = document.getElementById('search-' + section);
   if (options.clearSearch && inp) inp.value = "";
   renderSection(section, inp ? inp.value : "");
   fixOffsets();
-  if (options.scroll !== false) {
-    scrollToListStart({ smooth: options.smooth });
-  }
 }
 
 function applyRoute(route, options = {}) {
@@ -4696,9 +6911,7 @@ function applyRoute(route, options = {}) {
 
 function initNavigationHistory() {
   if (!history || !history.pushState || !history.replaceState) return;
-  const start = { ...START_ROUTE };
-  history.replaceState({ ...start, lockedStart: true }, "", location.href);
-  history.pushState(start, "", location.href);
+  history.replaceState(routeState(DEFAULT_SECTION), "", location.href);
   window.addEventListener("popstate", event => {
     const route = event.state;
     if (route && route.azuraGuideRoute) {
@@ -4708,20 +6921,13 @@ function initNavigationHistory() {
       } else {
         closeWineModal({ skipHistory: true });
       }
-      if (route.lockedStart) {
-        history.pushState(start, "", location.href);
-      }
-      return;
     }
-    applyRoute(start);
-    closeWineModal({ skipHistory: true });
-    history.pushState(start, "", location.href);
   });
 }
 
 function switchSection(sec) {
   const section = validSection(sec);
-  setActiveSection(section, { clearSearch: true, scroll: true, smooth: true });
+  setActiveSection(section, { clearSearch: true });
   pushRoute(section);
 }
 
@@ -4730,10 +6936,32 @@ function buildCats(sec) {
   const cats = ["all", ...new Set(items.map(i => i.cat))];
   const el = document.getElementById("cats-" + sec);
   if (!el) return;
+  el.setAttribute('role', 'group');
+  el.setAttribute('aria-label', `${uiText('categories')}: ${TAB_LABELS[sec][LANG] || TAB_LABELS[sec].ru}`);
   el.innerHTML = cats.map(c =>
-    `<button class="cat-btn${c === state[sec].cat ? " active" : ""}"
+    `<button type="button" class="cat-btn${c === state[sec].cat ? " active" : ""}" aria-pressed="${c === state[sec].cat}"
       onclick="setcat('${sec}','${c.replace(/'/g, "\\'")}') ">${catLabel(c)}</button>`
   ).join("");
+}
+
+function initSectionTabKeyboard() {
+  const tabList = document.querySelector('.section-tabs');
+  if (!tabList) return;
+  tabList.addEventListener('keydown', event => {
+    const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+    const current = tabs.indexOf(event.target);
+    if (current < 0) return;
+    let next = current;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    const tab = tabs[next];
+    switchSection(tab.dataset.section);
+    tab.focus();
+  });
 }
 
 function setcat(sec, c) {
@@ -4742,7 +6970,6 @@ function setcat(sec, c) {
   const inp = document.getElementById('search-' + sec);
   renderSection(sec, inp ? inp.value : "");
   fixOffsets();
-  scrollToListStart({ smooth: true });
   pushRoute(sec);
 }
 
@@ -4783,6 +7010,7 @@ function generatedSceneSlug(value) {
 
 function renderedMenuImage(sec, item) {
   if (!item) return '';
+  if (item.renderImage) return item.renderImage;
   if (sec === 'kitchen') {
     return `generated-scenes/food/${generatedSceneSlug(item.name_en || item.name)}.webp`;
   }
@@ -4799,6 +7027,168 @@ function renderedMenuImage(sec, item) {
   }
   if (!item.img) return '';
   return item.img;
+}
+
+const COCKTAIL_ROW_ALIGN_SELECTORS = [
+  '.card-name',
+  '.card-desc',
+  '.cocktail-guide__summary',
+  '.cocktail-guide__section > h3',
+  '.cocktail-guide__fact:nth-child(1)',
+  '.cocktail-guide__fact:nth-child(2)',
+  '.cocktail-guide__fact:nth-child(3)',
+  '.cocktail-guide__fact:nth-child(4)',
+  '.cocktail-guide__fact:nth-child(5)',
+];
+
+function alignCocktailCardRows() {
+  const grid = document.getElementById('grid-cocktails');
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.card.cocktail-card'));
+  cards.forEach(card => {
+    COCKTAIL_ROW_ALIGN_SELECTORS.forEach(selector => {
+      const element = card.querySelector(selector);
+      if (element) element.style.minHeight = '';
+    });
+  });
+
+  if (!cards.length || grid.offsetParent === null) return;
+
+  const cardRows = new Map();
+  cards.forEach(card => {
+    const rowTop = Math.round(card.offsetTop);
+    if (!cardRows.has(rowTop)) cardRows.set(rowTop, []);
+    cardRows.get(rowTop).push(card);
+  });
+
+  cardRows.forEach(rowCards => {
+    if (rowCards.length < 2) return;
+    COCKTAIL_ROW_ALIGN_SELECTORS.forEach(selector => {
+      const elements = rowCards
+        .map(card => card.querySelector(selector))
+        .filter(Boolean);
+      if (elements.length < 2) return;
+      const maxHeight = Math.max(...elements.map(element =>
+        Math.ceil(element.getBoundingClientRect().height)
+      ));
+      elements.forEach(element => {
+        element.style.minHeight = `${maxHeight}px`;
+      });
+    });
+  });
+}
+
+let cocktailRowAlignmentFrame = 0;
+function scheduleCocktailCardRowAlignment() {
+  cancelAnimationFrame(cocktailRowAlignmentFrame);
+  cocktailRowAlignmentFrame = requestAnimationFrame(alignCocktailCardRows);
+}
+
+const WINE_ROW_ALIGN_SELECTORS = [
+  '.wine-card-primary',
+  '.wine-origin',
+  '.wine-service-row',
+  '.wine-description',
+  '.wine-profile-block',
+  '.wine-notes',
+  '.wine-pairings',
+];
+
+function alignWineCardRows() {
+  const grid = document.getElementById('grid-wine');
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.card.wine-card'));
+  cards.forEach(card => {
+    WINE_ROW_ALIGN_SELECTORS.forEach(selector => {
+      const element = card.querySelector(selector);
+      if (element) element.style.minHeight = '';
+    });
+  });
+
+  if (!cards.length || grid.offsetParent === null) return;
+
+  const cardRows = new Map();
+  cards.forEach(card => {
+    const rowTop = Math.round(card.offsetTop);
+    if (!cardRows.has(rowTop)) cardRows.set(rowTop, []);
+    cardRows.get(rowTop).push(card);
+  });
+
+  cardRows.forEach(rowCards => {
+    if (rowCards.length < 2) return;
+    WINE_ROW_ALIGN_SELECTORS.forEach(selector => {
+      const elements = rowCards
+        .map(card => card.querySelector(selector))
+        .filter(Boolean);
+      if (elements.length < 2) return;
+      const maxHeight = Math.max(...elements.map(element =>
+        Math.ceil(element.getBoundingClientRect().height)
+      ));
+      elements.forEach(element => {
+        element.style.minHeight = `${maxHeight}px`;
+      });
+    });
+  });
+}
+
+let wineRowAlignmentFrame = 0;
+function scheduleWineCardRowAlignment() {
+  cancelAnimationFrame(wineRowAlignmentFrame);
+  wineRowAlignmentFrame = requestAnimationFrame(alignWineCardRows);
+}
+
+const KITCHEN_ROW_ALIGN_SELECTORS = [
+  '.dish-card__title',
+  '.dish-card__description-block',
+  '.dish-card__facts',
+  '.dish-card__ingredients',
+  '.dish-card__allergens',
+];
+
+function alignKitchenCardRows() {
+  const grid = document.getElementById('grid-kitchen');
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.card.dish-card'));
+  cards.forEach(card => {
+    KITCHEN_ROW_ALIGN_SELECTORS.forEach(selector => {
+      const element = card.querySelector(selector);
+      if (element) element.style.minHeight = '';
+    });
+  });
+
+  if (!cards.length || grid.offsetParent === null) return;
+
+  const cardRows = new Map();
+  cards.forEach(card => {
+    const rowTop = Math.round(card.offsetTop);
+    if (!cardRows.has(rowTop)) cardRows.set(rowTop, []);
+    cardRows.get(rowTop).push(card);
+  });
+
+  cardRows.forEach(rowCards => {
+    if (rowCards.length < 2) return;
+    KITCHEN_ROW_ALIGN_SELECTORS.forEach(selector => {
+      const elements = rowCards.map(card => card.querySelector(selector)).filter(Boolean);
+      if (elements.length < 2) return;
+      const maxHeight = Math.max(...elements.map(element => Math.ceil(element.getBoundingClientRect().height)));
+      elements.forEach(element => {
+        element.style.minHeight = `${maxHeight}px`;
+      });
+    });
+  });
+}
+
+let kitchenRowAlignmentFrame = 0;
+function scheduleKitchenCardRowAlignment() {
+  cancelAnimationFrame(kitchenRowAlignmentFrame);
+  kitchenRowAlignmentFrame = requestAnimationFrame(alignKitchenCardRows);
+}
+
+function barArtImage(itemIndex) {
+  return `decorations/bar-items/bar-${String(itemIndex + 1).padStart(3, '0')}.jpg`;
 }
 
 function renderSection(sec, filter = "") {
@@ -4836,8 +7226,9 @@ function renderSection(sec, filter = "") {
   grid.innerHTML = visible.map(i => {
     const isBottle = sec === 'wine' || sec === 'bar';
     const isKitchen = sec === 'kitchen';
-    const wineIndex = sec === 'wine' ? wineItems.indexOf(i) : -1;
+    const itemIndex = items.indexOf(i);
     const cls = sec === 'wine' ? 'wine-card' : (sec === 'bar' ? 'bottle-card' : (sec === 'cocktails' ? 'cocktail-card' : 'kitchen-card dish-card'));
+    const barArt = sec === 'bar' ? barArtImage(itemIndex) : '';
     const wineTypeClass = sec === 'wine' ? ` ${wineCardTypeClass(i)}` : '';
     const mediaClass = isKitchen ? 'card-media dish-card__image' : 'card-media';
     const sceneClass = menuSceneClass(sec, i);
@@ -4849,22 +7240,22 @@ function renderSection(sec, filter = "") {
     const lightboxSrc = displaySrc;
     const hasMedia = Boolean(displaySrc);
     const name = itemName(i);
-    const desc = itemDesc(i);
+    const originalDesc = itemDesc(i);
+    const cocktailMeta = sec === 'cocktails' ? COCKTAIL_GUIDE_DATA[i.name] : null;
+    const desc = cocktailMeta ? cocktailGuideDescription(cocktailMeta) : originalDesc;
+    const cocktailGuide = sec === 'cocktails' ? renderCocktailGuide(i) : '';
     const grapes = sec === 'wine' ? extractGrapes(desc) : '';
     const wineContent = sec === 'wine' ? resolveWineContent(i, desc, grapes) : null;
     const cleanDesc = sec === 'wine' ? wineContentDescription(wineContent, desc, i) : desc;
     const storageNumber = sec === 'wine' ? wineStorageNumber(i) : '';
-    const wineNameMarkup = sec === 'wine' ? wineCardNameMarkup(i, name) : name;
+    const wineNameMarkup = sec === 'wine' ? wineCardNameMarkup(i, name) : menuSafeHtml(name);
     const lightboxScene = '';
-    const imageClick = sec === 'wine'
-      ? `onclick='event.stopPropagation();openLightbox(${JSON.stringify(lightboxSrc)},${JSON.stringify(lightboxScene)})'`
-      : `onclick='openLightbox(${JSON.stringify(lightboxSrc)},${JSON.stringify(lightboxScene)})'`;
+    const lightboxAction = `event.stopPropagation();openLightbox(${JSON.stringify(lightboxSrc)},${JSON.stringify(lightboxScene)},${JSON.stringify(name)})`;
     const media = hasMedia
-      ? `<div class="${mediaClass}${sceneClass}"><img src="${displaySrc}" alt="${name}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'" ${imageClick} style="cursor:zoom-in">${sec === 'wine' ? '<span class="wine-photo-expand" aria-hidden="true">↗</span>' : ''}</div>`
+      ? `<button type="button" class="${mediaClass}${sceneClass}" aria-label="${menuSafeHtml(`${uiText('openImage')}: ${name}`)}" onclick='${menuSafeHtml(lightboxAction)}'><img src="${menuSafeHtml(displaySrc)}" alt="${menuSafeHtml(name)}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" onerror="this.onerror=null;this.src='${FALLBACK}'">${sec === 'wine' ? '<span class="wine-photo-expand" aria-hidden="true">↗</span>' : ''}</button>`
       : (sec === 'cocktails' ? '' : `<div class="${mediaClass}${sceneClass}" style="display:flex;align-items:center;justify-content:center;color:#c2a878;font-size:2rem;">${isBottle ? '🍾' : '📷'}</div>`);
-    const articleAttrs = sec === 'wine'
-      ? ` role="button" tabindex="0" onclick="openWineModal(${wineIndex})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWineModal(${wineIndex})}"`
-      : '';
+    const articleAttrs = ` data-menu-section="${sec}" data-menu-index="${itemIndex}"`;
+    const fullscreenLabel = menuSafeHtml(`${uiText('openFullscreen')}: ${name}`);
     if (sec === 'wine') {
       const wineLabels = WINE_TEXT[LANG] || WINE_TEXT.ru;
       const wineModalLabels = WINE_MODAL_TEXT[LANG] || WINE_MODAL_TEXT.ru;
@@ -4880,7 +7271,7 @@ function renderSection(sec, filter = "") {
               <div class="wine-card-primary">
                 <div class="wine-card-identity">
                   <div class="${catClass}">${catLabel(i.cat)}</div>
-                  <div class="${nameClass}">${wineNameMarkup}</div>
+                  <button type="button" class="${nameClass} card-fullscreen-trigger" data-card-expand aria-label="${fullscreenLabel}">${wineNameMarkup}</button>
                 </div>
                 ${i.price || i.vol ? `<div class="card-meta">${i.price || ''}${i.vol ? `<span class="card-vol">${i.vol}</span>` : ""}</div>` : ""}
               </div>
@@ -4895,17 +7286,21 @@ function renderSection(sec, filter = "") {
         </article>`;
     }
     return `
-      <article class="card ${cls}${hasMedia ? '' : ' card--no-media'}"${articleAttrs}>
+      <article class="card ${cls}${barArt ? ' bottle-card--has-art' : ''}${hasMedia ? '' : ' card--no-media'}"${articleAttrs}>
         ${media}
         <div class="${bodyClass}">
           <div class="${catClass}">${catLabel(i.cat)}</div>
-          <div class="${nameClass}">${name}</div>
+          <button type="button" class="${nameClass} card-fullscreen-trigger" data-card-expand aria-label="${fullscreenLabel}">${wineNameMarkup}</button>
           ${i.price || i.vol ? `<div class="card-meta">${i.price || ''}${i.vol ? `<span class="card-vol"> · ${i.vol}</span>` : ""}</div>` : ""}
           ${grapes ? `<div class="card-grapes">${grapes}</div>` : ''}
-          ${sec === 'cocktails' && cleanDesc ? `<div class="cocktail-composition-label">${cocktailCompositionLabel()}</div>` : ''}
-          ${cleanDesc ? `<div class="${descClass}">${cleanDesc}</div>` : ''}
+          ${sec === 'cocktails' && cleanDesc ? `<div class="cocktail-composition-label">${cocktailCompositionLabel(i)}</div>` : ''}
+          ${cleanDesc ? (isKitchen ? renderKitchenDescription(cleanDesc) : `<div class="${descClass}">${cleanDesc}</div>`) : ''}
+          ${isKitchen ? renderKitchenGuide(i) : ''}
+          ${isKitchen ? renderKitchenIngredients(i) : ''}
+          ${isKitchen ? renderKitchenAllergens(i) : ''}
+          ${cocktailGuide}
         </div>
-        ${sec === 'kitchen' ? renderKitchenAllergens(i) : ''}
+        ${barArt ? `<div class="bottle-card__art" aria-hidden="true" style="background-image:url('${menuSafeHtml(barArt)}')"></div>` : ''}
       </article>`;
   }).join("");
 
@@ -4913,11 +7308,14 @@ function renderSection(sec, filter = "") {
 }
 
 // ── Adjust page-content top padding to match fixed header height ──
+let fixedHeaderHeight = 0;
 function fixOffsets() {
   const fh = document.getElementById('fixed-header');
   const pc = document.getElementById('page-content');
   if (fh && pc) {
     const headerHeight = fh.offsetHeight;
+    if (headerHeight === fixedHeaderHeight) return;
+    fixedHeaderHeight = headerHeight;
     pc.style.paddingTop = headerHeight + 'px';
     document.documentElement.style.setProperty('--fixed-header-height', headerHeight + 'px');
   }
@@ -4925,7 +7323,9 @@ function fixOffsets() {
 window.addEventListener('load', fixOffsets);
 window.addEventListener('resize', fixOffsets);
 window.addEventListener('orientationchange', () => setTimeout(fixOffsets, 250));
-if (window.visualViewport) window.visualViewport.addEventListener('resize', fixOffsets);
+if (document.fonts?.ready) document.fonts.ready.then(() => {
+  fixOffsets();
+});
 
 // ── Wine detail modal ──
 function openWineModal(index, options = {}) {
@@ -4956,34 +7356,71 @@ function closeWineModal(options = {}) {
   wineModalIndex = null;
 }
 window.addEventListener('keydown', event => {
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox?.classList.contains('open')) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLightbox();
+    } else if (event.key === 'Tab') {
+      event.preventDefault();
+      document.getElementById('lightbox-close')?.focus();
+    }
+    return;
+  }
   if (event.key === 'Escape' && document.getElementById('wine-modal')?.classList.contains('open')) {
     closeWineModal();
   }
 });
 
 // ── Lightbox ──
-function openLightbox(src, scene = '') {
+let lightboxReturnFocus = null;
+function openLightbox(src, scene = '', alt = '') {
   const lb = document.getElementById('lightbox');
-  document.getElementById('lightbox-img').src = src;
+  const image = document.getElementById('lightbox-img');
+  if (!lb || !image || !src) return;
+  lightboxReturnFocus = document.activeElement;
+  image.src = src;
+  image.alt = alt;
   lb.classList.remove('cocktail-marble', 'scene-open', 'scene-bar');
   if (scene === 'bar') lb.classList.add('scene-open', 'scene-bar');
   lb.classList.add('open');
+  lb.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lightbox-open');
+  requestAnimationFrame(() => document.getElementById('lightbox-close')?.focus({ preventScroll:true }));
 }
 function closeLightbox() {
   const lb = document.getElementById('lightbox');
+  if (!lb || !lb.classList.contains('open')) return;
   lb.classList.remove('open', 'cocktail-marble', 'scene-open', 'scene-bar');
+  lb.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('lightbox-open');
+  const image = document.getElementById('lightbox-img');
+  if (image) {
+    image.src = '';
+    image.alt = '';
+  }
+  const focusTarget = lightboxReturnFocus;
+  lightboxReturnFocus = null;
+  focusTarget?.focus?.({ preventScroll:true });
 }
 
 // ── Init ──
 installImageProtection();
 ["kitchen", "bar", "wine", "cocktails"].forEach(sec => renderSection(sec, ""));
+window.addEventListener('azura:detailsready', () => {
+  ["kitchen", "bar", "wine", "cocktails"].forEach(sec => {
+    const input = document.getElementById('search-' + sec);
+    renderSection(sec, input ? input.value : '');
+  });
+});
 // Ensure only kitchen controls visible on start (kitchen is active by default)
 document.querySelectorAll(".controls").forEach(c => c.style.display = "none");
 const initCtrl = document.getElementById("ctrl-kitchen");
 if (initCtrl) initCtrl.style.display = "block";
 fixOffsets();
+updateTabLabels();
+initSectionTabKeyboard();
 initNavigationHistory();
-scrollToListStart();
 </script>
 <div id="wine-modal" class="wine-modal" aria-hidden="true">
   <div class="wine-modal-shell">
@@ -4994,9 +7431,9 @@ scrollToListStart();
     <div id="wine-modal-content"></div>
   </div>
 </div>
-<div id="lightbox" onclick="closeLightbox()">
-  <span id="lightbox-close" onclick="closeLightbox()">✕</span>
-  <div id="lightbox-scene">
+<div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Увеличенное изображение" onclick="closeLightbox()">
+  <button type="button" id="lightbox-close" aria-label="Закрыть изображение" onclick="event.stopPropagation();closeLightbox()">✕</button>
+  <div id="lightbox-scene" onclick="event.stopPropagation()">
     <img id="lightbox-img" src="" alt="" draggable="false" oncontextmenu="return false" ondragstart="return false">
   </div>
 </div>
@@ -5147,6 +7584,7 @@ scrollToListStart();
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const startedAt = performance.now();
   let frameId = 0;
+  let detailPaused = false;
 
   function resizeWater() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -5160,6 +7598,7 @@ scrollToListStart();
   }
 
   function renderWater(now) {
+    if (detailPaused) return;
     resizeWater();
     const seconds = reduceMotion ? 12 : (now - startedAt) / 1000;
     gl.uniform2f(resolution, canvas.width, canvas.height);
@@ -5170,13 +7609,22 @@ scrollToListStart();
 
   function resumeWater() {
     cancelAnimationFrame(frameId);
-    if (!document.hidden) frameId = requestAnimationFrame(renderWater);
+    if (!document.hidden && !detailPaused) frameId = requestAnimationFrame(renderWater);
   }
 
   window.addEventListener('resize', resizeWater, { passive:true });
   document.addEventListener('visibilitychange', resumeWater);
+  window.addEventListener('azura:detailopen', () => {
+    detailPaused = true;
+    cancelAnimationFrame(frameId);
+  });
+  window.addEventListener('azura:detailclose', () => {
+    detailPaused = false;
+    resumeWater();
+  });
   resumeWater();
 })();
 </script>
+<script src="detail-cards.js" defer></script>
 </body>
 </html>
