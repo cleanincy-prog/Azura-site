@@ -1008,6 +1008,8 @@
   function handleDocumentClick(event) {
     const card = event.target.closest?.(".card[data-menu-section][data-menu-index]");
     if (!card || card === state.current) return;
+    const section = card.dataset.menuSection;
+    if (section !== "kitchen" && section !== "wine") return;
     if (event.target.closest("[data-card-expand]")) {
       expandCard(card);
       return;
