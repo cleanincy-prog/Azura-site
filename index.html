@@ -3478,8 +3478,22 @@
     }
   }
 
-  /* Mobile catalogue scrolls as one page: the complete card moves with its content. */
-  .bottle-card__art{display:none;}
+  /* Every bar card keeps its bespoke illustration visible below the product copy. */
+  #grid-bar .card.bottle-card--has-art .bottle-card__art{
+    display:block;
+    flex:1 1 135px;
+    width:72%;
+    max-width:285px;
+    min-height:135px;
+    margin:0 auto 14px;
+    background-repeat:no-repeat;
+    background-position:center bottom;
+    background-size:100% auto;
+    opacity:.88;
+    pointer-events:none;
+    -webkit-mask-image:radial-gradient(ellipse 76% 86% at 50% 100%,#000 36%,rgba(0,0,0,.92) 58%,transparent 100%);
+    mask-image:radial-gradient(ellipse 76% 86% at 50% 100%,#000 36%,rgba(0,0,0,.92) 58%,transparent 100%);
+  }
 
   @media (max-width:430px) and (orientation:portrait){
     html,
@@ -3527,19 +3541,8 @@
       height:clamp(170px,56vw,235px) !important;
     }
     #grid-bar .card.bottle-card--has-art .bottle-card__art{
-      display:block;
       flex:1 1 155px;
-      width:72%;
-      max-width:285px;
       min-height:clamp(135px,44vw,190px);
-      margin:0 auto 14px;
-      background-repeat:no-repeat;
-      background-position:center bottom;
-      background-size:100% auto;
-      opacity:.88;
-      pointer-events:none;
-      -webkit-mask-image:radial-gradient(ellipse 76% 86% at 50% 100%,#000 36%,rgba(0,0,0,.92) 58%,transparent 100%);
-      mask-image:radial-gradient(ellipse 76% 86% at 50% 100%,#000 36%,rgba(0,0,0,.92) 58%,transparent 100%);
     }
     #grid-wine .wine-card{
       height:auto !important;
@@ -3636,8 +3639,20 @@
       align-content:start;
       overflow:hidden;
     }
+    #grid-bar .card.bottle-card:not(.az-card-fullscreen) .card-body{
+      flex:0 1 auto !important;
+    }
     #grid-bar .card.bottle-card:not(.az-card-fullscreen) .bottle-card__art{
-      display:none;
+      display:block;
+      flex:1 1 0;
+      min-height:0;
+      margin-bottom:8px;
+    }
+    #grid-bar .card.bottle-card.az-card-fullscreen .card-desc{
+      display:block;
+      overflow:visible;
+      -webkit-box-orient:initial;
+      -webkit-line-clamp:unset;
     }
 
     #grid-wine .wine-card:not(.az-card-fullscreen){
@@ -4349,9 +4364,11 @@ function itemName(i)  {
   return i.name_ru || i.name;                     // cocktails→name_ru, kitchen/bar/wine→name(RU)
 }
 function itemDesc(i)  {
-  if (LANG==='he') return heItemText(i).desc || i.desc_he || heAutoDesc(i) || i.desc_en || i.desc_ru || i.desc;
-  if (LANG==='en') return i.desc_en || i.desc;   // kitchen/wine→desc_en, cocktails→desc(EN)
-  return i.desc_ru || i.desc;                     // cocktails→desc_ru, kitchen/wine→desc(RU)
+  let baseDescription = '';
+  if (LANG==='he') baseDescription = heItemText(i).desc || i.desc_he || heAutoDesc(i) || i.desc_en || i.desc_ru || i.desc;
+  else if (LANG==='en') baseDescription = i.desc_en || i.desc;   // kitchen/wine→desc_en, cocktails→desc(EN)
+  else baseDescription = i.desc_ru || i.desc;                    // cocktails→desc_ru, kitchen/wine→desc(RU)
+  return [baseDescription, strongSpiritDescriptionAddition(i)].filter(Boolean).join(' ');
 }
 const KITCHEN_ALLERGENS = {
   'Tuna & Avocado': { ru:'Рыба', en:'Fish' },
@@ -5219,28 +5236,28 @@ const HE_BAR_DESCRIPTIONS = {
   'Monkey 47':'ג׳ין מהיער השחור בגרמניה עם 47 בוטניקלס ו־47% אלכוהול. מורכב, מתובל, עם לינגונברי.',
   'Portofino Dry Gin':'ג׳ין איטלקי עם בוטניקלס מליגוריה, כולל ורד, טימין ובזיליקום. פרימיום.',
   'Capucana Handcrafted Cachaça':'קשאסה ברזילאית מתזקיק קנה סוכר. עשבונית ופירותית, בסיס לקאיפיריניה.',
-  'Plantation Original Dark':'רום כהה מברבדוס וטרינידד. קרמל, וניל ותבלינים; מתאים לקוקטיילים כהים.',
+  'Plantation Original Dark':'רום כהה מברבדוס וג׳מייקה. פרי אקזוטי ותבלינים; מתאים לקוקטיילים כהים.',
   'Plantation Pineapple':'רום Plantation מושרה באננס. טרופי ומתוק, מתאים לפיניה קולדה ודאקירי.',
   'Plantation Xaymaca Special Dry':'רום ג׳מייקני עם אופי פירותי בולט: בננה וקליפת הדרים. לאוהבי רום.',
   'Diplomatico Reserva Exclusiva':'רום ונצואלי כהה, מיושן 12 שנה. שוקולד, פירות יבשים ווניל. מצוין נקי.',
   'Zacapa 23':'רום גואטמלי בשיטת סולרה. קרמל, תבלינים ושוקולד. רום לשתייה איטית.',
   'Zacapa XO':'הקצה העליון של Zacapa, בסיומת חביות קוניאק XO. יוקרתי: שוקולד, עץ ווניל.',
   'Don Papa 7 Y.O.':'רום פיליפיני מיושן 7 שנים. וניל, דבש וסוכר קנים. נהדר לשתייה נקייה.',
-  'Don Papa Masskara':'Don Papa לא מיושן, קל ומתוק יותר מהגרסה בת 7 השנים. תווית חגיגית.',
+  'Don Papa Masskara':'רום פיליפיני עם קלמנסי ופלפל siling labuyo. הדרי ועשיר, עם חריפות עדינה.',
   'Patron Silver':'טקילה בלנקו מקסיקנית. פרחונית, הדרית ונקייה. מושלמת למרגריטה.',
-  'Patron Reposado':'מיושנת חודשיים בעץ אלון. וניל ועץ משלימים את ההדרים; חלקה יותר מבלנקו.',
+  'Patron Reposado':'מיושנת לפחות ארבעה חודשים בחביות עץ אלון. אגבה אפויה והדרים מקבלים וניל ואלון עדין.',
   'Patron Anejo':'מיושנת מעל שנה. קרמל, עץ ותבלינים חמים. טקילה לשתייה נקייה, אפשר עם מלח.',
-  'Montelobos Espadin':'מזקאל מקסיקני מאגבת אספדין. מעושן, כבולי ומובהק — לא טקילה. לאוהבי הרפתקאות.',
+  'Montelobos Espadin':'מזקאל מקסיקני מאגבת אספדין בגידול אורגני. אגבה אפויה וירוקה, נגיעות אדמתיות ועשן מרוסן.',
   'Clase Azul Plata':'טקילה בלנקו יוקרתית בבקבוק קרמי. פרחונית, חלקה ומעט מתוקה.',
   'Clase Azul Reposado':'Clase Azul מיושנת. קרמל, וניל ועץ. אחת מטקילות הפרימיום הפופולריות ביותר.',
   'Clase Azul Mezcal Durango':'מזקאל מאגבה נדירה מדורנגו. מעושן, פרחוני ואדמתי. למביני עניין.',
-  'Poli Grappa Sarpa Oro':'גראפה איטלקית מגפת ענבי בורדו ומרלו. זהובה, מיושנת בעץ ורכה יחסית לגראפה.',
+  'Poli Grappa Sarpa Oro':'גראפה איטלקית מגפת ענבי מרלו וקברנה. זהובה ומיושנת ארבע שנים בחביות עץ אלון.',
   'Nonino Grappa Moscato':'גראפה מגפת ענבי מוסקט. ארומה פרחונית וענבית, רכה יותר מגראפה קלאסית.',
   'Pisco Barsol Primero Quebranta':'פיסקו פרואני מענבי Quebranta. פירותי ולא מיושן. בסיס מצוין לפיסקו סאוור.',
-  'Courvoisier VSOP':'קוניאק צרפתי VSOP, מיושן 4-10 שנים. פירות יבשים, וניל ועץ. מתאים לסיידקאר או אולד פאשנד.',
-  'Metaxa Grande Fine':'ברנדי יווני, בלנד של ברנדי ויין מוסקט. מעט מתקתק ופירותי; אינו קוניאק.',
+  'Courvoisier VSOP':'קוניאק VSOP צרפתי מארבעה אזורי cru, המיושן עד שתים עשרה שנים. פירותי, פרחוני ומתובל בעדינות.',
+  'Metaxa Grande Fine':'משקה חריף יווני המשלב יין מוסקט מתוק מסאמוס, תזקיקי יין וצמחים ים־תיכוניים. פירותי, דבשי ומתובל.',
   'Hennessy XO':'קוניאק XO אגדי, מיושן מעל 10 שנים. שוקולד, תבלינים, פירות יבשים וסיומת ארוכה. יוקרתי.',
-  'Martell Cordon Bleu':'קוניאק אייקוני מגראנד שמפיין. פרחוני, אגוזי, עם עץ עדין.',
+  'Martell Cordon Bleu':'קוניאק אייקוני עם שיעור גבוה של או־דה־וי מ־Borderies. פרחוני ואגוזי, עם אלון עדין.',
   'Aperol':'אפריטיף איטלקי מריר־מתוק. תפוז ורוברב. בסיס לאפרול שפריץ. 11% אלכוהול.',
   'Carpano Antica Formula':'ורמוט מתוק איטלקי בסגנון רוסו. וניל, קינמון ומרירות. מתאים לנגרוני ולמנהטן.',
   'Dolin Rouge / Dry / Blanc':'ורמוט צרפתי משאמברי. Rouge מתוק, Dry יבש, Blanc לבן ומתוק.',
@@ -5288,6 +5305,311 @@ const HE_BAR_DESCRIPTIONS = {
   'Nikka From The Barrel':'בלנד יפני ישירות מהחבית, 51.4%. עשיר, עץ, שוקולד ותבלינים. אייקוני.',
   'Hibiki Japanese Harmony':'בלנד יפני הרמוני מבית Suntory. פרחוני, דבשי, קליפת תפוז ועץ. אלגנטי.',
 };
+
+const STRONG_SPIRIT_CATEGORIES = new Set([
+  'Водка',
+  'Джин',
+  'Ром',
+  'Текила / Мескаль',
+  'Бренди / Коньяк / Граппа',
+  'Виски — Шотландский',
+  'Виски — Single Malt',
+  'Виски — Айлей (Islay)',
+  'Ирландский виски',
+  'Бурбон и Rye',
+  'Теннесси виски',
+  'Японский виски',
+]);
+
+const STRONG_SPIRIT_DESCRIPTION_ADDITIONS = {
+  'Ketel One': {
+    ru:'Пшеничный дистиллят объединяет колонную перегонку с небольшой долей спирта из медного куба Distilleerketel No 1. В аромате заметны цитрус и зерно, а сухой финиш несёт лёгкий перечный оттенок.',
+    en:'The wheat distillate combines column distillation with a smaller portion produced in the copper Distilleerketel No 1. Citrus and grain lead into a dry finish with faint pepper.',
+    he:'תזקיק החיטה משלב זיקוק רציף עם חלק קטן יותר המופק בדוד הנחושת Distilleerketel No 1. הדרים ודגנים מובילים לסיומת יבשה עם רמז עדין של פלפל.',
+  },
+  'Belvedere': {
+    ru:'Польская рожь придаёт Belvedere кремовую плотность и выраженный зерновой характер. Миндаль, ваниль и белый перец переходят в сухой, продолжительный финиш.',
+    en:'Polish rye gives Belvedere a creamy weight and a clearly defined grain character. Almond, vanilla and white pepper develop into a dry, lingering finish.',
+    he:'השיפון הפולני מעניק ל־Belvedere מרקם קרמי ואופי דגני ברור. שקדים, וניל ופלפל לבן מתפתחים לסיומת יבשה ומתמשכת.',
+  },
+  'Cîroc': {
+    ru:'Основой Cîroc служат французские сорта винограда Mauzac Blanc и Ugni Blanc, а финальная перегонка проходит в медном кубе. Цитрус, белые фрукты и лёгкие цветочные ноты завершаются мягко и чисто.',
+    en:'Cîroc uses the French grapes Mauzac Blanc and Ugni Blanc, with its final distillation performed in a copper pot still. Citrus, white fruit and light florals finish softly and cleanly.',
+    he:'Cîroc מבוססת על הענבים הצרפתיים Mauzac Blanc ו־Ugni Blanc, והזיקוק האחרון נעשה בדוד נחושת. הדרים, פרי לבן ונגיעות פרחוניות מסתיימים ברכות ובניקיון.',
+  },
+  'Gin Mare': {
+    ru:'Олива арбекина, базилик, розмарин и тимьян перегоняются раздельно, а затем соединяются с классическими ботаникалами. Вкус раскрывается можжевельником, солоноватыми травами и цитрусом, оставляя сухой средиземноморский финиш.',
+    en:'Arbequina olive, basil, rosemary and thyme are distilled separately before joining the classic botanicals. Juniper, savoury herbs and citrus unfold toward a dry Mediterranean finish.',
+    he:'זית ארבקינה, בזיליקום, רוזמרין וטימין מזוקקים בנפרד לפני שילובם עם הבוטניקה הקלאסית. ערער, עשבים מלוחים והדרים מתפתחים לסיומת ים־תיכונית יבשה.',
+  },
+  'Nordes': {
+    ru:'В основе Nordes — виноградный дистиллят Albariño, дополненный эвкалиптом, лавром и лимонной вербеной. Аромат цветочный и травяной, с мягким цитрусом и чистым, слегка морским финишем.',
+    en:'Nordes is built on an Albariño grape distillate, complemented by eucalyptus, bay leaf and lemon verbena. Its floral, herbal profile carries soft citrus into a clean, faintly maritime finish.',
+    he:'Nordes מבוסס על תזקיק ענבי Albariño, לצד אקליפטוס, עלי דפנה ולואיזה לימונית. הפרופיל הפרחוני והעשבוני נושא הדרים רכים אל סיומת נקייה ומעט ימית.',
+  },
+  "Hendrick's": {
+    ru:'Дистилляты из аппаратов Bennett и Carter Head соединяют перед добавлением эссенций огурца и розы. Мягкий можжевельник поддерживает цветочный аромат, свежий огурец и деликатно перечный финиш.',
+    en:'Distillates from the Bennett and Carter Head stills are combined before cucumber and rose essences are added. Gentle juniper supports florals, fresh cucumber and a delicately peppery finish.',
+    he:'תזקיקים מדודי Bennett ו־Carter Head משולבים לפני הוספת תמציות מלפפון וורד. ערער עדין תומך בפרחים, במלפפון רענן ובסיומת מפולפלת בעדינות.',
+  },
+  'Roku Gin': {
+    ru:'Шесть японских ботаникалов включают цветок и лист сакуры, два зелёных чая, перец сансё и юзу. Цитрус и чай наслаиваются друг на друга, завершаясь сухим деликатным теплом перца.',
+    en:'Six Japanese botanicals include sakura flower and leaf, two green teas, sansho pepper and yuzu. Layered citrus and tea notes finish dry, with delicate pepper warmth.',
+    he:'ששת המרכיבים היפניים כוללים פרח ועלי סאקורה, שני סוגי תה ירוק, פלפל סאנשו ויוזו. שכבות של הדרים ותה מסתיימות ביובש ובחמימות פלפל עדינה.',
+  },
+  'The Botanist': {
+    ru:'Девять классических компонентов соединяются с двадцатью двумя растениями, собранными на Айле, в аппарате Lomond по имени Ugly Betty. Можжевельник, мята, цитрус и луговые травы переходят в долгий сухой финиш.',
+    en:'Nine classic aromatics meet twenty-two hand-foraged Islay botanicals in the Lomond still named Ugly Betty. Juniper, mint, citrus and meadow herbs unfold into a long, dry finish.',
+    he:'תשעה רכיבים קלאסיים פוגשים עשרים ושניים צמחי בר מאיילה בדוד Lomond המכונה Ugly Betty. ערער, נענע, הדרים ועשבי אחו מתפתחים לסיומת ארוכה ויבשה.',
+  },
+  'Tanqueray No. Ten': {
+    ru:'Свежие грейпфрут, лайм и апельсин перегоняются небольшими партиями вместе с можжевельником и ромашкой. Яркий цитрус сменяется цветочной пряностью и чётким можжевеловым финишем.',
+    en:'Fresh grapefruit, lime and orange are distilled in small batches with juniper and chamomile. Bright citrus gives way to floral spice and a crisp juniper finish.',
+    he:'אשכולית, ליים ותפוז טריים מזוקקים באצוות קטנות עם ערער וקמומיל. הדרים בהירים מפנים מקום לתבלין פרחוני ולסיומת ערער חדה.',
+  },
+  'Monkey 47': {
+    ru:'Сорок семь ботаникалов включают бруснику из Шварцвальда, а крепость розлива составляет сорок семь процентов. Плотные можжевельник, цитрус, травы и специи сходятся в долгом сухом финише.',
+    en:'Forty-seven botanicals include Black Forest lingonberries, while the bottling strength is forty-seven percent. Dense juniper, citrus, herbs and spice converge in a long, dry finish.',
+    he:'ארבעים ושבעה מרכיבים בוטניים כוללים פירות לינגונברי מהיער השחור, והמשקה מבוקבק בחוזק של 47% אלכוהול. ערער, הדרים, עשבים ותבלינים מתכנסים לסיומת ארוכה ויבשה.',
+  },
+  'Portofino Dry Gin': {
+    ru:'Двадцать один ботаникал из окрестностей Портофино включает можжевельник, розу, майоран и шалфей. Цветочный цитрус открывает вкус, затем появляются ароматные травы и мягко смолистый финиш.',
+    en:'Twenty-one botanicals inspired by the Portofino landscape include juniper, rose, marjoram and sage. Floral citrus opens the palate before aromatic herbs and a gently resinous finish emerge.',
+    he:'עשרים ואחד מרכיבים בהשראת אזור פורטופינו כוללים ערער, ורד, מיורן ומרווה. הדרים פרחוניים פותחים את הטעם, ואחריהם עשבים ארומטיים וסיומת שרפית עדינה.',
+  },
+  'Capucana Handcrafted Cachaça': {
+    ru:'Capucana перегоняется в Бразилии из ферментированного свежего сока сахарного тростника, а не из мелассы. Зелёный тростник и спелые фрукты дополняются лёгким перцем и чистым травянистым финишем.',
+    en:'Capucana is distilled in Brazil from fermented fresh sugarcane juice rather than molasses. Green cane and ripe fruit meet light pepper before a clean, grassy finish.',
+    he:'Capucana מזוקקת בברזיל ממיץ קנה סוכר טרי שעבר תסיסה, ולא ממולסה. קנה ירוק ופרי בשל פוגשים פלפל עדין לפני סיומת נקייה ועשבונית.',
+  },
+  'Plantation Original Dark': {
+    ru:'Купаж соединяет ромы колонной и кубовой перегонки с Барбадоса с кубовыми ромами Ямайки. Экзотические фрукты и пряности складываются в насыщенный, мягкий профиль, рассчитанный прежде всего на коктейли.',
+    en:'The blend combines column- and pot-distilled rums from Barbados with Jamaican pot-still rums. Exotic fruit and spice form a rich, smooth profile designed primarily for cocktails.',
+    he:'הבלנד משלב רומים מברבדוס מזיקוק רציף ומזיקוק בדוד עם רומים ג׳מייקניים מזיקוק בדוד. פירות אקזוטיים ותבלינים יוצרים פרופיל עשיר וחלק, המיועד בעיקר לקוקטיילים.',
+  },
+  'Plantation Pineapple': {
+    ru:'Кожуру ананаса Victoria настаивают в светлом роме Plantation 3 Stars и повторно перегоняют, а мякоть отдельно настаивают в Plantation Original Dark перед финальным купажом. Спелый ананас, цитрусовая цедра и гвоздика переходят в суховатый дымный финиш.',
+    en:'Victoria pineapple rind is infused in Plantation 3 Stars white rum and redistilled, while the flesh is separately infused in Plantation Original Dark before the final blend. Ripe pineapple, citrus peel and clove lead into a dryish, smoky finish.',
+    he:'קליפות אננס מזן Victoria מושרות ברום הלבן Plantation 3 Stars ומזוקקות מחדש, בעוד שבשר הפרי מושרה בנפרד ב־Plantation Original Dark לפני הבלנד הסופי. אננס בשל, קליפת הדר וציפורן מובילים לסיומת יבשה מעט ומעושנת.',
+  },
+  'Plantation Xaymaca Special Dry': {
+    ru:'Xaymaca состоит только из ямайских ромов, перегнанных в медных кубах, что сохраняет выраженный эфирный характер. Спелый банан, ананас и цитрусовая кожура сменяются перцем и сухим пряным финишем.',
+    en:'Xaymaca uses only Jamaican pot-still rums, preserving their pronounced ester-driven character. Ripe banana, pineapple and citrus peel give way to pepper and a dry, funky finish.',
+    he:'Xaymaca מורכב רק מרומים ג׳מייקניים שזוקקו בדודי נחושת, וכך נשמר אופיים האסטרי הבולט. בננה בשלה, אננס וקליפת הדר מפנים מקום לפלפל ולסיומת יבשה ופאנקית.',
+  },
+  'Diplomatico Reserva Exclusiva': {
+    ru:'Венесуэльский купаж с высокой долей тяжёлых кубовых дистиллятов выдерживается в дубе до двенадцати лет. Апельсиновая цедра, ириска, лакрица и тёмный шоколад образуют долгий сладковато-пряный финиш.',
+    en:'This Venezuelan blend, led by heavier pot-still distillates, matures in oak for up to twelve years. Orange peel, toffee, liquorice and dark chocolate form a long, sweetly spiced finish.',
+    he:'הבלנד הוונצואלי, הנשען על תזקיקים כבדים מדודי נחושת, מתיישן באלון עד שתים עשרה שנים. קליפת תפוז, טופי, ליקריץ ושוקולד מריר יוצרים סיומת ארוכה ומתובלת במתיקות.',
+  },
+  'Zacapa 23': {
+    ru:'Zacapa 23 соединяет ромы возрастом от шести до двадцати трёх лет в высотной системе солера. Карамель, изюм и какао раскрываются корицей и имбирём, оставляя тёплый дубовый финиш.',
+    en:'Zacapa 23 blends rums aged from six to twenty-three years through a high-altitude solera system. Caramel, raisin and cacao open into cinnamon and ginger, leaving a warm oak finish.',
+    he:'Zacapa 23 משלב רומים בני שש עד עשרים ושלוש שנים במערכת סולרה בגובה רב. קרמל, צימוקים וקקאו נפתחים לקינמון וג׳ינג׳ר ומשאירים סיומת אלון חמימה.',
+  },
+  'Zacapa XO': {
+    ru:'Купаж выдержанных гватемальских ромов получает дополнительный финиш в бочках из французского дуба, ранее содержавших коньяк. Тёмная вишня, сухофрукты, какао и сладкие специи переходят в длинный полированный финиш.',
+    en:'The aged Guatemalan rum blend receives an additional finish in French oak casks that previously held cognac. Dark cherry, dried fruit, cacao and sweet spice lead into a long, polished finish.',
+    he:'בלנד הרומים המיושנים מגואטמלה מקבל סיומת נוספת בחביות אלון צרפתי שהכילו בעבר קוניאק. דובדבן כהה, פירות יבשים, קקאו ותבלינים מתוקים מובילים לסיומת ארוכה ומלוטשת.',
+  },
+  'Don Papa 7 Y.O.': {
+    ru:'Эта семилетняя версия из мелассы сахарного тростника созревает в американском дубе на филиппинском острове Негрос. Ваниль, цукаты, мёд и корица формируют мягкий, сладкий и слегка дубовый финиш.',
+    en:'This seven-year expression, made from sugarcane molasses, matures in American oak on the Philippine island of Negros. Vanilla, candied fruit, honey and cinnamon shape a soft, sweet, lightly oaked finish.',
+    he:'גרסה זו בת שבע השנים, המיוצרת ממולסת קנה סוכר, מתיישנת באלון אמריקאי באי נגרוס שבפיליפינים. וניל, פירות מסוכרים, דבש וקינמון יוצרים סיומת רכה, מתוקה ומעט אלונית.',
+  },
+  'Don Papa Masskara': {
+    ru:'Masskara сочетает ром Don Papa с филиппинским каламанси и перцем siling labuyo. Сладкий цитрус и ваниль встречаются со сдержанным теплом чили в округлом ароматном финише.',
+    en:'Masskara combines Don Papa rum with Philippine calamansi and siling labuyo pepper. Sweet citrus and vanilla meet restrained chilli warmth in a rounded, aromatic finish.',
+    he:'Masskara משלב רום Don Papa עם קלמנסי פיליפיני ופלפל siling labuyo. הדרים מתוקים ווניל פוגשים חמימות צ׳ילי מרוסנת בסיומת עגולה וארומטית.',
+  },
+  'Patron Silver': {
+    ru:'Patron Silver производится из стопроцентной голубой агавы Weber и разливается без бочковой выдержки. Печёная агава, цитрус и белый перец сохраняют свежесть до чистого растительного финиша.',
+    en:'Patron Silver is made entirely from Blue Weber agave and bottled without barrel ageing. Cooked agave, citrus and white pepper remain fresh through a clean, vegetal finish.',
+    he:'Patron Silver מיוצרת כולה מאגבת Weber כחולה ומבוקבקת ללא יישון בחבית. אגבה אפויה, הדרים ופלפל לבן נשארים רעננים עד לסיומת נקייה וצמחית.',
+  },
+  'Patron Reposado': {
+    ru:'Patron Reposado делают из стопроцентной голубой агавы Weber, а затем выдерживают не менее четырёх месяцев в дубовых бочках. Мёд, ваниль и мягкий дуб округляют вкус печёной агавы и цитруса.',
+    en:'Patron Reposado is made entirely from Blue Weber agave, then aged for at least four months in oak barrels. Honey, vanilla and soft oak round out the cooked agave and citrus.',
+    he:'Patron Reposado מיוצרת כולה מאגבת Weber כחולה ולאחר מכן מתיישנת לפחות ארבעה חודשים בחביות אלון. דבש, וניל ואלון רך מעגלים את טעמי האגבה האפויה וההדרים.',
+  },
+  'Patron Anejo': {
+    ru:'Patron Anejo выдерживается в дубе более двенадцати месяцев, углубляя характер дистиллята из голубой агавы. Изюм, ваниль и карамель соединяются с перцем и лёгким дымом в продолжительном дубовом финише.',
+    en:'Patron Anejo spends more than twelve months in oak, deepening its Blue Weber agave character. Raisin, vanilla and caramel join pepper and light smoke in a lingering oak finish.',
+    he:'Patron Anejo מתיישנת באלון יותר משנים עשר חודשים ומעמיקה את אופייה של אגבת Weber הכחולה. צימוקים, וניל וקרמל מצטרפים לפלפל ולעשן קל בסיומת אלונית מתמשכת.',
+  },
+  'Montelobos Espadin': {
+    ru:'Органическую агаву Espadin запекают под землёй, сбраживают дикими дрожжами в открытых сосновых чанах и перегоняют в меди. Печёная и зелёная агава сочетается с орехами, влажной землёй и сдержанным дымом.',
+    en:'Organic Espadin agave is roasted underground, wild-fermented in open pine vats and distilled in copper. Cooked and green agave combine with nuts, damp earth and restrained smoke.',
+    he:'אגבת Espadin אורגנית נצלית מתחת לאדמה, תוססת פרא במכלי אורן פתוחים ומזוקקת בנחושת. אגבה אפויה וירוקה משתלבת באגוזים, אדמה לחה ועשן מרוסן.',
+  },
+  'Clase Azul Plata': {
+    ru:'Сердцевины голубой агавы медленно запекают в кирпичных печах, затем сусло дважды перегоняют в медных кубах. Свежая агава, лимонная цедра и травы переходят в мягкий перечный финиш.',
+    en:'Blue agave hearts are slowly cooked in brick ovens before the fermented juice is twice distilled in copper pots. Fresh agave, lemon peel and herbs lead into a soft pepper finish.',
+    he:'ליבות אגבה כחולה מתבשלות באיטיות בתנורי לבנים, ולאחר מכן המיץ התוסס מזוקק פעמיים בדודי נחושת. אגבה רעננה, קליפת לימון ועשבים מובילים לסיומת פלפל רכה.',
+  },
+  'Clase Azul Reposado': {
+    ru:'Clase Azul Reposado созревает восемь месяцев в бочках из-под американского виски после двойной медной перегонки. Сироп агавы, ваниль, цукаты и корица завершаются округлым орехово-дубовым послевкусием.',
+    en:'Clase Azul Reposado matures for eight months in American whiskey casks after double copper distillation. Agave syrup, vanilla, candied fruit and cinnamon finish with rounded nutty oak.',
+    he:'Clase Azul Reposado מתיישנת שמונה חודשים בחביות ויסקי אמריקאי לאחר זיקוק כפול בנחושת. סירופ אגבה, וניל, פירות מסוכרים וקינמון מסתיימים באלון אגוזי ועגול.',
+  },
+  'Clase Azul Mezcal Durango': {
+    ru:'Этот мескаль производится в Дуранго только из местной агавы Cenizo, которую готовят в земляной печи. Цитрус, зелёные травы, печёная агава и гвоздика сменяются арахисом, тростниковым сахаром, дымной древесиной и шоколадом.',
+    en:'This Durango mezcal is made solely from local Cenizo agave cooked in an earthen oven. Citrus, green herbs, cooked agave and clove give way to peanut, brown sugar, smoked wood and chocolate.',
+    he:'המזקאל מדורנגו מיוצר רק מאגבת Cenizo מקומית המתבשלת בתנור אדמה. הדרים, עשבים ירוקים, אגבה אפויה וציפורן מפנים מקום לבוטנים, סוכר חום, עץ מעושן ושוקולד.',
+  },
+  'Poli Grappa Sarpa Oro': {
+    ru:'Выжимки Merlot и Cabernet перегоняют паром, затем граппа четыре года созревает в небольших дубовых барриках. Экзотические фрукты, ваниль, миндаль и жареный фундук образуют тёплый округлый финиш.',
+    en:'Merlot and Cabernet pomace is steam-distilled before the grappa spends four years in small oak barriques. Exotic fruit, vanilla, almond and toasted hazelnut form a warm, rounded finish.',
+    he:'גפת Merlot ו־Cabernet מזוקקת באדים, ולאחר מכן הגראפה מתיישנת ארבע שנים בחביות אלון קטנות. פרי אקזוטי, וניל, שקדים ואגוז לוז קלוי יוצרים סיומת חמימה ועגולה.',
+  },
+  'Nonino Grappa Moscato': {
+    ru:'Свежие выжимки Moscato медленно перегоняют партиями в медных паровых кубах, отделяя головы и хвосты. Роза, шалфей и ваниль подчёркивают аромат винограда, оставляя мягкий цветочный финиш.',
+    en:'Fresh Moscato pomace is slowly batch-distilled in copper steam stills, with heads and tails removed. Rose, sage and vanilla highlight the grape aroma before a soft, floral finish.',
+    he:'גפת Moscato טרייה מזוקקת באיטיות באצוות בדודי נחושת עם אדים, תוך הפרדת הראשים והזנבות. ורד, מרווה ווניל מדגישים את ניחוח הענבים לפני סיומת רכה ופרחונית.',
+  },
+  'Pisco Barsol Primero Quebranta': {
+    ru:'Вино из стопроцентного винограда Quebranta перегоняют до питьевой крепости одной партией, не добавляя воду и не используя дуб. Груша, красное яблоко и виноград сменяются цитрусом, жареным миндалём и долгим округлым финишем.',
+    en:'Wine from pure Quebranta grapes is batch-distilled to bottling strength without added water or oak ageing. Pear, red apple and grape yield to citrus, toasted almond and a long, rounded finish.',
+    he:'יין מענבי Quebranta בלבד מזוקק באצווה לחוזק הביקבוק, ללא תוספת מים או יישון באלון. אגס, תפוח אדום וענבים מפנים מקום להדרים, שקד קלוי וסיומת ארוכה ועגולה.',
+  },
+  'Courvoisier VSOP': {
+    ru:'Courvoisier VSOP соединяет спирты четырёх крю, включая Borderies, обе Champagne и Fins Bois. Спелые косточковые фрукты и жасмин переходят в имбирный пряник, свежий дуб и шелковистый финиш.',
+    en:'Courvoisier VSOP marries eaux-de-vie from four crus, including Borderies, both Champagne areas and Fins Bois. Ripe stone fruit and jasmine develop into gingerbread, fresh oak and a silky finish.',
+    he:'Courvoisier VSOP משלב או־דה־וי מארבעה אזורי cru, ובהם Borderies, שני אזורי Champagne ו־Fins Bois. פרי גלעין בשל ויסמין מתפתחים ללחם זנגביל, אלון טרי וסיומת משיית.',
+  },
+  'Metaxa Grande Fine': {
+    ru:'Grande Fine соединяет выдержанные винные дистилляты, сладкое мускатное вино Самоса и средиземноморские растения. Сухая слива, белый изюм, мускатный орех и дуб переходят в стойкий медово-пряный финиш.',
+    en:'Grande Fine combines matured wine distillates, sweet Samos Muscat wine and Mediterranean botanicals. Dried plum, white raisin, nutmeg and oak move into a sustained honeyed, spiced finish.',
+    he:'Grande Fine משלב תזקיקי יין מיושנים, יין מוסקט מתוק מסאמוס וצמחים ים־תיכוניים. שזיף מיובש, צימוקים לבנים, אגוז מוסקט ואלון עוברים לסיומת מתמשכת של דבש ותבלינים.',
+  },
+  'Hennessy XO': {
+    ru:'В купаже Hennessy XO самые молодые коньячные спирты соответствуют минимальной десятилетней выдержке категории XO. Цукаты, какао и чёрный перец углубляются дубом, оставляя очень долгий тёплый финиш.',
+    en:'In the Hennessy XO blend, the youngest eaux-de-vie meet the category minimum of ten years. Candied fruit, cacao and black pepper deepen through oak, leaving a very long, warm finish.',
+    he:'בבלנד Hennessy XO, האו־דה־וי הצעירים ביותר עומדים במינימום הקטגוריה של עשר שנים. פירות מסוכרים, קקאו ופלפל שחור מעמיקים דרך האלון ומשאירים סיומת ארוכה וחמימה מאוד.',
+  },
+  'Martell Cordon Bleu': {
+    ru:'Высокая доля старых спиртов Borderies определяет стиль Cordon Bleu; при выдержке почти не используют новый дуб, предпочитая уже служившие бочки «fûts roux». Слива, засахаренный апельсин, жареный миндаль и корица формируют продолжительный фруктово-пряный финиш.',
+    en:'A high proportion of old Borderies eaux-de-vie defines Cordon Bleu; very little new oak is used for maturation, with seasoned casks known as “red barrels” preferred instead. Plum, candied orange, toasted almond and cinnamon shape a lingering fruit-and-spice finish.',
+    he:'שיעור גבוה של או־דה־וי ישנים מ־Borderies מגדיר את Cordon Bleu; ביישונו כמעט שלא משתמשים באלון חדש, אלא מעדיפים חביות שכבר שימשו ליישון ומכונות ״חביות אדומות״. שזיף, תפוז מסוכר, שקד קלוי וקינמון יוצרים סיומת פירותית ומתובלת מתמשכת.',
+  },
+  'Chivas Regal 18 YO': {
+    ru:'Все солодовые и зерновые компоненты купажа выдержаны не менее восемнадцати лет, а основу стиля даёт Strathisla. Сухофрукты, маслянистая ириска и тёмный шоколад переходят в цветочно-дымный, очень тёплый финиш.',
+    en:'Every malt and grain whisky in the blend matures for at least eighteen years, with Strathisla shaping the house style. Dried fruit, buttery toffee and dark chocolate lead to a floral, smoky, very warm finish.',
+    he:'כל ויסקי מאלט ודגנים בבלנד מתיישן לפחות שמונה עשרה שנים, כאשר Strathisla מעצב את סגנון הבית. פירות יבשים, טופי חמאתי ושוקולד מריר מובילים לסיומת פרחונית, מעושנת וחמימה מאוד.',
+  },
+  'Chivas Regal 21 YO Royal Salute': {
+    ru:'The Signature Blend состоит из шотландских виски возрастом не менее двадцати одного года, а его формула сохраняется с 1953 года. Груша и апельсиновый мармелад сменяются пряностями, фундуком и долгим суховатым финишем.',
+    en:'The Signature Blend contains Scotch whiskies aged at least twenty-one years, following a formula maintained since 1953. Pear and orange marmalade yield to spice, hazelnut and a long, dryish finish.',
+    he:'The Signature Blend מורכב מוויסקי סקוטי בני עשרים ואחת שנים לפחות, לפי נוסחה הנשמרת מאז 1953. אגס ומרמלדת תפוז מפנים מקום לתבלינים, אגוז לוז וסיומת ארוכה ויבשה מעט.',
+  },
+  'Chivas Regal 25 YO': {
+    ru:'Современный Chivas 25 воссоздаёт купаж, впервые выпущенный в 1909 году, используя виски возрастом не менее двадцати пяти лет. Сладкий апельсин, персик и марципан дополняются орехами и долгим округлым финишем.',
+    en:'Modern Chivas 25 revives a blend first released in 1909, using whiskies aged for at least twenty-five years. Sweet orange, peach and marzipan gain nuttiness before a long, rounded finish.',
+    he:'Chivas 25 המודרני משחזר בלנד שהושק לראשונה בשנת 1909, מוויסקי בני עשרים וחמש שנים לפחות. תפוז מתוק, אפרסק ומרציפן מקבלים אגוזיות לפני סיומת ארוכה ועגולה.',
+  },
+  'Glenfiddich 12 YO': {
+    ru:'Односолодовый дистиллят не менее двенадцати лет созревает в американских бурбонных и испанских хересных бочках. Свежая груша, солод и ириска развиваются в мягкий, слегка дубовый финиш.',
+    en:'The single malt matures for at least twelve years in American bourbon and Spanish sherry casks. Fresh pear, malt and butterscotch develop into a soft, lightly oaked finish.',
+    he:'הסינגל מאלט מתיישן לפחות שתים עשרה שנים בחביות בורבון אמריקאיות ושרי ספרדיות. אגס טרי, לתת וטופי מתפתחים לסיומת רכה ומעט אלונית.',
+  },
+  'Glenfiddich 18 YO': {
+    ru:'Виски из американских и европейских дубовых бочек соединяют небольшими пронумерованными партиями после восемнадцатилетней выдержки. Печёное яблоко, сухофрукты и корица углубляются орехами, цитрусом и продолжительным дубовым финишем.',
+    en:'Whiskies from American and European oak casks are married in small numbered batches after eighteen years. Baked apple, dried fruit and cinnamon deepen through nuts, citrus and a lingering oak finish.',
+    he:'ויסקי מחביות אלון אמריקאיות ואירופיות משולבים באצוות קטנות וממוספרות לאחר שמונה עשרה שנים. תפוח אפוי, פירות יבשים וקינמון מעמיקים באגוזים, הדרים וסיומת אלונית מתמשכת.',
+  },
+  'The Balvenie 18 YO Pedro Ximenez Cask': {
+    ru:'После основной выдержки восемнадцатилетний Balvenie получает второе созревание в бочках из-под сладкого хереса Pedro Ximenez. Мёд и терпкие фрукты соединяются с лавандой, живым дубом и насыщенным сладко-пряным финишем.',
+    en:'After its primary maturation, this eighteen-year Balvenie receives a second ageing in sweet Pedro Ximenez sherry casks. Honey and tart fruit meet lavender, lively oak and a rich, sweetly spiced finish.',
+    he:'לאחר היישון הראשוני, Balvenie בן שמונה עשרה השנים מתיישן שוב בחביות שרי Pedro Ximenez מתוק. דבש ופרי חמצמץ פוגשים לבנדר, אלון חי וסיומת עשירה ומתובלת במתיקות.',
+  },
+  'The Balvenie 21 YO Port Wood': {
+    ru:'После длительной выдержки в традиционном дубе купаж Balvenie переводят в большие бочки, ранее содержавшие портвейн. Спелый изюм, мёд и красные фрукты переходят в шелковистый пряный вкус и долгий ореховый финиш.',
+    en:'After long maturation in traditional oak, the Balvenie vatting moves into large casks that previously held port. Ripe raisin, honey and red fruit become silky spice and a long, nutty finish.',
+    he:'לאחר יישון ממושך באלון מסורתי, בלנד Balvenie עובר לחביות גדולות שהכילו בעבר פורט. צימוקים בשלים, דבש ופרי אדום הופכים לתבלין משיי ולסיומת ארוכה ואגוזית.',
+  },
+  'Macallan 12 YO Double Cask': {
+    ru:'Macallan 12 созревает в американском и европейском дубе, предварительно выдержавшем херес Oloroso. Помадка, цитрус и сливочная ваниль соединяются с имбирём, мускатным орехом и мягким дубовым финишем.',
+    en:'Macallan 12 matures in American and European oak casks previously seasoned with Oloroso sherry. Fudge, citrus and creamy vanilla join ginger, nutmeg and a softly oaked finish.',
+    he:'Macallan 12 מתיישן בחביות אלון אמריקאיות ואירופיות שתובלו קודם בשרי Oloroso. פאדג׳, הדרים ווניל קרמי מצטרפים לג׳ינג׳ר, אגוז מוסקט וסיומת אלונית רכה.',
+  },
+  'Macallan 15 YO Double Cask': {
+    ru:'Пятнадцатилетняя выдержка проходит в американских и европейских дубовых бочках, обе группы которых насыщены хересом. Сухофрукты, ириска и печёное яблоко переходят в изюм, корицу и устойчивую древесную пряность.',
+    en:'Fifteen years of maturation take place in American and European oak, with both cask groups seasoned by sherry. Dried fruit, butterscotch and baked apple lead to raisin, cinnamon and lingering wood spice.',
+    he:'חמש עשרה שנות יישון עוברות באלון אמריקאי ואירופי, כששתי קבוצות החביות תובלו בשרי. פירות יבשים, טופי ותפוח אפוי מובילים לצימוקים, קינמון ותבלין עץ מתמשך.',
+  },
+  'Macallan 18 YO Double Cask': {
+    ru:'Американский и европейский дуб, насыщенный хересом, формирует профиль Double Cask на протяжении восемнадцати лет. Сухофрукты, ириска и апельсин углубляются имбирём, тёмным шоколадом и долгим тёплым дубовым финишем.',
+    en:'Sherry-seasoned American and European oak shape the Double Cask profile for eighteen years. Dried fruit, toffee and orange deepen through ginger, dark chocolate and a long, warm oak finish.',
+    he:'אלון אמריקאי ואירופי שתובל בשרי מעצב את פרופיל Double Cask במשך שמונה עשרה שנים. פירות יבשים, טופי ותפוז מעמיקים בג׳ינג׳ר, שוקולד מריר וסיומת אלונית ארוכה וחמימה.',
+  },
+  'Laphroaig Select': {
+    ru:'Select соединяет спирты из бочек Oloroso, Pedro Ximenez и бурбонных quarter casks, затем получает финиш в новом американском дубе. Торфяной дым и водоросли смягчаются красными фруктами, лаймом, марципаном и цветочным послевкусием.',
+    en:'Select combines whisky from Oloroso, Pedro Ximenez and bourbon quarter casks before finishing in new American oak. Peat smoke and seaweed soften through red fruit, lime, marzipan and a floral close.',
+    he:'Select משלב ויסקי מחביות Oloroso, Pedro Ximenez ורבעי חביות בורבון, ואז מקבל סיומת באלון אמריקאי חדש. עשן כבול ואצות מתרככים בפרי אדום, ליים, מרציפן וסיום פרחוני.',
+  },
+  'Ardbeg 10': {
+    ru:'Ardbeg 10 созревает в бочках из-под бурбона и разливается без холодной фильтрации. Лимон, лайм и солёный торф переходят в эспрессо, смолистый дым и очень долгий пепельный финиш.',
+    en:'Ardbeg 10 matures in ex-bourbon barrels and is bottled without chill filtration. Lemon, lime and briny peat develop into espresso, tarry smoke and a very long, ashy finish.',
+    he:'Ardbeg 10 מתיישן בחביות בורבון לשעבר ומבוקבק ללא סינון בקור. לימון, ליים וכבול מלוח מתפתחים לאספרסו, עשן זפתי וסיומת אפרית ארוכה מאוד.',
+  },
+  'Bruichladdich Octomore 14.1': {
+    ru:'Эта версия Octomore производится из шотландского ячменя Concerto и пять лет созревает в бочках первого наполнения из-под американского виски. Дымная ваниль, карамель и яркий цитрус встречаются с жареным кофе, минеральным торфом и солоноватым финишем.',
+    en:'This Octomore edition uses Scottish Concerto barley and matures five years in first-fill American whiskey casks. Smoked vanilla, caramel and bright citrus meet roasted coffee, mineral peat and a lingering saline finish.',
+    he:'גרסת Octomore זו מיוצרת משעורת Concerto סקוטית ומתיישנת חמש שנים בחביות ויסקי אמריקאי במילוי ראשון. וניל מעושן, קרמל והדרים בהירים פוגשים קפה קלוי, כבול מינרלי וסיומת מלוחה מתמשכת.',
+  },
+  'West Cork Bog Oak': {
+    ru:'Трижды перегнанный single malt четыре года созревает в хересных бочках, затем финишируется в бочках, обожжённых болотным дубом Glengarriff. Сухофрукты и солод дополняются поджаренной древесиной, мягкими специями и землисто-дымным финишем.',
+    en:'The triple-distilled single malt spends four years in sherry casks before finishing in barrels charred with Glengarriff bog oak. Dried fruit and malt gain toasted wood, gentle spice and an earthy, smoky finish.',
+    he:'הסינגל מאלט המזוקק שלוש פעמים מתיישן ארבע שנים בחביות שרי, ואז מסיים בחביות שנחרכו באלון ביצה מ־Glengarriff. פירות יבשים ולת מקבלים עץ קלוי, תבלין עדין וסיומת אדמתית ומעושנת.',
+  },
+  'Redbreast 12 YO': {
+    ru:'Смесь соложёного и несоложёного ячменя трижды перегоняют в медных кубах и двенадцать лет выдерживают в бочках бурбона и Oloroso. Сухофрукты, орехи и пряности переходят в поджаренный дуб и долгое сложное послевкусие.',
+    en:'Malted and unmalted barley are triple-distilled in copper pots and matured twelve years in bourbon and Oloroso casks. Dried fruit, nuts and spice lead into toasted oak and a long, complex finish.',
+    he:'שעורה מולתת ולא מולתת מזוקקת שלוש פעמים בדודי נחושת ומתיישנת שתים עשרה שנים בחביות בורבון ו־Oloroso. פירות יבשים, אגוזים ותבלינים מובילים לאלון קלוי ולסיומת ארוכה ומורכבת.',
+  },
+  'Woodford Reserve Bourbon': {
+    ru:'Его затор содержит 72 процента кукурузы, 18 процентов ржи и 10 процентов соложёного ячменя перед выдержкой в новом обожжённом дубе. Вишня, апельсин и какао соединяются с ржаной пряностью в тёплом древесном финише.',
+    en:'Its mash is 72 percent corn, 18 percent rye and 10 percent malted barley before new charred oak maturation. Cherry, orange and cacao meet rye spice in a warm wood finish.',
+    he:'המחית מכילה 72 אחוז תירס, 18 אחוז שיפון ו־10 אחוז שעורה מולתת לפני יישון באלון חרוך חדש. דובדבן, תפוז וקקאו פוגשים תבלין שיפון בסיומת עץ חמימה.',
+  },
+  'Rittenhouse Straight Rye': {
+    ru:'Rittenhouse соответствует стандарту Bottled in Bond, выдерживается не менее четырёх лет и разливается при крепости пятьдесят процентов. Сухофрукты, ириска и сладкий перец переходят в какао, цитрус, корицу и стойкую кленовую пряность.',
+    en:'Rittenhouse follows the Bottled in Bond standard, matures at least four years and is bottled at fifty percent. Dried fruit, toffee and sweet pepper lead to cacao, citrus, cinnamon and lingering maple spice.',
+    he:'Rittenhouse עומד בתקן Bottled in Bond, מתיישן לפחות ארבע שנים ומבוקבק בחוזק חמישים אחוז. פירות יבשים, טופי ופלפל מתוק מובילים לקקאו, הדרים, קינמון ותבלין מייפל מתמשך.',
+  },
+  'Jim Beam Single Barrel': {
+    ru:'Каждый розлив происходит из одной отобранной бочки нового обожжённого американского дуба, поэтому между партиями возможны небольшие различия. Карамель, ваниль и кукурузная сладость углубляются поджаренным дубом, пряностями и продолжительным тёплым финишем.',
+    en:'Each bottling comes from one selected new charred American oak barrel, allowing small variations between releases. Caramel, vanilla and corn sweetness deepen through toasted oak, baking spice and a lingering warm finish.',
+    he:'כל ביקבוק מגיע מחבית אחת נבחרת של אלון אמריקאי חדש וחרוך, ולכן ייתכנו הבדלים קטנים בין מהדורות. קרמל, וניל ומתיקות תירס מעמיקים באלון קלוי, תבליני אפייה וסיומת חמימה ומתמשכת.',
+  },
+  'Gentleman Jack': {
+    ru:'Gentleman Jack дважды смягчают через уголь сахарного клёна, до бочки и повторно после выдержки. Ваниль, тёмная яблочная кожура и карамель соединяются с мягким поджаренным дубом и суховатым фруктовым финишем.',
+    en:'Gentleman Jack is mellowed through sugar maple charcoal twice, before barreling and again after maturation. Vanilla, dark apple peel and caramel meet soft toasted oak and a dryish fruit finish.',
+    he:'Gentleman Jack עובר ריכוך בפחם מייפל סוכר פעמיים, לפני החבית ושוב לאחר היישון. וניל, קליפת תפוח כהה וקרמל פוגשים אלון קלוי רך וסיומת פרי יבשה מעט.',
+  },
+  "Jack Daniel's Single Barrel": {
+    ru:'Виски отбирают из одной бочки на верхних этажах склада, где перепады температуры усиливают контакт с новым обожжённым дубом. Карамель, ваниль и банан дополняются поджаренной древесиной, пряностями и насыщенным сухим финишем.',
+    en:'The whiskey is drawn from one barrel on the warehouse’s upper floors, where temperature swings intensify contact with new charred oak. Caramel, vanilla and banana gain toasted wood, spice and a robust, dry finish.',
+    he:'הוויסקי נלקח מחבית אחת בקומות העליונות של המחסן, שבהן שינויי טמפרטורה מעצימים מגע עם אלון חרוך חדש. קרמל, וניל ובננה מקבלים עץ קלוי, תבלינים וסיומת מלאה ויבשה.',
+  },
+  'Nikka From The Barrel': {
+    ru:'Более ста солодовых и зерновых виски купажируют, затем возвращают в бочки на несколько месяцев для дополнительного объединения. Ваниль, шоколад и апельсиновая цедра сменяются плотным дубом, пряностью и древесно-горьким финишем.',
+    en:'More than one hundred malt and grain whiskies are blended, then returned to casks for several months of further marriage. Vanilla, chocolate and orange peel yield to firm oak, spice and a woody, bitter finish.',
+    he:'יותר ממאה ויסקי מאלט ודגנים משולבים, ואז מוחזרים לחביות לכמה חודשי איחוד נוסף. וניל, שוקולד וקליפת תפוז מפנים מקום לאלון מוצק, תבלינים וסיומת עצית ומרירה.',
+  },
+  'Hibiki Japanese Harmony': {
+    ru:'Купаж соединяет солодовые и зерновые виски Suntory из Yamazaki, Hakushu и Chita, включая компоненты с влиянием японского дуба Mizunara. Роза и личи переходят в мёд, засахаренный апельсин и тонкий пряно-древесный финиш.',
+    en:'The blend combines Suntory malt and grain whiskies from Yamazaki, Hakushu and Chita, including components influenced by Japanese Mizunara oak. Rose and lychee lead into honey, candied orange and a subtle spiced-wood finish.',
+    he:'הבלנד משלב ויסקי מאלט ודגנים של Suntory מ־Yamazaki, Hakushu ו־Chita, כולל רכיבים שהושפעו מאלון Mizunara יפני. ורד וליצ׳י מובילים לדבש, תפוז מסוכר וסיומת עץ מתובלת ועדינה.',
+  },
+};
+
+function strongSpiritDescriptionAddition(i) {
+  if (!i || !STRONG_SPIRIT_CATEGORIES.has(i.cat)) return '';
+  const addition = STRONG_SPIRIT_DESCRIPTION_ADDITIONS[i.name];
+  return addition?.[LANG] || addition?.ru || '';
+}
+
 function heWineDescription(i, fallbackDesc) {
   const original = i?.desc_en || fallbackDesc || '';
   const grapes = extractGrapes(original);
@@ -5355,6 +5677,9 @@ function itemSearchText(sec, i) {
     i.cat, CAT_EN[i.cat], CAT_HE[i.cat], i.name, i.name_en, i.name_ru, heItemText(i).name,
     i.desc, i.desc_en, i.desc_ru, heItemText(i).desc, heAutoDesc(i), i.price, i.vol
   ];
+  if (sec === 'bar' && STRONG_SPIRIT_DESCRIPTION_ADDITIONS[i.name]) {
+    parts.push(...Object.values(STRONG_SPIRIT_DESCRIPTION_ADDITIONS[i.name]));
+  }
   if (sec === 'wine') {
     parts.push(i.img, wineVolumeSearchAliases(i), wineNameSearchAliases(i));
   }
@@ -6454,7 +6779,7 @@ const barItems = [
     desc:"Бразильская кашаса (тростниковый дистиллят). Травяная, фруктовая. База для Caipirinha.", desc_en:"Brazilian cachaça (sugarcane distillate). Herbal, fruity. Base for Caipirinha." },
   { cat:"Ром", name:"Plantation Original Dark", price:"12€", vol:"50 мл",
     img: "Plantation Original Dark.png",
-    desc:"Тёмный ром Барбадос + Тринидад. Карамель, ваниль, специи. Для тёмных коктейлей.", desc_en:"Dark rum Barbados + Trinidad. Caramel, vanilla, spices. For dark cocktails." },
+    desc:"Тёмный купаж ромов Барбадоса и Ямайки. Экзотические фрукты, специи и мягкая насыщенность.", desc_en:"Dark rum blend from Barbados and Jamaica. Exotic fruit, spice and smooth richness." },
   { cat:"Ром", name:"Plantation Pineapple", price:"12€", vol:"50 мл",
     img: "Plantation Pineapple.png",
     desc:"Ром Plantation, настоянный на ананасе. Тропический, сладкий. Piña Colada, Daiquiri.", desc_en:"Plantation rum infused with pineapple. Tropical, sweet. Piña Colada, Daiquiri." },
@@ -6475,7 +6800,7 @@ const barItems = [
     desc:"Филиппинский ром 7 лет. Ваниль, мёд, тростниковый сахар. Популярен как сипинг-ром.", desc_en:"Philippine rum aged 7 years. Vanilla, honey, cane sugar. A great sipper." },
   { cat:"Ром", name:"Don Papa Masskara", price:"14€", vol:"50 мл",
     img: "Don Papa Masskara.png",
-    desc:"Don Papa без выдержки — легче и слаще 7-летнего. Праздничная этикетка.", desc_en:"Don Papa unaged — lighter and sweeter than the 7-year. Festive label." },
+    desc:"Филиппинский ром с каламанси и перцем siling labuyo. Цитрусовый, насыщенный, с мягкой пряностью.", desc_en:"Philippine rum with calamansi and siling labuyo pepper. Citrusy and rich, with gentle spice." },
 
   // ─── ТЕКИЛА / МЕСКАЛЬ ───
   { cat:"Текила / Мескаль", name:"Patron Silver", price:"13€", vol:"50 мл",
@@ -6483,13 +6808,13 @@ const barItems = [
     desc:"Мексиканская бланко-текила. Цветочная, цитрусовая, чистая. Идеальна для Margarita.", desc_en:"Mexican blanco tequila. Floral, citrusy, clean. Perfect for Margarita." },
   { cat:"Текила / Мескаль", name:"Patron Reposado", price:"14€", vol:"50 мл",
     img: "Patron Reposado.png",
-    desc:"Выдержана 2 месяца в дубе. Ваниль и дуб добавляются к цитрусу. Мягче Blanco.", desc_en:"Aged 2 months in oak. Vanilla and oak complement the citrus. Smoother than Blanco." },
+    desc:"Выдержана не менее четырёх месяцев в дубовых бочках. Печёная агава и цитрус дополнены ванилью и мягким дубом.", desc_en:"Aged for at least four months in oak barrels. Cooked agave and citrus are complemented by vanilla and soft oak." },
   { cat:"Текила / Мескаль", name:"Patron Anejo", price:"15€", vol:"50 мл",
     img: "Patron Anejo.png",
     desc:"Выдержана более года. Карамель, дуб, тёплые специи. Сипинг-текила — чисто, со льдом.", desc_en:"Aged over a year. Caramel, oak, warm spices. Sipping tequila — neat, with salt." },
   { cat:"Текила / Мескаль", name:"Montelobos Espadin", price:"14€", vol:"50 мл",
     img: "Montelobos Espadin.png",
-    desc:"Мексиканский мескаль из агавы Эспадин. Копчёный, дымный — это не текила. Для характера.", desc_en:"Mexican mezcal from Espadín agave. Smoky, peaty — this is not tequila. For adventurers." },
+    desc:"Мексиканский мескаль из органически выращенной агавы Эспадин. Печёная и зелёная агава, землистые тона и сдержанный дым.", desc_en:"Mexican mezcal made from organically cultivated Espadín agave. Cooked and green agave, earthy notes and restrained smoke." },
   { cat:"Текила / Мескаль", name:"Clase Azul Plata", price:"28€", vol:"50 мл",
     img: "Clase Azul Plata.png",
     desc:"Люкс-текила Blanco в керамическом флаконе. Цветочная, мягкая, сладкая.", desc_en:"Luxury Blanco tequila in a ceramic bottle. Floral, smooth, sweet." },
@@ -6503,7 +6828,7 @@ const barItems = [
   // ─── БРЕНДИ / КОНЬЯК / ГРАППА ───
   { cat:"Бренди / Коньяк / Граппа", name:"Poli Grappa Sarpa Oro", price:"10€", vol:"50 мл",
     img: "Poli Grappa Sarpa Oro.png",
-    desc:"Итальянская граппа из Бордо + Мерло. Золотистая, выдержанная в дубе. Нежная для граппы.", desc_en:"Italian grappa from Bordeaux + Merlot pomace. Golden, oak-aged. Gentle for grappa." },
+    desc:"Итальянская граппа из выжимок Мерло и Каберне. Золотистая, четыре года выдерживается в дубе.", desc_en:"Italian grappa from Merlot and Cabernet pomace. Golden and aged four years in oak." },
   { cat:"Бренди / Коньяк / Граппа", name:"Nonino Grappa Moscato", price:"10€", vol:"50 мл",
     img: "Nonino Grappa Moscato.png",
     desc:"Граппа из выжимок Муската. Цветочный, виноградный аромат. Мягче типичной граппы.", desc_en:"Grappa from Muscat pomace. Floral, grapey aroma. Softer than typical grappa." },
@@ -6512,16 +6837,16 @@ const barItems = [
     desc:"Перуанский писко из винограда Кебранта. Фруктовый, без выдержки. База для Pisco Sour.", desc_en:"Peruvian pisco from Quebranta grapes. Fruity, unaged. Base for Pisco Sour." },
   { cat:"Бренди / Коньяк / Граппа", name:"Courvoisier VSOP", price:"14€", vol:"50 мл",
     img: "Courvoisier VSOP.png",
-    desc:"Французский коньяк VSOP (4–10 лет). Сухофрукты, ваниль, дуб. Для коктейлей Sidecar и Old Fashioned.", desc_en:"French cognac VSOP (4–10 years). Dried fruit, vanilla, oak. For Sidecar, Old Fashioned." },
+    desc:"Французский коньяк VSOP из четырёх крю, выдерживаемый до двенадцати лет. Фруктовый, цветочный и пряный.", desc_en:"French VSOP cognac from four crus, aged for up to twelve years. Fruity, floral and gently spiced." },
   { cat:"Бренди / Коньяк / Граппа", name:"Metaxa Grande Fine", price:"20€", vol:"50 мл",
     img: "Metaxa Grande Fine.png",
-    desc:"Греческий бренди — смесь бренди и мускатного вина. Сладковатый, фруктовый. Не коньяк!", desc_en:"Greek brandy — blend of brandy and muscat wine. Slightly sweet, fruity. Not a cognac." },
+    desc:"Греческий спиртной напиток из сладкого мускатного вина Самоса, винных дистиллятов и средиземноморских растений. Фруктовый, медовый и пряный.", desc_en:"Greek spirit combining sweet Samos Muscat wine, wine distillates and Mediterranean botanicals. Fruity, honeyed and spiced." },
   { cat:"Бренди / Коньяк / Граппа", name:"Hennessy XO", price:"30€", vol:"50 мл",
     img: "Hennessy XO.png",
     desc:"Легендарный коньяк XO (10+ лет). Шоколад, специи, сухофрукты, долгий финал. Люкс.", desc_en:"Legendary XO cognac (10+ years). Chocolate, spice, dried fruit, long finish. Luxury." },
   { cat:"Бренди / Коньяк / Граппа", name:"Martell Cordon Bleu", price:"32€", vol:"50 мл",
     img: "Martell Cordon Bleu.png",
-    desc:"Культовый коньяк Grande Champagne. Цветочный, орехи, тонкий дуб.", desc_en:"Iconic Grande Champagne cognac. Floral, nuts, delicate oak." },
+    desc:"Культовый коньяк с высокой долей спиртов Borderies. Цветочный, ореховый, с тонким дубом.", desc_en:"Iconic cognac with a high proportion of Borderies eaux-de-vie. Floral and nutty, with delicate oak." },
 
   // ─── ВЕРМУТ / БИТТЕР / АМАРО ───
   { cat:"Вермут / Биттер / Амаро", name:"Aperol", price:"6€", vol:"50 мл",
